@@ -161,6 +161,7 @@ export default function OttoPage({ isUS = false }: { isUS?: boolean }) {
           </section>
 
           <TrustedByDualRow
+            centerHeadingOnMobile
             singleRow
             sectionClassName="pb-4 pt-8 md:pb-6 md:pt-12"
             containerClassName=""
