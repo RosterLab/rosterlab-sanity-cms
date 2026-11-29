@@ -124,8 +124,8 @@ export default function OttoPage({ isUS = false }: { isUS?: boolean }) {
                   <span className="sm:block lg:whitespace-nowrap">{t("AI that knows your roster,")}</span>{" "}
                   <span className="sm:block">{t("and gets it right")}</span>
                 </h1>
-                <p className="mx-auto mt-6 max-w-[50rem] text-balance text-[15px] leading-[1.55] text-slate-600 md:text-[17px] md:leading-[1.6] sm:mt-7">
-                  {t("Meet Otto, the AI rostering assistant built into RosterLab. Just ask Otto to build or refine rosters, analyse workforce data and put decisions into action.")}
+                <p className="mx-auto mt-6 max-w-[56rem] text-balance text-lg leading-relaxed text-gray-600 sm:mt-7">
+                  {t("Meet Otto, your intelligent rostering assistant inside RosterLab. Build and refine rosters, make sense of your workforce data and put decisions into action, simply by asking Otto.")}
                 </p>
                 <div className="mt-8 flex flex-wrap justify-center gap-3">
                   <Button
