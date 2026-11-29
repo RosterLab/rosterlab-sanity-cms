@@ -120,8 +120,8 @@ export default function OttoPage({ isUS = false }: { isUS?: boolean }) {
                 <p className="mb-5 text-sm font-semibold text-[#1F2A5C]">
                   {t("Otto AI Rostering Assistant")}
                 </p>
-                <h1 className="mx-auto max-w-[44rem] text-balance text-[clamp(2.125rem,7.5vw,2.5rem)] md:text-[clamp(2.875rem,4.2vw,3.75rem)] font-semibold leading-[1.1] tracking-[-0.024em]">
-                  <span className="sm:block">{t("AI that knows your roster,")}</span>{" "}
+                <h1 className="mx-auto max-w-[60rem] text-balance text-[clamp(2.125rem,7.5vw,2.5rem)] md:text-[clamp(2.875rem,4.2vw,3.75rem)] font-semibold leading-[1.1] tracking-[-0.024em]">
+                  <span className="sm:block lg:whitespace-nowrap">{t("AI that knows your roster,")}</span>{" "}
                   <span className="sm:block">{t("and gets it right")}</span>
                 </h1>
                 <p className="mx-auto mt-6 max-w-[50rem] text-balance text-[15px] leading-[1.55] text-slate-600 md:text-[17px] md:leading-[1.6] sm:mt-7">
