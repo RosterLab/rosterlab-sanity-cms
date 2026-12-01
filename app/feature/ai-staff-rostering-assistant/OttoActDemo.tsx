@@ -1,5 +1,9 @@
+"use client";
+
 import { ottoText } from "./otto-copy";
 import Image from "next/image";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
 import {
   PiFileXls,
   PiPaperPlaneTiltBold,
@@ -8,8 +12,11 @@ import { LuMousePointer2 } from "react-icons/lu";
 import backgrounds from "./backgrounds.module.css";
 
 export default function OttoActDemo({ isUS = false }: { isUS?: boolean }) {
+  const demoRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(demoRef, { amount: 0.2 });
+
   return (
-    <div className={`${backgrounds.act} grid isolate items-center overflow-hidden rounded-2xl p-4 sm:p-5 lg:aspect-[4/3] xl:p-7`}>
+    <div ref={demoRef} className={`${backgrounds.act} ${isInView ? backgrounds.actAnimating : ""} grid isolate items-center overflow-hidden rounded-2xl p-4 sm:p-5 lg:aspect-[4/3] xl:p-7`}>
       <div className="relative col-start-1 row-start-1 w-full self-start overflow-hidden rounded-xl border border-[#A9C4C9] bg-white shadow-sm sm:w-[83%] [container-type:inline-size]">
         <Image
           src="/landing/otto/act-employees.webp"

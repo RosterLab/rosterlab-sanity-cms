@@ -254,28 +254,28 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .actComposer {
-    --act-drag-cycle: 12s;
+  .actAnimating {
+    --act-drag-cycle: 4s;
   }
 
-  .actAttachment {
+  .actAnimating .actAttachment {
     animation: actAttachmentDrop var(--act-drag-cycle) ease-out infinite;
   }
 
-  .actDragPreview {
+  .actAnimating .actDragPreview {
     display: block;
     animation: actFileDrag var(--act-drag-cycle) linear infinite;
   }
 
-  .actDraggedFile {
+  .actAnimating .actDraggedFile {
     animation: actDraggedFileVisibility var(--act-drag-cycle) linear infinite;
   }
 
-  .actDragPointer {
+  .actAnimating .actDragPointer {
     animation: actDragPointerRelease var(--act-drag-cycle) ease-out infinite;
   }
 
-  .actComposer::after {
+  .actAnimating .actComposer::after {
     position: absolute;
     inset: 0;
     border: 1px solid #5788d7;
@@ -287,41 +287,40 @@
 }
 
 @keyframes actAttachmentDrop {
-  0%, 9% { opacity: 0; }
-  10%, 98% { opacity: 1; }
-  100% { opacity: 0; }
+  0%, 35% { opacity: 0; }
+  38%, 100% { opacity: 1; }
 }
 
 @keyframes actFileDrag {
-  0%, 6% {
+  0%, 12% {
     transform: translate(5px, -22px);
     animation-timing-function: cubic-bezier(0.25, 0, 0.35, 1);
   }
 
-  9% { transform: translate(0, -1px); }
-  10%, 100% { transform: translate(0, 0); }
+  35% { transform: translate(0, -1px); }
+  38%, 100% { transform: translate(0, 0); }
 }
 
 @keyframes actDraggedFileVisibility {
   0% { opacity: 0; }
-  3%, 9% { opacity: 1; }
-  10%, 100% { opacity: 0; }
+  8%, 35% { opacity: 1; }
+  38%, 100% { opacity: 0; }
 }
 
 @keyframes actDragPointerRelease {
   0% { opacity: 0; }
-  3%, 10% {
+  8%, 38% {
     opacity: 1;
     transform: translate(0, 0);
   }
 
-  13%, 100% {
+  48%, 100% {
     opacity: 0;
     transform: translate(4px, 3px);
   }
 }
 
 @keyframes actDropTarget {
-  0%, 7%, 13%, 100% { opacity: 0; }
-  8%, 10% { opacity: 0.3; }
+  0%, 27%, 48%, 100% { opacity: 0; }
+  31%, 38% { opacity: 0.3; }
 }
