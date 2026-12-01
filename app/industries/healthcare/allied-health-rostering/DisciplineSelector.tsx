@@ -36,8 +36,8 @@ const GLOBAL_DISCIPLINES: Discipline[] = [
       href: "/industries/healthcare/radiography",
     },
     image: {
-      src: "/images/industries/allied-health/discipline-medical-imaging-v13.webp",
-      alt: "Radiographer with a patient beside a scanner, next to a RosterLab roster of multi-skilled imaging staff covering CT, MRI, ultrasound and X-ray every day",
+      src: "/images/industries/allied-health/discipline-medical-imaging-v15.webp",
+      alt: "Radiographer with a patient beside a scanner, next to a RosterLab shift view splitting CT, MRI and on-call cover, with each radiographer's skills shown on their shift",
     },
   },
   {
