@@ -117,15 +117,11 @@ export default function OttoPage({ isUS = false }: { isUS?: boolean }) {
           <section className="text-center text-[#1F2A5C]">
             <Container className="py-14 sm:py-16 lg:py-20">
               <div>
-                <p className="mb-5 text-sm font-semibold text-[#1F2A5C]">
-                  {t("Otto AI Rostering Assistant")}
-                </p>
                 <h1 className="mx-auto max-w-[60rem] text-balance text-[clamp(2.125rem,7.5vw,2.5rem)] md:text-[clamp(2.875rem,4.2vw,3.75rem)] font-semibold leading-[1.1] tracking-[-0.024em]">
-                  <span className="sm:block lg:whitespace-nowrap">{t("AI that knows your roster,")}</span>{" "}
-                  <span className="sm:block">{t("and gets it right")}</span>
+                  {t("Meet Otto, your AI staff rostering assistant")}
                 </h1>
                 <p className="mx-auto mt-6 max-w-[56rem] text-balance text-lg leading-relaxed text-gray-600 sm:mt-7">
-                  {t("Meet Otto, your intelligent rostering assistant inside RosterLab. Build and refine rosters, make sense of your workforce data and put decisions into action, simply by asking Otto.")}
+                  {t("Ask who can cover a shift. Otto checks availability, skills and rest rules against your roster and explains its recommendation.")}
                 </p>
                 <div className="mt-8 flex flex-wrap justify-center gap-3">
                   <Button
@@ -272,9 +268,26 @@ export default function OttoPage({ isUS = false }: { isUS?: boolean }) {
               >
                 Let AI do more, without giving up control
               </h2>
-              <p className="max-w-[52rem] text-lg leading-relaxed text-gray-600">
-                {t("Otto keeps every rostering decision in your hands, explaining the reasoning behind its recommendations and giving you the opportunity to review, refine and approve proposed changes before anything is applied to your roster.")}
-              </p>
+              <div>
+                <p className="max-w-[52rem] text-lg leading-relaxed text-gray-600">
+                  {t("Otto keeps every rostering decision in your hands, explaining the reasoning behind its recommendations and giving you the opportunity to review, refine and approve proposed changes before anything is applied to your roster.")}
+                </p>
+                <div className="mt-6">
+                  <Button
+                    href={demoPath}
+                    className="whitespace-nowrap rounded-full bg-[#1F2A5C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#162047] focus:ring-sky-400 focus:ring-offset-white sm:px-8 sm:py-3.5 sm:text-base"
+                    analyticsLabel="Book a demo"
+                    analyticsLocation="Feature Page AI Chat Assistant"
+                    analyticsProperties={{
+                      cta_type: "demo",
+                      page_name: "AI Chat Assistant",
+                      section: "control",
+                    }}
+                  >
+                    Book a demo
+                  </Button>
+                </div>
+              </div>
             </div>
           </Container>
         </section>

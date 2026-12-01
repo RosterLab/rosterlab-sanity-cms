@@ -10,7 +10,7 @@ export function ottoMetadata(isUS = false) {
   const imageAlt = ottoText("Meet Otto, RosterLab’s AI rostering assistant. Otto answers who can cover Friday night.", isUS);
   const title = ottoText("Otto, Your AI Staff Rostering Assistant", isUS);
   const description = ottoText(
-    "Roster smarter with Otto, RosterLab’s AI rostering assistant. Get instant answers, find solutions to staffing challenges and tackle complex tasks simply by asking.",
+    "Meet Otto, RosterLab’s AI rostering assistant. Find shift cover, check staffing rules and see why Otto recommends someone before you change the roster.",
     isUS,
   );
 
