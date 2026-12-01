@@ -42,7 +42,7 @@ export default function OttoEvaluateDemo({ isUS = false }: { isUS?: boolean }) {
           >
             {checks.map((check, index) => (
               <li key={check} className="inline-flex items-center gap-1">
-                {check}
+                {ottoText(check, isUS)}
                 <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3 shrink-0 text-[#3B7FE8]">
                   <motion.path
                     d="m3 8 3 3 7-7"

@@ -158,7 +158,7 @@ export default function RoleTabsModule({ isUS = false }: { isUS?: boolean }) {
                     {managerPromptLines[index][0]}{" "}<br />
                     {managerPromptLines[index][1]}
                   </>
-                ) : question}
+                ) : ottoText(question, isUS)}
               </li>
             ))}
           </ul>

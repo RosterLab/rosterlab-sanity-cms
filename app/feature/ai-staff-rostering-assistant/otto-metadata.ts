@@ -9,10 +9,9 @@ export function ottoMetadata(isUS = false) {
   const socialImage = isUS ? "/images/og-images/otto-social-us.jpg" : "/images/og-images/otto-social-global.jpg";
   const imageAlt = ottoText("Meet Otto, RosterLab’s AI rostering assistant. Otto answers who can cover Friday night.", isUS);
   const title = ottoText("Otto, Your AI Staff Rostering Assistant", isUS);
-  const description = ottoText(
-    "Meet Otto, RosterLab’s AI rostering assistant. Find shift cover, check staffing rules and see why Otto recommends someone before you change the roster.",
-    isUS,
-  );
+  const description = isUS
+    ? "Meet Otto, RosterLab’s AI scheduling assistant. Find coverage for open shifts, check staffing rules, and see why Otto recommends someone."
+    : "Meet Otto, RosterLab’s AI rostering assistant. Find shift cover, check staffing rules and see why Otto recommends someone before you change the roster.";
 
   return withHreflang(
     {

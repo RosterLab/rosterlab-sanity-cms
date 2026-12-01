@@ -13,7 +13,7 @@ const series = [
   { key: "weekends", label: "Weekends", bar: "bg-[#F0A232]", text: "text-[#895005]" },
 ] as const;
 
-export default function OttoAnalyseDemo() {
+export default function OttoAnalyseDemo({ isUS = false }: { isUS?: boolean }) {
   return (
     <div className={`${backgrounds.analyse} flex flex-col justify-center gap-3 rounded-2xl p-3 sm:p-5 lg:aspect-[4/3] lg:gap-4 xl:p-6`}>
       <p className={`${backgrounds.userMessage} ${backgrounds.userBubble}`}>
@@ -23,7 +23,11 @@ export default function OttoAnalyseDemo() {
       <figure className="min-w-0 rounded-2xl border border-[#D9DDF0] bg-white p-3 shadow-md shadow-[#1F2A5C]/10 sm:p-4 xl:p-5">
         <figcaption>
           <p className="font-semibold leading-snug text-[#1F2A5C] lg:text-lg">Night and Weekend shift targets</p>
-          <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">Adjusted for each person’s contracted hours</p>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+            {isUS
+              ? "Adjusted for each employee’s FTE"
+              : "Adjusted for each person’s contracted hours"}
+          </p>
         </figcaption>
 
         <div aria-hidden="true">
