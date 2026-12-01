@@ -226,7 +226,7 @@ export default function DemoBookingBase({
             <h1 className="text-[40px] sm:text-5xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 leading-tight">
               {showsRequestForm ? (
                 <>
-                  Request for a{" "}
+                  {region === "us" ? "Request a" : "Request for a"}{" "}
                   {/* Brand gradient clipped to the word. `pr-[0.08em]` keeps
                       the italic's overhang inside the clip box, which would
                       otherwise shave the d. */}
@@ -234,7 +234,7 @@ export default function DemoBookingBase({
                     className="bg-clip-text pr-[0.08em] italic text-transparent"
                     style={{ backgroundImage: BRAND_GRADIENT_TEXT }}
                   >
-                    personalised
+                    {region === "us" ? "personalized" : "personalised"}
                   </span>{" "}
                   demo
                 </>

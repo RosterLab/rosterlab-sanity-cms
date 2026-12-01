@@ -215,7 +215,7 @@ export default function OttoPage({ isUS = false }: { isUS?: boolean }) {
                       <OttoEvaluateDemo isUS={isUS} />
                     </div>
                   ) : label === "Analyse" ? (
-                    <OttoAnalyseDemo />
+                    <OttoAnalyseDemo isUS={isUS} />
                   ) : (
                     <div className="md:order-first">
                       <OttoActDemo isUS={isUS} />
