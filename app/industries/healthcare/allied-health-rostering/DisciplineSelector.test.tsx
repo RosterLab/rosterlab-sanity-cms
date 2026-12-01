@@ -87,7 +87,7 @@ test.each([false, true])(
     expect(container.querySelectorAll("img")).toHaveLength(1);
     expect(screen.getByRole("img")).toHaveAttribute(
       "src",
-      "/images/industries/allied-health/discipline-medical-imaging-v14.webp",
+      "/images/industries/allied-health/discipline-medical-imaging-v15.webp",
     );
 
     fireEvent.click(
@@ -105,7 +105,7 @@ test.each([false, true])(
     expect(container.querySelectorAll("img")).toHaveLength(1);
     expect(screen.getByRole("img")).toHaveAttribute(
       "src",
-      "/images/industries/allied-health/discipline-medical-imaging-v14.webp",
+      "/images/industries/allied-health/discipline-medical-imaging-v15.webp",
     );
   },
 );
