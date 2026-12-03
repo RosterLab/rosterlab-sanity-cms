@@ -1,3 +1,4 @@
+import { localizeUSLink, localizeUSText } from '@/lib/localization/us-blog'
 import styles from './RosteringSoftwareTable.module.css'
 
 const levels = [
@@ -15,7 +16,8 @@ const recommendations = [
   ['You generate rosters but struggle to understand or improve the setup.', 'Level 5: AI-assisted improvement', 'Large hospitals and multi-site healthcare organisations'],
 ]
 
-export function RosteringAutomationTable({ kind }: { kind: 'levels' | 'recommendations' }) {
+export function RosteringAutomationTable({ kind, isUS }: { kind: 'levels' | 'recommendations'; isUS: boolean }) {
+  const copy = (text: string) => isUS ? localizeUSText(text) : text
   const headers = kind === 'levels'
     ? ['Level', 'How rostering works', 'Where RosterLab fits']
     : ['Your situation', 'Recommended level', 'Healthcare team examples']
@@ -31,21 +33,21 @@ export function RosteringAutomationTable({ kind }: { kind: 'levels' | 'recommend
         <thead role="rowgroup">
           <tr role="row">
             {headers.map((header) => (
-              <th key={header} scope="col" role="columnheader">{header}</th>
+              <th key={header} scope="col" role="columnheader">{copy(header)}</th>
             ))}
           </tr>
         </thead>
         <tbody role="rowgroup">
           {rows.map(([label, description, detail, href]) => (
             <tr key={label} role="row">
-              <th scope="row" role="rowheader">{label}</th>
+              <th scope="row" role="rowheader">{copy(label)}</th>
               <td role="cell">
-                <span className={styles.mobileLabel} aria-hidden="true">{headers[1]}</span>
+                <span className={styles.mobileLabel} aria-hidden="true">{copy(headers[1])}</span>
                 {description}
               </td>
               <td role="cell">
-                <span className={styles.mobileLabel} aria-hidden="true">{headers[2]}</span>
-                {href ? <a href={href} className="text-primary-600 hover:text-primary-800 underline">{detail}</a> : detail}
+                <span className={styles.mobileLabel} aria-hidden="true">{copy(headers[2])}</span>
+                {href ? <a href={isUS ? localizeUSLink(href) : href} className="text-primary-600 hover:text-primary-800 underline">{copy(detail)}</a> : copy(detail)}
               </td>
             </tr>
           ))}

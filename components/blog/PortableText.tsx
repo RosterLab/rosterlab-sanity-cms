@@ -195,7 +195,7 @@ export default function PortableText({ value, isUS = false, articleSlug }: Porta
           />
         </figure>
       ),
-      rosteringAutomationTable: ({ value }) => <RosteringAutomationTable kind={value.kind} />,
+      rosteringAutomationTable: ({ value }) => <RosteringAutomationTable kind={value.kind} isUS={isUS} />,
       buyersChecklist: ({ value }: any) => <BuyersChecklist intro={value.intro} groups={value.groups} />,
       image: (props: any) => rosteringSoftwareTableImages.has(props.value?.asset?._ref)
         ? <RosteringSoftwareTable isUS={isUS} />

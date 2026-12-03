@@ -33,17 +33,17 @@ export function withRosteringAutomationTables<T extends ArticleBlock>(body: T[])
     })
     const content = { ...block, children }
     const text = children.map((span) => span.text ?? '').join('')
-    if (!addedDrivingImage && text.includes('In between, the car takes on a little more responsibility at each stage, and rostering works in much the same way.')) {
+    if (!addedDrivingImage && /In between, the car takes on a little more responsibility at each stage, and (?:rostering|scheduling) works in much the same way\./.test(text)) {
       addedDrivingImage = true
       return [content, { _key: 'autonomous-driving-illustration', _type: 'autonomousDrivingIllustration' }]
     }
 
-    if (!addedLevels && text === 'Six levels of rostering: from manual to fully autonomous') {
+    if (!addedLevels && /^Six levels of (?:rostering|staff scheduling): from manual to fully autonomous$/.test(text)) {
       addedLevels = true
       return [content, { _key: 'rostering-automation-levels', _type: 'rosteringAutomationTable', kind: 'levels' }]
     }
 
-    if (!addedRecommendations && text?.includes('A good starting point is to consider which part of rostering takes up the most time or causes the most difficulty.')) {
+    if (!addedRecommendations && /A good starting point is to consider which part of (?:rostering|scheduling) takes up the most time or causes the most difficulty\./.test(text)) {
       addedRecommendations = true
       return [content, { _key: 'rostering-automation-recommendations', _type: 'rosteringAutomationTable', kind: 'recommendations' }]
     }
