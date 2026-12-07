@@ -5,6 +5,8 @@ import { urlFor } from '@/sanity/lib/client'
 import { canonicalArticleHref } from '@/lib/posts/article-redirects'
 import RosteringSoftwareTable, { rosteringSoftwareTableImages } from './RosteringSoftwareTable'
 import BuyersChecklist from './BuyersChecklist'
+import { RosteringAutomationTable } from './RosteringAutomationTables'
+import { withRosteringAutomationTables } from '@/lib/posts/rostering-automation-tables'
 import { withInteractiveChecklist } from '@/lib/posts/interactive-checklist'
 
 const components = {
@@ -169,13 +171,31 @@ const components = {
 interface PortableTextProps {
   value: any
   isUS?: boolean
+  articleSlug?: string
 }
 
-export default function PortableText({ value, isUS = false }: PortableTextProps) {
-  return <BasePortableText value={withInteractiveChecklist(value)} components={{
+export default function PortableText({ value, isUS = false, articleSlug }: PortableTextProps) {
+  const body = articleSlug === 'the-six-levels-of-rostering-automation' && Array.isArray(value)
+    ? withRosteringAutomationTables(value)
+    : withInteractiveChecklist(value)
+  return <BasePortableText value={body} components={{
     ...components,
     types: {
       ...components.types,
+      autonomousDrivingIllustration: () => (
+        <figure className="my-6">
+          <Image
+            src="/images/blog/six-levels-of-autonomous-driving.webp"
+            alt="Six examples of driving automation: manual driving, lane-departure warning, cruise control, automated driving, AI-assisted decisions, and fully autonomous driving."
+            width={1670}
+            height={942}
+            sizes="(max-width: 768px) 100vw, 720px"
+            className="h-auto w-full rounded-xl"
+            unoptimized
+          />
+        </figure>
+      ),
+      rosteringAutomationTable: ({ value }) => <RosteringAutomationTable kind={value.kind} isUS={isUS} />,
       buyersChecklist: ({ value }: any) => <BuyersChecklist intro={value.intro} groups={value.groups} />,
       image: (props: any) => rosteringSoftwareTableImages.has(props.value?.asset?._ref)
         ? <RosteringSoftwareTable isUS={isUS} />

@@ -59,6 +59,8 @@ export default function BlogCard({ post, basePath = "/blog" }: BlogCardProps) {
   };
 
   const postUrl = getPostUrl();
+  // Supply enough source pixels for the listing card on high-density screens.
+  const previewWidth = post.slug.current === "the-six-levels-of-rostering-automation" ? 1200 : 400;
   const showPopularTag =
     post.slug.current ===
     "how-plastics-department-used-roster-simulation-to-cut-in-costs";
@@ -69,7 +71,7 @@ export default function BlogCard({ post, basePath = "/blog" }: BlogCardProps) {
         <Link href={postUrl}>
           <div className="relative h-48 w-full">
             <Image
-              src={guidePreviewImages[post.mainImage.asset._ref] || urlFor(post.mainImage).width(400).height(200).url()}
+              src={guidePreviewImages[post.mainImage.asset._ref] || urlFor(post.mainImage).width(previewWidth).height(previewWidth / 2).url()}
               alt={post.mainImage.alt || post.title}
               fill
               sizes="(min-width: 1400px) 424px, (min-width: 1280px) 384px, (min-width: 1024px) 299px, (min-width: 768px) 344px, (min-width: 640px) 592px, calc(100vw - 32px)"

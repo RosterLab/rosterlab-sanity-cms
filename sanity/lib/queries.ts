@@ -313,7 +313,7 @@ export const authorWithPostsQuery = groq`
 `;
 
 export const authorsQuery = groq`
-  *[_type == "author"] | order(name asc) {
+  *[_type == "author" && defined(slug.current)] | order(name asc) {
     _id,
     name,
     slug,
