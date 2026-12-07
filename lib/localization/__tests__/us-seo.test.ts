@@ -12,6 +12,7 @@ import {
 import { resourceMetadata } from "../us-resources";
 import { enterpriseMetadata } from "@/app/enterprise/enterprise-metadata";
 import { whyRosterLabMetadata } from "@/app/why-rosterlab/why-rosterlab-metadata";
+import { ottoMetadata } from "@/app/feature/ai-staff-rostering-assistant/otto-metadata";
 
 // Reading a route's metadata means evaluating the object literal it exports,
 // because most of them are wrapped in resourceMetadata()/withHreflang() and the
@@ -46,6 +47,7 @@ function evaluateMetadata(expression: string, pathname: string) {
     resourceMetadata,
     enterpriseMetadata,
     whyRosterLabMetadata,
+    ottoMetadata,
     URL,
   };
   vm.runInNewContext(
