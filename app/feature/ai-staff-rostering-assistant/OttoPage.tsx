@@ -154,7 +154,7 @@ export default function OttoPage({ isUS = false }: { isUS?: boolean }) {
                   </Button>
                 </div>
               </div>
-              <OttoHeroVideo />
+              <OttoHeroVideo isUS={isUS} />
             </Container>
           </section>
 

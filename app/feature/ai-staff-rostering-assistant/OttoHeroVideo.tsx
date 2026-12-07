@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PiPauseFill, PiPlayFill } from "react-icons/pi";
 
-export default function OttoHeroVideo() {
+export default function OttoHeroVideo({ isUS = false }: { isUS?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const manuallyControlled = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -34,10 +34,10 @@ export default function OttoHeroVideo() {
     <figure className="relative mx-auto mt-10 w-full max-w-5xl overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm sm:mt-14 xl:max-w-6xl">
       <video
         ref={videoRef}
-        src="/landing/otto/hero-demo-hd.mp4"
-        poster="/landing/otto/hero-demo-poster.webp"
-        width={1866}
-        height={1080}
+        src={isUS ? "/landing/otto/hero-demo-us.mp4" : "/landing/otto/hero-demo-hd.mp4?v=3"}
+        poster={isUS ? "/landing/otto/hero-demo-us-poster.webp" : "/landing/otto/hero-demo-poster.webp?v=2"}
+        width={2560}
+        height={1482}
         preload="none"
         muted
         loop
@@ -46,7 +46,7 @@ export default function OttoHeroVideo() {
         onPlay={(event) => setPlaying(!event.currentTarget.paused)}
         onPause={(event) => setPlaying(!event.currentTarget.paused)}
         onError={() => setPlaying(false)}
-        className="block aspect-[1866/1080] h-auto w-full"
+        className="block aspect-[2560/1482] h-auto w-full"
       />
       <button
         type="button"
@@ -60,7 +60,7 @@ export default function OttoHeroVideo() {
         </span>
       </button>
       <figcaption className="sr-only">
-        Otto reviews a staffing gap, suggests swapping George and Lydia’s shifts, and prepares the changes for review.
+        Otto analyses how night shifts are shared, evaluates a staffing scenario, and prepares roster changes for review.
       </figcaption>
     </figure>
   );
