@@ -12,7 +12,7 @@ import Reveal from "@/app/enterprise/Reveal";
 import RosterComparison, {
   type ComparisonRow,
 } from "@/app/industries/healthcare/nurse-rostering/RosterComparison";
-import { PiArrowRightBold, PiQuotesFill } from "react-icons/pi";
+import { PiArrowRightBold } from "react-icons/pi";
 
 const TITLE = "Radiology Rostering Software | RosterLab";
 const DESCRIPTION =
@@ -45,7 +45,6 @@ export const metadata = withHreflang(
 const LOCATION = "Industry Page Radiology Rostering";
 const PAGE_NAME = "Radiology Rostering";
 const HOW_IT_WORKS = "how-it-works";
-const INTERACTIVE_DEMO = "/staff-rostering-interactive-demo";
 const CASE_STUDY =
   "/case-studies/auckland-tertiary-hospital-improves-fairness-for-on-call-roster";
 
@@ -61,9 +60,9 @@ const SPECIALTIES = [
 // Benefits share the intro’s grey background.
 const BENEFITS = [
   {
-    title: "Hours of planning, done in minutes",
+    title: "Automate from your first draft",
     description:
-      "RosterLab generates your entire radiology roster at once, taking your department's staffing needs and allocation rules into account.",
+      "Generate a draft roster using your department's staffing needs, subspecialty requirements and on-call rules.",
   },
   {
     title: "The right expertise on each clinical list",
@@ -101,7 +100,7 @@ const CAPABILITIES = [
   {
     title: "Keep clinical lists running when plans change",
     description:
-      "A single absence can disrupt several reporting and procedural sessions. RosterLab helps identify suitable cover based on clinical expertise and availability, with minimal disruption to the rest of the roster.",
+      "If someone is away, use re-rostering to find eligible cover for the affected sessions. Review the changes against your department's subspecialty, supervision and rest requirements before publishing.",
     link: {
       label: "Explore re-rostering",
       href: "/feature/re-rostering",
@@ -206,15 +205,6 @@ export default function RadiologyPage() {
             section: "hero",
           },
         }}
-        secondaryCta={{
-          href: INTERACTIVE_DEMO,
-          label: "Take a tour",
-          analyticsProperties: {
-            cta_type: "how_it_works",
-            page_name: PAGE_NAME,
-            section: "hero",
-          },
-        }}
         image={{
           src: "/images/industries/radiology.webp",
           alt: "Radiologist reviewing medical images",
@@ -234,17 +224,16 @@ export default function RadiologyPage() {
         <Container>
           <div className="mx-auto max-w-4xl text-center">
             <Reveal as="h2" className={H2}>
-              When every clinical session counts
+              One roster for the whole radiology department
             </Reveal>
             <Reveal
               as="p"
               delay={0.12}
               className="mt-6 text-lg text-gray-600 leading-relaxed"
             >
-              There's a lot to coordinate across a radiology service, from
-              routine reporting to urgent procedures. RosterLab takes the hard
-              work out of rostering, giving you more time to focus on clinical
-              care.
+              Roster consultants and registrars together in RosterLab.
+              Coordinate reporting sessions, procedure lists and on-call cover
+              alongside protected teaching and supervision requirements.
             </Reveal>
           </div>
 
@@ -320,26 +309,10 @@ export default function RadiologyPage() {
                   A fairer share of on-call duties, <Mint>all year round</Mint>
                 </h3>
                 <p className="mt-5 max-w-2xl text-white/85 leading-relaxed md:text-lg">
-                  With RosterLab, an Auckland tertiary hospital can accommodate
-                  more staff leave and preferences while maintaining a fair
-                  distribution of on-call duties.
+                  Auckland Tertiary Hospital used RosterLab to balance overnight
+                  call across 10 radiology consultants, avoid back-to-back calls
+                  and accommodate more leave.
                 </p>
-                <figure className="mt-7 flex gap-4">
-                  <PiQuotesFill
-                    aria-hidden="true"
-                    className="mt-0.5 h-9 w-9 shrink-0 rotate-180 text-[#03F9BE]"
-                  />
-                  <div className="border-l border-white/25 pl-5">
-                    <blockquote className="text-lg italic text-white/90 leading-relaxed">
-                      “It has allowed us to maximise leave provisions while
-                      maintaining a safer roster.”
-                    </blockquote>
-                    <figcaption className="mt-3 text-[11px] font-medium uppercase tracking-[0.16em] text-white/60 md:text-xs">
-                      Dr. Fernando, Junior Consultant, Auckland Tertiary
-                      Hospital
-                    </figcaption>
-                  </div>
-                </figure>
                 <Link
                   href={CASE_STUDY}
                   className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1F2A5C] transition hover:bg-[#03F9BE] md:text-base"
