@@ -16,7 +16,7 @@ import { PiArrowRightBold, PiQuotesFill } from "react-icons/pi";
 
 export const metadata = withHreflang(
   {
-    title: "Radiology Scheduling Software | RosterLab",
+    title: "Radiology Staff Scheduling Software | RosterLab",
     description:
       "Simplify complex radiology scheduling with RosterLab. Balance clinical sessions, subspecialty coverage and fair on-call duties around your department’s needs.",
     alternates: {
@@ -24,7 +24,7 @@ export const metadata = withHreflang(
         "https://rosterlab.com/us/industries/healthcare/radiology-scheduling",
     },
     openGraph: {
-      title: "Radiology Scheduling Software | RosterLab",
+      title: "Radiology Staff Scheduling Software | RosterLab",
       description:
         "Simplify complex radiology scheduling with RosterLab. Balance clinical sessions, subspecialty coverage and fair on-call duties around your department’s needs.",
       type: "website",
@@ -39,7 +39,7 @@ export const metadata = withHreflang(
     },
     twitter: {
       card: "summary_large_image",
-      title: "Radiology Scheduling Software | RosterLab",
+      title: "Radiology Staff Scheduling Software | RosterLab",
       description:
         "Simplify complex radiology scheduling with RosterLab. Balance clinical sessions, subspecialty coverage and fair on-call duties around your department’s needs.",
       images: ["/images/og-images/IndustryRadiology.png"],
@@ -71,9 +71,9 @@ const BENEFITS = [
       "Generate a draft schedule using your department's staffing needs, subspecialty requirements and on-call rules.",
   },
   {
-    title: "The right expertise on each clinical list",
+    title: "The right expertise for each assignment",
     description:
-      "Assign radiologists to reporting and procedural sessions based on their subspecialties. See where additional coverage is needed before publishing.",
+      "Assign radiologists to reading and procedure assignments based on their subspecialties. See where additional coverage is needed before publishing.",
   },
   {
     title: "Fair allocation, with time to recover",
@@ -81,7 +81,7 @@ const BENEFITS = [
       "Share on-call, weekend and holiday duties fairly, accounting for contracted hours, rest requirements and recovery after overnight work.",
   },
   {
-    title: "More say in the working week",
+    title: "More control over your schedule",
     description:
       "Create schedules that accommodate different working patterns and meet more of your radiologists' preferences for working days and time off.",
   },
@@ -91,7 +91,7 @@ const CAPABILITIES = [
   {
     title: "Coordinate clinical sessions and specialist coverage",
     description:
-      "RosterLab can allocate multiple sessions within a shift, matching radiologists to specialist reporting lists and interventional procedures while accounting for teaching, multidisciplinary meetings and on-call commitments.",
+      "RosterLab can allocate multiple sessions within a shift, matching radiologists to subspecialty reading assignments and interventional procedures while accounting for teaching, multidisciplinary meetings and on-call commitments.",
     link: {
       label: "Explore AI scheduling",
       href: "/us/solutions/ai-staff-schedule-maker",
@@ -104,7 +104,7 @@ const CAPABILITIES = [
     frame: "bg-[#3B7FE8]",
   },
   {
-    title: "Keep clinical lists running when plans change",
+    title: "Maintain coverage when plans change",
     description:
       "If someone is away, use rescheduling to find eligible coverage for the affected sessions. Review the changes against your department's subspecialty, supervision and rest requirements before publishing.",
     link: {
@@ -146,7 +146,12 @@ const FAQ_ITEMS = [
     question:
       "Can RosterLab generate schedules for individual clinical sessions?",
     answer:
-      "Yes. RosterLab supports multiple sessions within a shift, with individual staffing and skill requirements for each. Reporting, interventional procedures, teaching and multidisciplinary meetings can be planned alongside on-call duties in the same schedule.",
+      "Yes. RosterLab supports multiple sessions within a shift, with individual staffing and skill requirements for each. Plan reading assignments, interventional procedures, resident conferences, and multidisciplinary meetings alongside overnight call with attending backup.",
+  },
+  {
+    question: "What is a radiology schedule?",
+    answer:
+      "A radiology staff schedule coordinates which attending radiologists and residents cover reading assignments, procedures, teaching, and on-call shifts.",
   },
   {
     question: "How does RosterLab account for radiology subspecialties?",
@@ -171,9 +176,9 @@ const FAQ_ITEMS = [
       "Yes. Contracted hours, recurring working arrangements, teaching sessions and approved leave can all be included when generating the schedule. Fixed commitments are treated separately from staff preferences.",
   },
   {
-    question: "Can we make changes to an AI-generated schedule?",
+    question: "Can we edit a radiology schedule after it is generated?",
     answer:
-      "Yes. You can review and edit any generated schedule before publishing. If plans change later, you can make manual adjustments or use rescheduling to update the affected sessions.",
+      "Yes. RosterLab’s automated schedule maker creates a draft radiology schedule you can review and edit before publishing. If plans change later, you can make manual adjustments or use rescheduling to update the affected sessions.",
   },
   {
     question: "Can RosterLab work with our existing systems?",
@@ -231,17 +236,15 @@ export default function RadiologyPage() {
         <Container>
           <div className="mx-auto max-w-4xl text-center">
             <Reveal as="h2" className={H2}>
-              One schedule for the whole radiology department
+              Schedule attending radiologists and residents together
             </Reveal>
             <Reveal
               as="p"
               delay={0.12}
               className="mt-6 text-lg text-gray-600 leading-relaxed"
             >
-              Schedule attending radiologists and residents together in
-              RosterLab. Coordinate reporting sessions, procedure lists and
-              on-call coverage alongside protected teaching and supervision
-              requirements.
+              Coordinate reading assignments, procedure coverage, and on-call
+              shifts around resident supervision and protected teaching time.
             </Reveal>
           </div>
 
@@ -318,8 +321,8 @@ export default function RadiologyPage() {
                 </h3>
                 <p className="mt-5 max-w-2xl text-white/85 leading-relaxed md:text-lg">
                   Auckland Tertiary Hospital used RosterLab to balance overnight
-                  call across 10 radiology consultants, avoid back-to-back calls
-                  and accommodate more leave.
+                  call across 10 radiologists, avoid back-to-back calls and
+                  accommodate more leave.
                 </p>
                 <figure className="mt-7 flex gap-4">
                   <PiQuotesFill
@@ -444,10 +447,10 @@ export default function RadiologyPage() {
               delay={0.12}
               className="mt-6 text-lg text-gray-600 leading-relaxed"
             >
-              Moving a radiologist from one reporting list to another can leave
-              a different service without specialist coverage. RosterLab works
-              through these competing needs across the entire schedule, rather
-              than resolving them one allocation at a time.
+              Moving a radiologist from one reading assignment to another can
+              leave a different service without specialist coverage. RosterLab
+              works through these competing needs across the entire schedule,
+              rather than resolving them one allocation at a time.
             </Reveal>
           </div>
 

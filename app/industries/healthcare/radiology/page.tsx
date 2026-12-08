@@ -14,7 +14,7 @@ import RosterComparison, {
 } from "@/app/industries/healthcare/nurse-rostering/RosterComparison";
 import { PiArrowRightBold, PiQuotesFill } from "react-icons/pi";
 
-const TITLE = "Radiology Rostering Software | RosterLab";
+const TITLE = "Radiology Staff Rostering Software | RosterLab";
 const DESCRIPTION =
   "Simplify complex radiology rostering with RosterLab. Balance clinical sessions, subspecialty cover and fair on-call duties around your department’s needs.";
 const PATH = "/industries/healthcare/radiology";
@@ -142,6 +142,11 @@ const FAQ_ITEMS = [
       "Yes. RosterLab supports multiple sessions within a shift, with individual staffing and skill requirements for each. Reporting, interventional procedures, teaching and multidisciplinary meetings can be planned alongside on-call duties in the same roster.",
   },
   {
+    question: "What is a radiology roster?",
+    answer:
+      "A radiology staff roster coordinates which consultants and registrars cover reporting sessions, procedure lists, teaching and on-call duties.",
+  },
+  {
     question: "How does RosterLab account for radiology subspecialties?",
     answer:
       "You can specify the expertise needed for each session, such as neuroradiology, musculoskeletal imaging, cardiac imaging or interventional radiology. RosterLab matches these requirements against each radiologist's recorded skills and highlights any gaps in specialist cover.",
@@ -164,9 +169,9 @@ const FAQ_ITEMS = [
       "Yes. Contracted hours, recurring working arrangements, teaching sessions and approved leave can all be included when generating the roster. Fixed commitments are treated separately from staff preferences.",
   },
   {
-    question: "Can we make changes to an AI-generated roster?",
+    question: "Can we edit a radiology roster after it is generated?",
     answer:
-      "Yes. You can review and edit any generated roster before publishing. If plans change later, you can make manual adjustments or use re-rostering to update the affected sessions.",
+      "Yes. RosterLab’s automated roster generator creates a draft radiology roster you can review and edit before publishing. If plans change later, you can make manual adjustments or use re-rostering to update the affected sessions.",
   },
   {
     question: "Can RosterLab work with our existing systems?",
@@ -224,16 +229,16 @@ export default function RadiologyPage() {
         <Container>
           <div className="mx-auto max-w-4xl text-center">
             <Reveal as="h2" className={H2}>
-              One roster for the whole radiology department
+              Roster consultants and registrars together
             </Reveal>
             <Reveal
               as="p"
               delay={0.12}
               className="mt-6 text-lg text-gray-600 leading-relaxed"
             >
-              Roster consultants and registrars together in RosterLab.
-              Coordinate reporting sessions, procedure lists and on-call cover
-              alongside protected teaching and supervision requirements.
+              Build a medical roster in RosterLab. Coordinate reporting
+              sessions, procedure lists and on-call cover alongside protected
+              teaching and supervision requirements.
             </Reveal>
           </div>
 
