@@ -12,7 +12,7 @@ import Reveal from "@/app/enterprise/Reveal";
 import RosterComparison, {
   type ComparisonRow,
 } from "@/app/industries/healthcare/nurse-rostering/RosterComparison";
-import { PiArrowRightBold } from "react-icons/pi";
+import { PiArrowRightBold, PiQuotesFill } from "react-icons/pi";
 
 export const metadata = withHreflang(
   {
@@ -321,6 +321,21 @@ export default function RadiologyPage() {
                   call across 10 radiology consultants, avoid back-to-back calls
                   and accommodate more leave.
                 </p>
+                <figure className="mt-7 flex gap-4">
+                  <PiQuotesFill
+                    aria-hidden="true"
+                    className="mt-0.5 h-9 w-9 shrink-0 rotate-180 text-[#03F9BE]"
+                  />
+                  <div className="border-l border-white/25 pl-5">
+                    <blockquote className="text-lg italic text-white/90 leading-relaxed">
+                      “I used to spend hours trying to make everything fit… now
+                      I actually enjoy doing it.”
+                    </blockquote>
+                    <figcaption className="mt-3 text-[11px] font-medium uppercase tracking-[0.16em] text-white/60 md:text-xs">
+                      Dr. Fernando, Consultant, Auckland Tertiary Hospital
+                    </figcaption>
+                  </div>
+                </figure>
                 <Link
                   href={CASE_STUDY}
                   className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1F2A5C] transition hover:bg-[#03F9BE] md:text-base"
