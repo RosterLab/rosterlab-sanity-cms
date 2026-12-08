@@ -51,7 +51,7 @@ const capabilities = [
   },
 ];
 
-const faqItems = (freePath: string) => [
+const faqItems = (freePath: string, demoPath: string) => [
   {
     question: "What is Otto?",
     answer:
@@ -73,9 +73,9 @@ const faqItems = (freePath: string) => [
       "Otto follows RosterLab’s existing user permissions, so each person can access only the information they’re authorised to view. RosterLab hosts its data on AWS, encrypts it at rest and in transit, and continuously monitors its systems to protect sensitive workforce information.",
   },
   {
-    question: "Is Otto free to use in RosterLab?",
+    question: "What’s the difference between Otto on the free and paid plans?",
     answer:
-      `Otto is available to both free and paid RosterLab users. You can try Otto using RosterLab’s <a class="font-medium text-blue-700 underline underline-offset-2" href="${freePath}">free digital rostering tool</a>.`,
+      `<p><strong>Free Otto</strong> includes up to 25 chats per day. Use it to get help setting up your roster and analysing your staffing data in RosterLab’s <a class="font-medium text-blue-700 underline underline-offset-2" href="${freePath}">free digital rostering tool</a>.</p><p class="mt-4"><strong>Paid Otto</strong> adds tools to simulate staffing scenarios before making changes, audit changes to your roster, and access Otto tools from compatible AI apps via Model Context Protocol (MCP). <a class="font-medium text-blue-700 underline underline-offset-2" href="${demoPath}">Book a demo</a> to see these tools in action.</p>`,
   },
 ];
 
@@ -106,7 +106,7 @@ export default function OttoPage({ isUS = false }: { isUS?: boolean }) {
   const t = (text: string) => ottoText(text, isUS);
   const demoPath = isUS ? (getUSPath(globalDemoPath) ?? globalDemoPath) : globalDemoPath;
   const freePath = isUS ? (getUSPath(globalFreePath) ?? globalFreePath) : globalFreePath;
-  const faqs = faqItems(freePath).map(({ question, answer }) => ({
+  const faqs = faqItems(freePath, demoPath).map(({ question, answer }) => ({
     question: t(question),
     answer: t(answer),
   }));
@@ -338,13 +338,13 @@ export default function OttoPage({ isUS = false }: { isUS?: boolean }) {
 
         <section className="bg-white py-16 md:py-20">
           <Container>
-            <div className="relative overflow-hidden rounded-2xl bg-[#3B7FE8] px-6 py-16 text-center text-white sm:px-12 md:py-24">
+            <div className="relative overflow-hidden rounded-2xl bg-[#2563D9] px-6 py-16 text-center text-white sm:px-12 md:py-24">
               <RosterLabOutline className="-left-24 text-[#2A3F8F]/45 md:-left-16" />
               <div className="relative mx-auto max-w-3xl">
-                <h2 className="text-balance text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight">
+                <h2 id="otto-final-cta" className="text-balance text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight">
                   {t("Rostering just got a whole lot easier")}
                 </h2>
-                <p className="mx-auto mt-5 max-w-2xl text-lg md:text-xl text-white/90">
+                <p className="mx-auto mt-5 max-w-2xl text-lg md:text-xl text-white">
                   {t("Get more from every roster with Otto by your side.")}
                 </p>
                 <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
