@@ -5,6 +5,7 @@ import TrustedByDualRow from "@/components/sections/TrustedByDualRow";
 import EnterpriseFAQ from "@/app/enterprise/EnterpriseFAQ";
 import { getUSPath } from "@/components/seo/HreflangTags";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import OttoHeroVideo from "./OttoHeroVideo";
 import RoleTabsModule from "./RoleTabsModule";
 import OttoAnswerDemo from "./OttoAnswerDemo";
 import OttoEvaluateDemo from "./OttoEvaluateDemo";
@@ -59,7 +60,7 @@ const faqItems = (freePath: string) => [
   {
     question: "How is Otto different from other AI assistants?",
     answer:
-      "Unlike general-purpose AI assistants, Otto has access to both your live roster data and RosterLab’s built-in rostering logic. It evaluates staffing options against your actual rules and requirements, so you can get recommendations relevant to your team and put them into action directly in RosterLab, without exporting data, explaining your rules or making the changes manually.",
+      "Unlike general-purpose AI assistants, Otto has access to both your live roster data and RosterLab’s built-in rostering logic. It evaluates staffing options against your actual rules and requirements, so you can get tailored roster recommendations and put them into action directly in RosterLab, without exporting data, explaining your rules or making changes manually.",
   },
   {
     question: "What can Otto help me with?",
@@ -115,7 +116,7 @@ export default function OttoPage({ isUS = false }: { isUS?: boolean }) {
       <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-cyan-50">
         <div className="bg-white">
           <section className="text-center text-[#1F2A5C]">
-            <Container className="py-14 sm:py-16 lg:py-20">
+            <Container className="pb-5 pt-14 sm:py-16 lg:pb-8 lg:pt-20">
               <div>
                 <h1 className="mx-auto max-w-[60rem] text-balance text-[clamp(2.125rem,7.5vw,2.5rem)] md:text-[clamp(2.875rem,4.2vw,3.75rem)] font-semibold leading-[1.1] tracking-[-0.024em]">
                   {t("Meet Otto, your AI staff rostering assistant")}
@@ -153,13 +154,14 @@ export default function OttoPage({ isUS = false }: { isUS?: boolean }) {
                   </Button>
                 </div>
               </div>
+              <OttoHeroVideo isUS={isUS} />
             </Container>
           </section>
 
           <TrustedByDualRow
             centerHeadingOnMobile
             singleRow
-            sectionClassName="pb-4 pt-8 md:pb-6 md:pt-12"
+            sectionClassName="pb-4 pt-4 sm:pt-8 md:pb-6 md:pt-12 lg:pt-4"
             containerClassName=""
             headingClassName="text-xl md:text-2xl text-[#1F2A5C]"
             logoColor="#1F2A5C"
