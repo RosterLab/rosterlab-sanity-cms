@@ -1034,13 +1034,10 @@ export default function Header({
             <Link
               href={demoLink}
               className={cn(
-                "xl:px-3 2xl:px-4 py-2 rounded-md xl:text-xs 2xl:text-sm font-medium transition-colors",
-                // Brand blue would vanish into the hero, so over it the button
-                // is a white outline. The border is there in both states so
-                // the button keeps its size through the switch.
+                "border xl:px-3 2xl:px-4 py-2 rounded-md xl:text-xs 2xl:text-sm font-medium transition-colors",
                 overHero
-                  ? "border border-white text-white hover:bg-white/15"
-                  : "border border-blue-600 bg-blue-600 text-white hover:border-blue-700 hover:bg-blue-700",
+                  ? "border-white bg-white text-blue-700 hover:bg-blue-50"
+                  : "border-blue-600 bg-blue-600 text-white hover:border-blue-700 hover:bg-blue-700",
               )}
               onClick={() =>
                 trackSmartButtonClick("Book a Demo", demoLink, "Header Desktop")
@@ -1050,7 +1047,13 @@ export default function Header({
             </Link>
             <a
               href="/start-free"
-              className={`bg-green-700 text-white hover:bg-green-800 xl:px-3 2xl:px-4 py-2 rounded-md xl:text-xs 2xl:text-sm font-medium transition-colors ${FREE_SIGNUP_GATE_CLASS}`}
+              className={cn(
+                "border xl:px-3 2xl:px-4 py-2 rounded-md xl:text-xs 2xl:text-sm font-medium transition-colors",
+                overHero
+                  ? "border-white text-white hover:bg-white/15"
+                  : "border-blue-600 bg-white text-blue-700 hover:bg-blue-50",
+                FREE_SIGNUP_GATE_CLASS,
+              )}
               onClick={() =>
                 trackSmartButtonClick(
                   "Start for free",
