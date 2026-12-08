@@ -83,7 +83,7 @@ const BENEFITS = [
   {
     title: "More control over your schedule",
     description:
-      "Create schedules that accommodate different working patterns and meet more of your radiologists' preferences for working days and time off.",
+      "Radiologists can enter their availability and preferences in the staff app. Schedule writers can use that input when generating the draft.",
   },
 ];
 
@@ -178,7 +178,7 @@ const FAQ_ITEMS = [
   {
     question: "Can we edit a radiology schedule after it is generated?",
     answer:
-      "Yes. RosterLab’s automated schedule maker creates a draft radiology schedule you can review and edit before publishing. If plans change later, you can make manual adjustments or use rescheduling to update the affected sessions.",
+      "Yes. RosterLab’s automated schedule maker creates a draft radiology schedule you can review and edit before publishing. Once it’s ready, publish it so radiologists can see their assignments in the staff app. If plans change later, you can make manual adjustments or use rescheduling to update the affected sessions.",
   },
   {
     question: "Can RosterLab work with our existing systems?",
@@ -236,15 +236,17 @@ export default function RadiologyPage() {
         <Container>
           <div className="mx-auto max-w-4xl text-center">
             <Reveal as="h2" className={H2}>
-              Schedule attending radiologists and residents together
+              Schedule for subspecialty coverage
             </Reveal>
             <Reveal
               as="p"
               delay={0.12}
               className="mt-6 text-lg text-gray-600 leading-relaxed"
             >
-              Coordinate reading assignments, procedure coverage, and on-call
-              shifts around resident supervision and protected teaching time.
+              Schedule attending radiologists and residents together. Match
+              subspecialty expertise to reading assignments and procedures, and
+              plan on-call shifts around resident supervision and protected
+              teaching time.
             </Reveal>
           </div>
 
@@ -322,7 +324,9 @@ export default function RadiologyPage() {
                 <p className="mt-5 max-w-2xl text-white/85 leading-relaxed md:text-lg">
                   Auckland Tertiary Hospital used RosterLab to balance overnight
                   call across 10 radiologists, avoid back-to-back calls and
-                  accommodate more leave.
+                  accommodate more leave. The team planned on-call duties across
+                  the year and adjusted individual schedule periods as plans
+                  changed.
                 </p>
                 <figure className="mt-7 flex gap-4">
                   <PiQuotesFill
