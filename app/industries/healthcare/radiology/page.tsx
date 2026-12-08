@@ -1,89 +1,217 @@
+import Image from "next/image";
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 import IndustryHero from "@/components/sections/IndustryHero";
 import Button from "@/components/ui/Button";
-import Image from "next/image";
-import Link from "next/link";
 import SiteLayout from "@/components/layout/SiteLayout";
 import TrustedByDualRow from "@/components/sections/TrustedByDualRow";
-import FAQAccordion from "@/components/ui/FAQAccordion";
 import { withHreflang } from "@/components/seo/HreflangTags";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import EnterpriseFAQ from "@/app/enterprise/EnterpriseFAQ";
+import Reveal from "@/app/enterprise/Reveal";
+import RosterComparison, {
+  type ComparisonRow,
+} from "@/app/industries/healthcare/nurse-rostering/RosterComparison";
+import { PiArrowRightBold, PiQuotesFill } from "react-icons/pi";
+
+const TITLE = "Radiology Rostering Software | RosterLab";
+const DESCRIPTION =
+  "Simplify complex radiology rostering with RosterLab. Balance clinical sessions, subspecialty cover and fair on-call duties around your department’s needs.";
+const PATH = "/industries/healthcare/radiology";
+const OG_IMAGE = "/images/og-images/IndustryRadiology.png";
 
 export const metadata = withHreflang(
   {
-    title: "Radiology Staff Rostering Software",
-    description:
-      "Build your radiology roster with RosterLab. Automatically generate fair, compliant rosters across modalities, balancing staff skills, on-call and availability.",
-    alternates: {
-      canonical: "https://rosterlab.com/industries/healthcare/radiology",
-    },
+    title: TITLE,
+    description: DESCRIPTION,
+    alternates: { canonical: `https://rosterlab.com${PATH}` },
     openGraph: {
-      title: "Radiology Staff Rostering Software - RosterLab",
-      description:
-        "Build your radiology roster with RosterLab. Automatically generate fair, compliant rosters across modalities, balancing staff skills, on-call and availability.",
+      title: TITLE,
+      description: DESCRIPTION,
       type: "website",
-      url: "https://rosterlab.com/industries/healthcare/radiology",
-      images: [
-        {
-          url: "/images/og-images/IndustryRadiology.png",
-          width: 1200,
-          height: 630,
-        },
-      ],
+      url: `https://rosterlab.com${PATH}`,
+      images: [{ url: OG_IMAGE, width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Radiology Staff Rostering Software - RosterLab",
-      description:
-        "Build your radiology roster with RosterLab. Automatically generate fair, compliant rosters across modalities, balancing staff skills, on-call and availability.",
-      images: ["/images/og-images/IndustryRadiology.png"],
+      title: TITLE,
+      description: DESCRIPTION,
+      images: [OG_IMAGE],
     },
   },
-  "/industries/healthcare/radiology",
+  PATH,
 );
 
-const faqItems = [
+const LOCATION = "Industry Page Radiology Rostering";
+const PAGE_NAME = "Radiology Rostering";
+const HOW_IT_WORKS = "how-it-works";
+const INTERACTIVE_DEMO = "/staff-rostering-interactive-demo";
+const CASE_STUDY =
+  "/case-studies/auckland-tertiary-hospital-improves-fairness-for-on-call-roster";
+
+/* ---------------------------------------------------------------- content */
+
+const SPECIALTIES = [
+  "Diagnostic Radiology",
+  "Interventional Radiology",
+  "Paediatric Radiology",
+  "Breast Imaging",
+];
+
+// Benefits share the intro’s grey background.
+const BENEFITS = [
   {
-    question: "What is a radiology roster?",
-    answer:
-      "A radiology roster is a schedule that organises radiologists across different subspecialty areas (neuro, MSK, cardiac, interventional, etc.) and shifts. It ensures balanced subspecialty coverage, manages on-call rotations, and aligns radiologist availability with imaging demand. The roster must balance subspecialty expertise (like neuroradiology, MSK, cardiac imaging) across different session types including reporting, procedures, and teaching.",
+    title: "Hours of planning, done in minutes",
+    description:
+      "RosterLab generates your entire radiology roster at once, taking your department's staffing needs and allocation rules into account.",
   },
   {
-    question: "Why is radiology rostering so complex?",
-    answer:
-      "Radiology rostering is complex because of overlapping clinical, operational, and training constraints. Radiologists require subspecialty-specific credentials, subspecialty coverage is needed 24/7, and reporting workflows depend on continuity across sites and teams. Interventional procedures demand specific skill combinations, while training rotations and teaching commitments must be balanced. Add in the need for fair after-hours distribution, emergency coverage, and compliance with contractual rules - and manual scheduling becomes extremely time-consuming and error-prone.",
+    title: "The right expertise on each clinical list",
+    description:
+      "Assign radiologists to reporting and procedural sessions based on their subspecialties. See where additional cover is needed before publishing.",
   },
   {
-    question: "Have you worked with radiology teams before?",
-    answer:
-      "Yes, RosterLab has extensive experience with radiology departments. We've successfully implemented our AI rostering solution for multiple radiology teams.",
+    title: "Fair allocation, with time to recover",
+    description:
+      "Share on-call, weekend and public holiday duties fairly, accounting for contracted hours, rest requirements and recovery after overnight work.",
+  },
+  {
+    title: "More say in the working week",
+    description:
+      "Create rosters that accommodate different working patterns and meet more of your radiologists' preferences for working days and time off.",
   },
 ];
+
+const CAPABILITIES = [
+  {
+    title: "Coordinate clinical sessions and specialist cover",
+    description:
+      "RosterLab can allocate multiple sessions within a shift, matching radiologists to specialist reporting lists and interventional procedures while accounting for teaching, multidisciplinary meetings and on-call commitments.",
+    link: {
+      label: "Explore AI rostering",
+      href: "/solutions/ai-roster-generator",
+    },
+    image: {
+      src: "/images/new-product-images/skill-based-rules.webp",
+      alt: "RosterLab skill-based rostering rules for assigning staff with the required expertise",
+      className: "object-contain p-4 md:p-6",
+    },
+    frame: "bg-[#3B7FE8]",
+  },
+  {
+    title: "Keep clinical lists running when plans change",
+    description:
+      "A single absence can disrupt several reporting and procedural sessions. RosterLab helps identify suitable cover based on clinical expertise and availability, with minimal disruption to the rest of the roster.",
+    link: {
+      label: "Explore re-rostering",
+      href: "/feature/re-rostering",
+    },
+    image: {
+      src: "/images/industries/nursing/re-rostering-absences.webp",
+      alt: "RosterLab re-rostering controls for updating affected allocations when staff are absent",
+      className: "object-contain",
+    },
+    frame: "bg-[#3B7FE8]",
+  },
+];
+
+const COMPARISON: ComparisonRow[] = [
+  {
+    task: "Planning clinical sessions",
+    manual:
+      "Sessions allocated individually, with subspecialty requirements checked by hand.",
+    rosterlab: "Sessions automatically allocated around clinical requirements.",
+  },
+  {
+    task: "Balancing competing commitments",
+    manual: "Clinical duties, teaching and staff requests reconciled manually.",
+    rosterlab:
+      "Clinical and staff requirements balanced across the whole roster.",
+  },
+  {
+    task: "Identifying gaps in clinical cover",
+    manual: "Coverage gaps may only become apparent once the roster is built.",
+    rosterlab: "Unmet staffing and skill requirements flagged for review.",
+  },
+];
+
+const FAQ_ITEMS = [
+  {
+    question:
+      "Can RosterLab generate rosters for individual clinical sessions?",
+    answer:
+      "Yes. RosterLab supports multiple sessions within a shift, with individual staffing and skill requirements for each. Reporting, interventional procedures, teaching and multidisciplinary meetings can be planned alongside on-call duties in the same roster.",
+  },
+  {
+    question: "How does RosterLab account for radiology subspecialties?",
+    answer:
+      "You can specify the expertise needed for each session, such as neuroradiology, musculoskeletal imaging, cardiac imaging or interventional radiology. RosterLab matches these requirements against each radiologist's recorded skills and highlights any gaps in specialist cover.",
+  },
+  {
+    question:
+      "How does RosterLab help us meet employment agreements and fatigue requirements?",
+    answer:
+      "Your department's working-hour limits, minimum rest periods and relevant employment agreement rules can be configured in RosterLab. The system applies these rules when generating the roster and flags any unmet requirements for review before publishing.",
+  },
+  {
+    question: "Can we use RosterLab just for our on-call roster?",
+    answer:
+      "Yes. You can automate your on-call roster while keeping your existing daytime rostering process. Your department's eligibility, fairness and rest rules guide how duties are distributed.",
+  },
+  {
+    question:
+      "Can RosterLab accommodate part-time radiologists and non-clinical commitments?",
+    answer:
+      "Yes. Contracted hours, recurring working arrangements, teaching sessions and approved leave can all be included when generating the roster. Fixed commitments are treated separately from staff preferences.",
+  },
+  {
+    question: "Can we make changes to an AI-generated roster?",
+    answer:
+      "Yes. You can review and edit any generated roster before publishing. If plans change later, you can make manual adjustments or use re-rostering to update the affected sessions.",
+  },
+  {
+    question: "Can RosterLab work with our existing systems?",
+    answer:
+      "RosterLab offers enterprise integrations and API access. We'll review your payroll, HR and reporting workflows to confirm the supported connections, export options and setup your department needs.",
+  },
+];
+
+/* ------------------------------------------------------------- building blocks */
+
+const H2 =
+  "text-balance text-3xl md:text-[2.75rem] font-semibold text-[#1F2A5C] leading-tight tracking-tight";
+
+/** Proof points in the case study headline. */
+function Mint({ children }: { children: React.ReactNode }) {
+  return <span className="text-[#03F9BE]">{children}</span>;
+}
+
+/* ------------------------------------------------------------------ page */
 
 export default function RadiologyPage() {
   return (
     <SiteLayout>
-      {/* Hero Section */}
       <IndustryHero
-        stackedContentFirst
-        title="Build Complex Radiology Rosters"
-        description="Match radiologists to reporting, procedural, and teaching sessions based on their subspecialty expertise with AI rostering."
-        analyticsLocation="Industry Page Radiology Rostering"
+        imageBelowCtasOnMobile
+        descriptionClassName="lg:max-w-[30rem]"
+        title="Complex radiology rostering, made simple"
+        description="AI radiology roster software that simplifies the planning of clinical sessions, subspecialty cover and on-call duties."
+        analyticsLocation={LOCATION}
         primaryCta={{
           href: "/book-a-demo",
-          label: "Book a Demo",
+          label: "Book a demo",
           analyticsProperties: {
             cta_type: "demo",
-            page_name: "Radiology Rostering",
+            page_name: PAGE_NAME,
             section: "hero",
           },
         }}
         secondaryCta={{
-          href: "/tools/roi-calculator",
-          label: "ROI Calculator",
+          href: INTERACTIVE_DEMO,
+          label: "Take a tour",
           analyticsProperties: {
-            cta_type: "roi_calculator",
-            page_name: "Radiology Rostering",
+            cta_type: "how_it_works",
+            page_name: PAGE_NAME,
             section: "hero",
           },
         }}
@@ -94,694 +222,380 @@ export default function RadiologyPage() {
         }}
       />
 
-      {/* Key Benefits */}
-      <section className="py-20 bg-white">
+      <TrustedByDualRow
+        singleRow
+        centerHeadingOnMobile
+        headingClassName="text-xl md:text-2xl text-[#1F2A5C]"
+        logoColor="#1F2A5C"
+        heading="Trusted by healthcare teams"
+      />
+
+      <section className="bg-[#F4F6FB] py-16 md:py-24">
         <Container>
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Built for specific radiology rostering challenges.
-            </h2>
-            <p className="text-xl text-gray-600 max-w-4xl mx-auto">
-              Cut roster creation time by 90% with optimised radiology rosters
+          <div className="mx-auto max-w-4xl text-center">
+            <Reveal as="h2" className={H2}>
+              When every clinical session counts
+            </Reveal>
+            <Reveal
+              as="p"
+              delay={0.12}
+              className="mt-6 text-lg text-gray-600 leading-relaxed"
+            >
+              There's a lot to coordinate across a radiology service, from
+              routine reporting to urgent procedures. RosterLab takes the hard
+              work out of rostering, giving you more time to focus on clinical
+              care.
+            </Reveal>
+          </div>
+
+          <Reveal
+            delay={0.24}
+            className="mx-auto mt-10 max-w-4xl rounded-2xl bg-white px-5 py-6 text-center sm:px-8"
+          >
+            <p className="font-medium text-[#1F2A5C]">
+              Designed for rostering across:
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center p-6">
-              <div className="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg
-                  className="w-10 h-10 text-teal-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+            <ul className="mt-4 flex flex-wrap justify-center gap-2">
+              {SPECIALTIES.map((s) => (
+                <li
+                  key={s}
+                  className="rounded-lg bg-[#F4F6FB] px-3.5 py-2 text-[15px] text-[#1F2A5C]"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
-                Manage Staff Fatigue Easily
-              </h3>
-              <p className="text-gray-600">
-                Enhance overall work-life balance and minimise fatigue for your
-                staff with rules to prevent burnout.
-              </p>
-            </div>
-
-            <div className="text-center p-6">
-              <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg
-                  className="w-10 h-10 text-blue-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
-                Match Subspecialty to Sessions
-              </h3>
-              <p className="text-gray-600">
-                Assign radiologists with specific clinical expertise (neuro,
-                MSK, cardiac, interventional) to the right reporting and
-                procedural sessions automatically.
-              </p>
-            </div>
-
-            <div className="text-center p-6">
-              <div className="w-20 h-20 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg
-                  className="w-10 h-10 text-cyan-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
-                Consistent Fairness Across Teams
-              </h3>
-              <p className="text-gray-600">
-                Ensure equitable shift distribution across all subspecialties,
-                including after-hours, weekend, and on-call duties.
-              </p>
-            </div>
-          </div>
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </Container>
       </section>
 
-      {/* Specific Features */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-16 md:py-24">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">
-                Built for Modern Radiology Departments
-              </h2>
-              <div className="space-y-6">
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg
-                      className="w-6 h-6 text-teal-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Handle Multiple Session Types Seamlessly
-                    </h3>
-                    <p className="text-gray-600">
-                      Manage reporting sessions, interventional procedures,
-                      teaching commitments, and on-call duties in one roster
-                      while ensuring proper subspecialty coverage for each
-                      session type.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg
-                      className="w-6 h-6 text-indigo-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Stay Compliant with Unions and Agreements
-                    </h3>
-                    <p className="text-gray-600">
-                      Automatically enforce union agreements, rest periods, and
-                      training requirements. The system ensures every roster
-                      meets regulatory standards.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg
-                      className="w-6 h-6 text-orange-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      90% Admin Time Reduction
-                    </h3>
-                    <p className="text-gray-600">
-                      Generate complex rosters in minutes instead of days with
-                      our advanced AI algorithms.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg
-                      className="w-6 h-6 text-purple-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Self-Rostering for Better Flexibility
-                    </h3>
-                    <p className="text-gray-600">
-                      Empower radiologists to set their availability and
-                      preferences. The AI automatically builds rosters around
-                      staff input while maintaining coverage and compliance.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="relative">
+          <article className="mx-auto grid max-w-6xl grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,5fr)]">
+            <div className="relative hidden overflow-hidden rounded-[1.25rem] bg-[#F4F6FB] md:rounded-[1.75rem] lg:block">
               <Image
-                src="/images/illustration/radiology_excellence.png"
-                alt="Radiology department excellence"
-                width={600}
-                height={500}
-                className="rounded-lg shadow-xl w-full h-auto"
+                src="/images/radiology/doctor-holding-chest-x-ray.webp"
+                alt="Doctor holding a chest X-ray while speaking on the phone in a hospital corridor"
+                fill
+                sizes="340px"
+                className="object-cover object-[50%_25%]"
+              />
+
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-[#1F2A5C]/10"
               />
             </div>
+
+            <div className="relative overflow-hidden rounded-[1.25rem] bg-[#1F2A5C] p-6 text-white sm:p-9 md:rounded-[1.75rem] md:p-12">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 300 420"
+                className="pointer-events-none absolute -right-[17rem] top-1/2 hidden h-[115%] -translate-y-1/2 text-[#2A3F8F]/70 lg:block"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="22"
+              >
+                <rect x="11" y="11" width="278" height="98" rx="49" />
+                <rect x="11" y="161" width="178" height="98" rx="49" />
+                <circle cx="60" cy="360" r="49" />
+              </svg>
+              <div className="relative lg:pr-16">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80 md:text-xs">
+                  <span className="block sm:inline sm:whitespace-nowrap">
+                    Radiology
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="mx-3 hidden text-white/50 sm:inline"
+                  >
+                    |
+                  </span>
+                  <span className="sr-only"> | </span>
+                  <span className="mt-1 block sm:mt-0 sm:inline sm:whitespace-nowrap">
+                    Auckland Tertiary Hospital
+                  </span>
+                </p>
+                <h3 className="mt-4 text-3xl md:text-4xl font-semibold leading-tight tracking-tight">
+                  A fairer share of on-call duties, <Mint>all year round</Mint>
+                </h3>
+                <p className="mt-5 max-w-2xl text-white/85 leading-relaxed md:text-lg">
+                  With RosterLab, an Auckland tertiary hospital can accommodate
+                  more staff leave and preferences while maintaining a fair
+                  distribution of on-call duties.
+                </p>
+                <figure className="mt-7 flex gap-4">
+                  <PiQuotesFill
+                    aria-hidden="true"
+                    className="mt-0.5 h-9 w-9 shrink-0 rotate-180 text-[#03F9BE]"
+                  />
+                  <div className="border-l border-white/25 pl-5">
+                    <blockquote className="text-lg italic text-white/90 leading-relaxed">
+                      “It has allowed us to maximise leave provisions while
+                      maintaining a safer roster.”
+                    </blockquote>
+                    <figcaption className="mt-3 text-[11px] font-medium uppercase tracking-[0.16em] text-white/60 md:text-xs">
+                      Dr. Fernando, Junior Consultant, Auckland Tertiary
+                      Hospital
+                    </figcaption>
+                  </div>
+                </figure>
+                <Link
+                  href={CASE_STUDY}
+                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1F2A5C] transition hover:bg-[#03F9BE] md:text-base"
+                >
+                  Read the case study
+                  <PiArrowRightBold
+                    aria-hidden="true"
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  />
+                </Link>
+              </div>
+            </div>
+          </article>
+        </Container>
+      </section>
+
+      <section className="bg-[#F4F6FB] py-16 md:py-24">
+        <Container>
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2 md:gap-y-14">
+            {BENEFITS.map(({ title, description }, i) => (
+              <Reveal key={title} delay={(i % 2) * 0.12}>
+                <h3 className="text-xl md:text-2xl font-semibold text-[#1F2A5C] leading-snug tracking-tight">
+                  {title}
+                </h3>
+                <p className="mt-3 text-base text-gray-600 leading-relaxed">
+                  {description}
+                </p>
+              </Reveal>
+            ))}
           </div>
         </Container>
       </section>
 
-      {/* Case Study & Image Section */}
-      <section className="py-20 bg-white">
+      <section className="bg-white py-16 md:py-28">
         <Container>
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
-            Radiology Rostering Case Study
-          </h2>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Case Study - Left */}
-            <div className="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl p-8">
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                Auckland Tertiary Hospital Improves Fairness for On-Call
-                Radiology Roster
-              </h3>
-              <div className="space-y-4 mb-6">
-                <div className="flex items-start">
-                  <svg
-                    className="w-5 h-5 text-teal-600 mr-3 mt-0.5 flex-shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  <p className="text-gray-700">
-                    Cut scheduling time from 15-20 hours per year to less than
-                    30 minutes based on a 10 week roster cycle.
-                  </p>
-                </div>
-                <div className="flex items-start">
-                  <svg
-                    className="w-5 h-5 text-teal-600 mr-3 mt-0.5 flex-shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  <p className="text-gray-700">
-                    Removed perceptions of bias, significantly improving
-                    fairness and transparency.
-                  </p>
-                </div>
-                <div className="flex items-start">
-                  <svg
-                    className="w-5 h-5 text-teal-600 mr-3 mt-0.5 flex-shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  <p className="text-gray-700">
-                    More leave and preferences were met through optimisation
-                  </p>
-                </div>
-                <div className="flex items-start">
-                  <svg
-                    className="w-5 h-5 text-teal-600 mr-3 mt-0.5 flex-shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  <p className="text-gray-700">
-                    Year-long planning and automated fairness balancing ensured
-                    equitable distribution of on-calls
-                  </p>
-                </div>
-                <div className="flex items-start">
-                  <svg
-                    className="w-5 h-5 text-teal-600 mr-3 mt-0.5 flex-shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  <p className="text-gray-700">
-                    Improved visibility and transparency in workload
-                    distribution
-                  </p>
-                </div>
-              </div>
+          <Reveal as="h2" className={`mx-auto max-w-4xl text-center ${H2}`}>
+            Built for the complexity of radiology rostering
+          </Reveal>
 
-              <div className="text-center mt-8">
-                <Button
-                  href="/case-studies/auckland-tertiary-hospital-improves-fairness-for-on-call-roster"
-                  className="bg-teal-600 text-white hover:bg-teal-700"
+          <div className="mx-auto mt-12 max-w-6xl space-y-16 md:mt-20 md:space-y-28">
+            {CAPABILITIES.map((c, i) => (
+              <div
+                key={c.title}
+                className={`grid grid-cols-1 items-center gap-8 md:gap-12 lg:gap-16 ${
+                  i % 2 === 0
+                    ? "md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+                    : "md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+                }`}
+              >
+                <Reveal>
+                  <h3 className="text-2xl md:text-3xl font-semibold text-[#1F2A5C] leading-tight tracking-tight">
+                    {c.title}
+                  </h3>
+                  <p className="mt-4 text-lg text-gray-600 leading-relaxed">
+                    {c.description}
+                  </p>
+                  <Button
+                    href={c.link.href}
+                    className="group mt-6 gap-2 bg-transparent px-0 py-0 text-base font-semibold text-[#1F2A5C] hover:bg-transparent hover:text-[#3B7FE8]"
+                    analyticsLabel={c.link.label}
+                    analyticsLocation={LOCATION}
+                    analyticsProperties={{
+                      cta_type: "learn_more",
+                      page_name: PAGE_NAME,
+                      section: "capabilities",
+                    }}
+                  >
+                    {c.link.label}
+                    <PiArrowRightBold
+                      aria-hidden="true"
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    />
+                  </Button>
+                </Reveal>
+                <Reveal
+                  delay={0.12}
+                  className={`relative aspect-[4/3] overflow-hidden rounded-2xl shadow-sm ring-1 ring-[#1F2A5C]/5 ${c.frame} ${
+                    i % 2 === 1 ? "md:order-first" : ""
+                  }`}
                 >
-                  Read Full Case Study
+                  <Image
+                    src={c.image.src}
+                    alt={c.image.alt}
+                    fill
+                    sizes="(min-width: 1152px) 690px, (min-width: 768px) 60vw, 100vw"
+                    className={c.image.className}
+                  />
+                </Reveal>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section
+        id={HOW_IT_WORKS}
+        className="relative scroll-mt-24 overflow-hidden bg-[#F4F6FB] pt-16 pb-20 md:pt-24 md:pb-28"
+      >
+        <Container>
+          <div className="mx-auto max-w-4xl text-center">
+            <Reveal as="h2" className={H2}>
+              The whole roster, considered together
+            </Reveal>
+            <Reveal
+              as="p"
+              delay={0.12}
+              className="mt-6 text-lg text-gray-600 leading-relaxed"
+            >
+              Moving a radiologist from one reporting list to another can leave
+              a different service without specialist cover. RosterLab works
+              through these competing needs across the entire roster, rather
+              than resolving them one allocation at a time.
+            </Reveal>
+          </div>
+
+          <div className="mx-auto mt-14 max-w-6xl">
+            <h3 className="mb-6 text-center text-xl md:text-2xl font-semibold text-[#1F2A5C] leading-tight tracking-tight">
+              Manual rostering and RosterLab compared
+            </h3>
+            <RosterComparison
+              rows={COMPARISON}
+              labels={{
+                task: "Rostering task",
+                manualHeading: "Manual rostering",
+                manualNote: "in Excel or traditional software",
+              }}
+            />
+          </div>
+        </Container>
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 1440 80"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 -bottom-px h-12 w-full text-white md:h-20"
+          fill="currentColor"
+        >
+          <path d="M0 32C360 96 960-32 1440 32V80H0Z" />
+        </svg>
+      </section>
+
+      <section className="relative overflow-hidden bg-white pt-16 pb-32 md:pt-24 md:pb-40">
+        <Container>
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+            <h2 className={H2}>Saving time from your first roster</h2>
+            <div>
+              <p className="text-lg text-gray-600 leading-relaxed">
+                Our specialists set up your department’s rules, train your
+                roster writers and review your first roster with you. We discuss
+                how RosterLab fits your existing systems. Your rules stay
+                documented, so a change of roster writer doesn’t mean starting
+                again.
+              </p>
+              <Link
+                href="/book-a-demo"
+                className="group mt-6 inline-flex items-center gap-2 text-base font-semibold text-[#2563EB] transition hover:text-[#1F2A5C]"
+              >
+                Discuss your radiology setup
+                <PiArrowRightBold
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
+            </div>
+          </div>
+        </Container>
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 1440 80"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 -bottom-px h-12 w-full text-[#F4F6FB] md:h-20"
+          fill="currentColor"
+        >
+          <path d="M0 32C480-32 1080 96 1440 32V80H0Z" />
+        </svg>
+      </section>
+
+      <section className="bg-[#F4F6FB] pt-28 pb-16 md:pt-36 md:pb-24">
+        <Container>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+            <div>
+              <h2 className={H2}>Frequently Asked Questions</h2>
+              <p className="mt-4 max-w-sm text-lg text-gray-600 leading-relaxed">
+                Common questions about radiology rostering
+              </p>
+            </div>
+            <EnterpriseFAQ items={FAQ_ITEMS} />
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-16 md:py-20">
+        <Container>
+          <div className="relative overflow-hidden rounded-2xl bg-[#7ADFE1] px-6 py-16 text-center text-[#053B3D] sm:px-12 md:py-24">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 300 420"
+              className="pointer-events-none absolute -left-24 top-1/2 h-[130%] -translate-y-1/2 text-[#5CD2D5]/70 md:-left-16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="22"
+            >
+              <rect x="11" y="11" width="278" height="98" rx="49" />
+              <rect x="11" y="161" width="178" height="98" rx="49" />
+              <circle cx="60" cy="360" r="49" />
+            </svg>
+            <div className="relative mx-auto max-w-3xl">
+              <h2 className="text-balance text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight">
+                See how RosterLab could work for your team
+              </h2>
+              <p className="mx-auto mt-5 max-w-2xl text-lg md:text-xl text-[#053B3D]/90">
+                Bring your shift patterns, staffing requirements and biggest
+                rostering challenges. We&apos;ll show you how RosterLab can
+                help.
+              </p>
+              <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+                <Button
+                  href="/book-a-demo"
+                  className="rounded-md bg-[#053B3D] px-7 py-3.5 text-base font-semibold text-white hover:bg-[#032A2C]"
+                  analyticsLabel="Book a demo"
+                  analyticsLocation={LOCATION}
+                  analyticsProperties={{
+                    cta_type: "demo",
+                    page_name: PAGE_NAME,
+                    section: "final_cta",
+                  }}
+                >
+                  Book a demo
+                </Button>
+                <Button
+                  href={CASE_STUDY}
+                  variant="outline"
+                  className="rounded-md border-2 border-[#053B3D] px-7 py-3.5 text-base font-semibold text-[#053B3D] hover:bg-[#053B3D] hover:text-white"
+                  analyticsLabel="See case study"
+                  analyticsLocation={LOCATION}
+                  analyticsProperties={{
+                    cta_type: "case_study",
+                    page_name: PAGE_NAME,
+                    section: "final_cta",
+                  }}
+                >
+                  See case study
                 </Button>
               </div>
             </div>
-
-            {/* Image - Right */}
-            <div className="relative rounded-xl overflow-hidden shadow-lg">
-              <Image
-                src="/images/us-images/iStock-1318508228.jpg"
-                alt="Radiology scheduling dashboard"
-                width={600}
-                height={800}
-                className="w-full h-full object-cover"
-              />
-            </div>
           </div>
         </Container>
       </section>
 
-      {/* Workflow Section */}
-      <section className="py-20 bg-gray-50">
-        <Container>
-          <div className="text-center mb-12">
-            <span className="text-sm font-semibold text-green-700 uppercase tracking-wide">
-              COMPLETE WORKFLOW
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">
-              Your Complete Radiology Rostering Workflow
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              From long-term planning to daily adjustments, manage every aspect
-              of your imaging department.
-            </p>
-          </div>
-
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Step 1 */}
-              <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-green-600 font-bold">1</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Define Coverage Needs
-                    </h3>
-                    <p className="text-gray-600">
-                      Set coverage requirements, training distributions rules,
-                      and subspecialty targets.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 2 */}
-              <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-green-600 font-bold">2</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Input Constraints
-                    </h3>
-                    <p className="text-gray-600">
-                      Add radiologist skills, preferences, contractual rules,
-                      and staffing coverage by subspecialty.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 3 */}
-              <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-green-600 font-bold">3</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Collect staff requests
-                    </h3>
-                    <p className="text-gray-600">
-                      Collect and automatically take staff requests into account
-                      while staying compliant.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 4 */}
-              <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-green-600 font-bold">4</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Generate Schedule
-                    </h3>
-                    <p className="text-gray-600">
-                      AI creates optimal rosters balancing all requirements in
-                      minutes.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 5 */}
-              <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-green-600 font-bold">5</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Review & Adjust
-                    </h3>
-                    <p className="text-gray-600">
-                      Fine-tune assignments, add notes, and re-roster a selected
-                      subset to accommodate last-minute changes.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 6 */}
-              <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-green-600 font-bold">6</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Publish & Sync
-                    </h3>
-                    <p className="text-gray-600">
-                      Distribute your final rosters through streamlined digital
-                      solution and share them with different teams as needed.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* CTA */}
-            <div className="text-center mt-12">
-              <p className="text-gray-600 mb-6">
-                Ready to streamline your radiology rostering?
-              </p>
-              <Button
-                href="/book-a-demo"
-                className="bg-teal-600 text-white hover:bg-teal-700 px-8 py-3"
-              >
-                See How It Works
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Integration Section */}
-      <section className="py-20 bg-gray-50">
-        <Container>
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Modern Radiology Rostering Software for Teams
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Secure, accessible, and integrated with your existing systems.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Link href="/feature/automated-rostering" className="block">
-              <div className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-                <div className="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mb-4">
-                  <svg
-                    className="w-6 h-6 text-teal-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
-                    />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Optimise for skill mix
-                </h3>
-                <p className="text-base text-gray-600 mb-3">
-                  Automatically assign radiologists based on their skills and
-                  subspecialties for optimal coverage.
-                </p>
-                <span className="text-teal-600 text-base font-medium hover:text-teal-700">
-                  Learn more →
-                </span>
-              </div>
-            </Link>
-
-            <Link href="/feature/rules-engine" className="block">
-              <div className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-                <div className="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center mb-4">
-                  <svg
-                    className="w-6 h-6 text-cyan-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Compliant with unions
-                </h3>
-                <p className="text-base text-gray-600 mb-3">
-                  Ensure all rosters meet union agreements and regulatory
-                  requirements automatically.
-                </p>
-                <span className="text-cyan-600 text-base font-medium hover:text-cyan-700">
-                  Learn more →
-                </span>
-              </div>
-            </Link>
-
-            <Link
-              href="https://rosterlab.com/feature/self-scheduling"
-              className="block"
-            >
-              <div className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                  <svg
-                    className="w-6 h-6 text-blue-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                    />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Fairer shift allocation
-                </h3>
-                <p className="text-base text-gray-600 mb-3">
-                  Distribute shifts, on-call duties, and workload equitably
-                  across your team.
-                </p>
-                <span className="text-blue-600 text-base font-medium hover:text-blue-700">
-                  Learn more →
-                </span>
-              </div>
-            </Link>
-
-            <Link href="/feature/leave-requests" className="block">
-              <div className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-                <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
-                  <svg
-                    className="w-6 h-6 text-indigo-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Streamline staff requests
-                </h3>
-                <p className="text-base text-gray-600 mb-3">
-                  Manage leave requests, shift swaps, and preferences
-                  efficiently in one system.
-                </p>
-                <span className="text-indigo-600 text-base font-medium hover:text-indigo-700">
-                  Learn more →
-                </span>
-              </div>
-            </Link>
-          </div>
-        </Container>
-      </section>
-
-      {/* Trusted By */}
-      <section className="bg-white py-10">
-        <TrustedByDualRow heading="Trusted by leading healthcare organisations" />
-      </section>
-
-      {/* FAQ Section */}
-      <section className="py-20 bg-gray-50">
-        <Container>
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center text-gray-900 mb-4">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-center text-gray-600 mb-12 text-lg">
-              Common questions about radiology scheduling
-            </p>
-            <FAQAccordion items={faqItems} />
-          </div>
-        </Container>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-teal-600 to-cyan-500">
-        <Container>
-          <div className="text-center text-white">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Transform Your Radiology Department Rostering
-            </h2>
-            <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-              Join leading imaging centres saving days of scheduling time every
-              month.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                href="/book-a-demo"
-                className="bg-white text-teal-600 hover:bg-gray-100"
-              >
-                See It In Action
-              </Button>
-              <Button
-                href="/book-a-demo"
-                className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-teal-600"
-              >
-                Book a Demo
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Hidden Breadcrumb Schema for SEO */}
       <BreadcrumbSchema
         items={[
           { name: "Home", url: "/" },
           { name: "Industries", url: "/industries" },
           { name: "Healthcare", url: "/industries/healthcare" },
-          { name: "Radiology", url: "/industries/healthcare/radiology" },
+          { name: "Radiology" },
         ]}
       />
     </SiteLayout>
