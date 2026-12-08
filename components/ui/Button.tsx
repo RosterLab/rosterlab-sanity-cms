@@ -141,10 +141,14 @@ export default function Button({
         ? handleCrossDomainLink(href)
         : undefined;
 
+    // Signup uses a cross-origin HTTP redirect after the server checks eligibility.
+    // Let the browser follow it without a client-side route transition.
+    const nativeSignup = href.split(/[?#]/, 1)[0] === "/start-free";
+    const LinkElement = nativeSignup ? "a" : Link;
     return (
-      <Link
+      <LinkElement
         href={href}
-        prefetch={prefetch}
+        {...(nativeSignup ? {} : { prefetch })}
         className={classes}
         onClick={clickHandler}
         role="button"
@@ -153,7 +157,7 @@ export default function Button({
         aria-disabled={disabled}
       >
         {label}
-      </Link>
+      </LinkElement>
     );
   }
 

@@ -1,6 +1,6 @@
 import { groq } from "next-sanity";
 import { client } from "@/sanity/lib/client";
-import { readdirSync, statSync, readFileSync } from "fs";
+import { readdirSync, readFileSync } from "fs";
 import { join } from "path";
 import nextConfig from "@/next.config";
 import {
@@ -37,97 +37,35 @@ import {
   LOCALIZED_PAGES,
 } from "@/components/seo/HreflangTags";
 
-// Function to check if a page or its layout has noindex robots meta
-function hasNoIndex(pagePath: string): boolean {
+// A missing layout is normal. Other filesystem errors should fail the
+// request so we never cache an incomplete sitemap as a successful response.
+function hasNoIndex(filePath: string): boolean {
   try {
-    // Check the page.tsx file
-    const pageContent = readFileSync(pagePath, "utf8");
-    if (
-      pageContent.includes("robots:") &&
-      pageContent.includes("index: false")
-    ) {
-      return true;
-    }
-
-    // Also check if there's a layout.tsx in the same directory
-    const dir = pagePath.substring(0, pagePath.lastIndexOf("/"));
-    const layoutPath = join(dir, "layout.tsx");
-    try {
-      const layoutContent = readFileSync(layoutPath, "utf8");
-      if (
-        layoutContent.includes("robots:") &&
-        layoutContent.includes("index: false")
-      ) {
-        return true;
-      }
-    } catch {
-      // No layout file or can't read it, continue
-    }
-
-    return false;
-  } catch {
-    return false;
+    const content = readFileSync(filePath, "utf8");
+    return (
+      /\brobots\s*:/.test(content) && /\bindex\s*:\s*false\b/.test(content)
+    );
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+    throw error;
   }
 }
 
-// Function to recursively find all page.tsx files
-function findPages(dir: string, basePath: string = ""): string[] {
-  const pages: string[] = [];
+function findPages(dir: string, basePath = ""): string[] {
+  if (hasNoIndex(join(dir, "layout.tsx"))) return [];
 
-  try {
-    const files = readdirSync(dir);
-
-    for (const file of files) {
-      const filePath = join(dir, file);
-      const stat = statSync(filePath);
-
-      if (stat.isDirectory()) {
-        // Skip excluded directories
-        const currentPath = basePath + "/" + file;
-        if (
-          excludedPaths.some((excluded) => currentPath.startsWith(excluded))
-        ) {
-          continue;
-        }
-
-        // Skip the /us directory as we'll handle it separately
-        if (file === "us" && basePath === "") {
-          continue;
-        }
-
-        // Handle dynamic routes
-        if (file.startsWith("[") && file.endsWith("]")) {
-          // Skip dynamic route folders for static sitemap
-          continue;
-        }
-
-        // Handle route groups (folders wrapped in parentheses)
-        if (file.startsWith("(") && file.endsWith(")")) {
-          // Include content from route groups but don't add the group name to the path
-          pages.push(...findPages(filePath, basePath));
-          continue;
-        }
-
-        // Recursively search subdirectories
-        pages.push(...findPages(filePath, currentPath));
-      } else if (file === "page.tsx" && basePath !== "") {
-        // Check if the page has noindex metadata
-        if (!hasNoIndex(filePath)) {
-          // Add the route (basePath already has leading /)
-          pages.push(basePath);
-        }
-      }
+  return readdirSync(dir, { withFileTypes: true }).flatMap((file) => {
+    if (file.name === "page.tsx") {
+      return hasNoIndex(join(dir, file.name)) ? [] : [basePath];
     }
+    if (!file.isDirectory() || file.name.startsWith("[")) return [];
 
-    // Add root page if we're at the app directory
-    if (basePath === "" && files.includes("page.tsx")) {
-      pages.push("");
-    }
-  } catch (error) {
-    console.error(`Error reading directory ${dir}:`, error);
-  }
+    const isRouteGroup = file.name.startsWith("(");
+    const route = isRouteGroup ? basePath : `${basePath}/${file.name}`;
+    if (route === "/us" || excludedPaths.includes(route)) return [];
 
-  return pages;
+    return findPages(join(dir, file.name), route);
+  });
 }
 
 // Query for dynamic content
@@ -156,6 +94,7 @@ async function generateSitemap() {
   // Dynamically find all pages
   const appDir = join(process.cwd(), "app");
   const staticRoutes = findPages(appDir);
+  const publicUSRoutes = new Set(findPages(join(appDir, "us"), "/us"));
 
   // Sort routes for consistency
   staticRoutes.sort();
@@ -201,7 +140,7 @@ async function generateSitemap() {
   for (const originalPath of LOCALIZED_PAGES) {
     const usPath = US_URL_MAPPINGS[originalPath] || `/us${originalPath}`;
     if (redirectSourcePaths.has(usPath)) continue;
-    if (hasNoIndex(join(appDir, usPath, "page.tsx"))) continue;
+    if (!publicUSRoutes.has(usPath)) continue;
 
     // Determine priority based on original route
     let priority = 0.8; // default

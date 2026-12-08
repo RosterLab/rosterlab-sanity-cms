@@ -1,6 +1,16 @@
 // Previous article URLs resolve to the published article in the same region.
 export const ARTICLE_REDIRECTS = [
   {
+    source: "/blog/healthcare-scheduling-software-buyers-guide",
+    destination: "/blog/healthcare-rostering-software-buyers-guide",
+    permanent: true,
+  },
+  {
+    source: "/us/blog/healthcare-rostering-software-buyers-guide",
+    destination: "/us/blog/healthcare-scheduling-software-buyers-guide",
+    permanent: true,
+  },
+  {
     source: "/blog/should-your-next-staff-schedule-be-built-with-ai",
     destination: "/blog/should-your-next-staff-roster-be-built-with-ai",
     permanent: true,

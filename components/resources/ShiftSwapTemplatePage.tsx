@@ -1,3 +1,4 @@
+import DownloadableTemplateSchema from "@/components/seo/DownloadableTemplateSchema";
 import { getClient } from "@/sanity/lib/client";
 import { groq } from "next-sanity";
 import { draftMode } from "next/headers";
@@ -117,6 +118,17 @@ export function createShiftSwapTemplatePage(isUS = false) {
       : client.fetch(recommendedPostsQuery));
     return (
       <SiteLayout>
+        <DownloadableTemplateSchema
+          name="Free Shift Swap Template"
+          description="A free Word form for recording and requesting employee shift swaps."
+          path={
+            isUS
+              ? "/us/templates/free-shift-swap-template"
+              : "/templates/free-shift-swap-template"
+          }
+          format="application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          isUS={isUS}
+        />
         <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
           {/* Hero Section - Server Rendered */}
           <div className="py-20">

@@ -87,39 +87,6 @@ export const CAPABILITIES_AU: Capability[] = [
   },
 ];
 
-/**
- * One capability as a stacked card — the mobile layout, where the three sit
- * one after another instead of sharing a showcase.
- */
-function CapabilityCard({ capability }: { capability: Capability }) {
-  const { tag, title, description, cta, image } = capability;
-  return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-      <div className="relative aspect-[3/2] w-full border-b border-gray-200 bg-slate-100">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
-      <div className="flex flex-1 flex-col p-6">
-        <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-          {tag}
-        </p>
-        <h3 className="mt-2 text-xl font-bold text-gray-900 leading-snug">
-          {title}
-        </h3>
-        <p className="mt-3 flex-1 text-sm text-gray-600 leading-relaxed">
-          {description}
-        </p>
-        <CapabilityLink cta={cta} />
-      </div>
-    </article>
-  );
-}
-
 function CapabilityLink({ cta }: { cta: Capability["cta"] }) {
   return (
     <Link
@@ -204,17 +171,15 @@ function CapabilityShowcase({ capabilities }: { capabilities: Capability[] }) {
   };
 
   return (
-    <div
-      ref={rootRef}
-      className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm [overflow-anchor:none]"
-    >
+    <div className="lg:overflow-hidden lg:rounded-2xl lg:border lg:border-gray-200 lg:bg-white lg:shadow-sm [overflow-anchor:none]">
       {/* Every image is stacked here so a hand-over cross-fades between
           frames that are already loaded. */}
       {/* Capped by the viewport so the image and the row below it are on
           screen together, even on a short laptop. */}
       <div
+        ref={rootRef}
         id="capability-showcase-media"
-        className="relative aspect-[21/9] max-h-[max(18rem,calc(100svh-27rem))] w-full bg-slate-100"
+        className="relative hidden lg:block aspect-[21/9] max-h-[max(18rem,calc(100svh-27rem))] w-full bg-slate-100"
       >
         {capabilities.map((c, i) => (
           <Image
@@ -231,67 +196,82 @@ function CapabilityShowcase({ capabilities }: { capabilities: Capability[] }) {
         ))}
       </div>
 
-      <div className="grid grid-cols-3 border-t border-gray-200 bg-slate-50">
+      <div className="grid gap-5 lg:grid-cols-3 lg:gap-0 lg:border-t lg:border-gray-200 lg:bg-slate-50">
         {capabilities.map((c, i) => {
           const isActive = i === active;
           return (
             <div
               key={c.tag}
-              className={`relative flex flex-col px-6 pb-5 pt-4 transition-colors duration-300 ${
-                isActive ? "bg-white" : ""
-              } ${i > 0 ? "border-l border-gray-200" : ""}`}
+              className={`relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:shadow-none lg:transition-colors lg:duration-300 ${
+                isActive ? "lg:bg-white" : ""
+              } ${i > 0 ? "lg:border-l lg:border-gray-200" : ""}`}
             >
-              {/* Timer along the active column's top edge. */}
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[3px] overflow-hidden"
-                >
-                  <span
-                    ref={barRef}
-                    className="block h-full w-full origin-left"
-                    style={{
-                      transform: "scaleX(0)",
-                      backgroundColor: c.color,
-                    }}
-                  />
-                </span>
-              )}
-              <button
-                type="button"
-                aria-pressed={isActive}
-                aria-controls="capability-showcase-media"
-                onClick={() => select(i)}
-                className="flex flex-1 flex-col items-start justify-start text-left"
-              >
-                <span className="flex items-center gap-2.5">
+              <div className="relative aspect-[3/2] w-full border-b border-gray-200 bg-slate-100 lg:hidden">
+                <Image
+                  src={c.image.src}
+                  alt={c.image.alt}
+                  fill
+                  sizes="100vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-6 lg:pb-5 lg:pt-4">
+                {/* Timer along the active column's top edge. */}
+                {isActive && (
                   <span
                     aria-hidden="true"
-                    className={`h-2 w-2 shrink-0 transition-colors ${
-                      isActive ? "" : "bg-gray-300"
-                    }`}
-                    style={isActive ? { backgroundColor: c.color } : undefined}
-                  />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-                    {c.tag}
+                    className="absolute inset-x-0 top-0 hidden h-[3px] overflow-hidden lg:block"
+                  >
+                    <span
+                      ref={barRef}
+                      className="block h-full w-full origin-left"
+                      style={{
+                        transform: "scaleX(0)",
+                        backgroundColor: c.color,
+                      }}
+                    />
                   </span>
-                </span>
-                <span
-                  className={`mt-1.5 block text-lg font-bold leading-snug transition-colors ${
-                    isActive ? "text-gray-900" : "text-gray-500"
-                  }`}
-                >
-                  {c.title}
-                </span>
-                <span
-                  className={`mt-1.5 block text-sm leading-relaxed transition-colors ${
-                    isActive ? "text-gray-600" : "text-gray-400"
-                  }`}
-                >
-                  {c.description}
-                </span>
-              </button>
-              <CapabilityLink cta={c.cta} />
+                )}
+                <div className="relative flex flex-1 flex-col items-start justify-start text-left">
+                  <button
+                    type="button"
+                    aria-label={`Preview ${c.tag}`}
+                    aria-pressed={isActive}
+                    aria-controls="capability-showcase-media"
+                    onClick={() => select(i)}
+                    className="absolute inset-0 hidden rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 lg:block"
+                  />
+                  <span className="flex items-center gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className={`hidden h-2 w-2 shrink-0 transition-colors lg:block ${
+                        isActive ? "" : "bg-gray-300"
+                      }`}
+                      style={
+                        isActive ? { backgroundColor: c.color } : undefined
+                      }
+                    />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                      {c.tag}
+                    </span>
+                  </span>
+                  <h3
+                    className={`mt-1.5 block text-lg font-bold text-gray-900 leading-snug transition-colors ${
+                      isActive ? "" : "lg:text-gray-500"
+                    }`}
+                  >
+                    {c.title}
+                  </h3>
+                  <p
+                    className={`mt-1.5 block text-sm text-gray-600 leading-relaxed transition-colors ${
+                      isActive ? "" : "lg:text-gray-400"
+                    }`}
+                  >
+                    {c.description}
+                  </p>
+                </div>
+                <CapabilityLink cta={c.cta} />
+              </div>
             </div>
           );
         })}
@@ -316,15 +296,7 @@ export default function CapabilitiesSection({
           {heading}
         </h2>
 
-        {/* Mobile: the three as stacked cards. */}
-        <div className="mt-10 grid grid-cols-1 gap-5 lg:hidden">
-          {capabilities.map((capability) => (
-            <CapabilityCard key={capability.tag} capability={capability} />
-          ))}
-        </div>
-
-        {/* Desktop: one image over a row of three. */}
-        <div className="mt-8 hidden lg:block">
+        <div className="mt-10 lg:mt-8">
           <CapabilityShowcase capabilities={capabilities} />
         </div>
       </Container>

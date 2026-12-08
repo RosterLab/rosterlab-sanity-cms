@@ -1,5 +1,10 @@
 interface StructuredDataProps {
-  type?: "organization" | "website" | "article";
+  type?:
+    | "organization"
+    | "website"
+    | "article"
+    | "document"
+    | "softwareApplication";
   data?: Record<string, unknown>;
   isUSPage?: boolean;
 }
@@ -46,6 +51,17 @@ export default function StructuredData({
               url: "https://ehf.org",
             },
           ],
+        };
+      case "softwareApplication":
+        return {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "@id": "https://rosterlab.com/#software",
+          name: "RosterLab",
+          url: "https://rosterlab.com",
+          applicationCategory: "BusinessApplication",
+          description:
+            "Workforce scheduling software for automated roster generation and staff self-scheduling.",
         };
       case "website":
         return {

@@ -55,7 +55,7 @@ const webinars: Webinar[] = [
     description:
       "Watch Mike Peterson (Associate Radiology Manager) and Sunny Feng (Co-Founder of RosterLab) discuss how AI can support a more resilient healthcare workforce and reduce time spent on staff rostering.",
     href: "/webinars/building-a-resilient-workforce-with-ai-rostering-in-healthcare",
-    image: "/images/webinars/resilient-healthcare-thumbnail.png",
+    image: "/images/webinars/resilient-healthcare-thumbnail.webp",
     format: "Recording",
     category: "Healthcare",
     date: "10th December 2025",

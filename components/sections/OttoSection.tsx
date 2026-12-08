@@ -220,6 +220,15 @@ export default function OttoSection({
   // The mobile accordion can be shut entirely; the desktop column always has a
   // panel on show, so this only gates the small-screen layout.
   const [mobileCollapsed, setMobileCollapsed] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setIsDesktop(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
   // Each step lasts exactly as long as its clip, so a panel is never cut off
   // mid-answer. Real lengths arrive with the video metadata.
   const [durations, setDurations] = useState<number[]>(() =>
@@ -303,7 +312,7 @@ export default function OttoSection({
   // panel picks the conversation up halfway through. The others hold still so
   // they are not running down in the background.
   //
-  // Both layouts are in the DOM at once and only one is on screen, so every
+  // Both media placements are in the DOM and only one is on screen, so every
   // clip is checked against `offsetParent` — null for anything inside the
   // hidden layout. That keeps a clip from running behind the breakpoint it
   // does not belong to, without this component tracking the breakpoint itself.
@@ -372,14 +381,11 @@ export default function OttoSection({
           </div>
         </div>
 
-        {/* ---- Desktop: feature list on the left, pinned media panel right ----
-            Below lg this whole block is replaced by the accordion underneath,
-            which shows each clip inside the item that describes it. */}
-        <div className="mt-8 hidden lg:grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start [overflow-anchor:none]">
+        <div className="mt-12 lg:mt-8 lg:grid lg:grid-cols-2 lg:gap-16 lg:items-start [overflow-anchor:none]">
           {/* Media panel — sticks while the list scrolls past it. Capped by
               the viewport height as well as the column width, so the square
               never pushes the section past one screen. */}
-          <div className="lg:order-2 lg:sticky lg:top-24 lg:ml-auto lg:w-full lg:max-w-[calc(100svh-21rem)]">
+          <div className="hidden lg:block lg:order-2 lg:sticky lg:top-24 lg:ml-auto lg:w-full lg:max-w-[calc(100svh-21rem)]">
             <ChatPanel
               feature={active}
               className="lg:aspect-square lg:px-8 lg:py-10"
@@ -414,11 +420,18 @@ export default function OttoSection({
           </div>
 
           {/* Feature list — the active item sits on a panel that bleeds right. */}
-          <ul ref={listRef} className="flex flex-col lg:order-1">
+          <ul
+            ref={listRef}
+            className="flex flex-col border-t border-gray-200 lg:order-1 lg:border-t-0"
+          >
             {features.map((feature, index) => {
               const isActive = index === activeIndex;
+              const isOpen = isActive && !mobileCollapsed;
               return (
-                <li key={feature.title} className="group relative">
+                <li
+                  key={feature.title}
+                  className="group relative border-b border-gray-200 lg:border-b-0"
+                >
                   {/* Highlight panel: a wash of the step's panel colour with a
                       solid bar down its left edge, so the open step reads at a
                       glance and is tied to the clip beside it. */}
@@ -426,28 +439,28 @@ export default function OttoSection({
                     <>
                       <span
                         aria-hidden="true"
-                        className="absolute inset-0"
+                        className="absolute inset-0 hidden lg:block"
                         style={{
                           backgroundColor: `color-mix(in srgb, ${feature.color} 7%, white)`,
                         }}
                       />
                       <span
                         aria-hidden="true"
-                        className="absolute inset-y-0 left-0 w-1"
+                        className="absolute inset-y-0 left-0 hidden w-1 lg:block"
                         style={{ backgroundColor: feature.color }}
                       />
                     </>
                   ) : (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gray-50 opacity-0 transition-opacity group-hover:opacity-100"
+                      className="absolute inset-0 hidden lg:block bg-gray-50 opacity-0 transition-opacity group-hover:opacity-100"
                     />
                   )}
 
                   {/* Progress track: the fill runs to the end, then advances.
                       It lives only in this layout, so the accordion below does
                       not auto-advance and collapse an item mid-read. */}
-                  {isActive && (
+                  {isDesktop && isActive && (
                     <span
                       aria-hidden="true"
                       className="absolute inset-x-0 -top-px h-0.5 overflow-hidden bg-gray-200"
@@ -470,114 +483,68 @@ export default function OttoSection({
 
                   <button
                     type="button"
-                    onClick={() => setActiveIndex(index)}
-                    aria-current={isActive}
-                    className="relative w-full px-5 py-7 text-left sm:px-6 lg:py-6"
+                    onClick={() => {
+                      setActiveIndex(index);
+                      setMobileCollapsed(!isDesktop && isOpen);
+                    }}
+                    aria-current={isDesktop ? isActive : undefined}
+                    aria-expanded={isDesktop ? undefined : isOpen}
+                    className="relative w-full px-5 py-6 text-left sm:px-6"
                   >
-                    <h3
-                      className={`text-base md:text-lg font-semibold transition-colors ${
-                        isActive
-                          ? "text-gray-900"
-                          : "text-gray-400 group-hover:text-gray-700"
-                      }`}
-                    >
-                      {feature.title}
-                    </h3>
-                    <p
-                      className={`mt-2 text-sm leading-relaxed transition-colors ${
+                    <span className="flex items-start justify-between gap-4">
+                      <span
+                        className={`text-base md:text-lg font-semibold transition-colors ${
+                          isActive
+                            ? "text-gray-900"
+                            : "text-gray-900 lg:text-gray-400 lg:group-hover:text-gray-700"
+                        }`}
+                      >
+                        {feature.title}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="text-2xl font-light leading-5 text-gray-400 lg:hidden"
+                      >
+                        {isOpen ? "−" : "+"}
+                      </span>
+                    </span>
+                    <span
+                      className={`mt-2 block text-sm leading-relaxed transition-colors ${
                         isActive ? "text-gray-700" : "text-gray-400"
                       }`}
                     >
                       {feature.description}
-                    </p>
+                    </span>
                   </button>
+                  {isOpen && (
+                    <div className="px-5 pb-6 lg:hidden">
+                      <ChatPanel feature={feature}>
+                        {isNear && (
+                          <video
+                            // Mounted with the open item, so it always starts at
+                            // frame 0 and nothing runs while the item is shut.
+                            key={feature.video}
+                            ref={mobileVideoRef}
+                            src={feature.video}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="auto"
+                            aria-hidden="true"
+                            tabIndex={-1}
+                            className={clipClass(feature)}
+                            style={clipStyle(feature)}
+                          />
+                        )}
+                      </ChatPanel>
+                    </div>
+                  )}
                 </li>
               );
             })}
           </ul>
         </div>
-
-        {/* ---- Mobile: an accordion, one clip inside the item it belongs to ----
-            A pinned column has nowhere to pin on a phone, and the square panel
-            squeezed the chat window down to an unreadable width. Here the
-            heading and its description stay readable whether the item is open
-            or shut, and opening one drops the clip in beneath its own copy. */}
-        <ul className="mt-12 border-t border-gray-200 lg:hidden">
-          {features.map((feature, index) => {
-            const isOpen = index === activeIndex && !mobileCollapsed;
-            return (
-              <li
-                key={feature.title}
-                className={`border-b border-gray-200 transition-colors ${
-                  isOpen ? "bg-gray-50" : ""
-                }`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => {
-                    if (isOpen) {
-                      setMobileCollapsed(true);
-                      return;
-                    }
-                    setActiveIndex(index);
-                    setMobileCollapsed(false);
-                  }}
-                  className="w-full px-5 py-6 text-left"
-                >
-                  <span className="flex items-start gap-4">
-                    <span className="min-w-0 flex-1 text-base font-semibold text-gray-900">
-                      {feature.title}
-                    </span>
-                    {/* Reads as the control's state, and the button already
-                        carries that state for anyone not looking at it. */}
-                    <span
-                      aria-hidden="true"
-                      className="shrink-0 text-2xl font-light leading-5 text-gray-400"
-                    >
-                      {isOpen ? "\u2212" : "+"}
-                    </span>
-                  </span>
-
-                  {/* Description stays put either way — only the clip is
-                      behind the toggle. */}
-                  <span
-                    className={`mt-2 block text-sm leading-relaxed transition-colors ${
-                      isOpen ? "text-gray-600" : "text-gray-400"
-                    }`}
-                  >
-                    {feature.description}
-                  </span>
-                </button>
-
-                {isOpen && (
-                  <div className="px-5 pb-6">
-                    <ChatPanel feature={feature}>
-                      {isNear && (
-                        <video
-                          // Mounted with the open item, so it always starts at
-                          // frame 0 and nothing runs while the item is shut.
-                          key={feature.video}
-                          ref={mobileVideoRef}
-                          src={feature.video}
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          preload="auto"
-                          aria-hidden="true"
-                          tabIndex={-1}
-                          className={clipClass(feature)}
-                          style={clipStyle(feature)}
-                        />
-                      )}
-                    </ChatPanel>
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
       </Container>
     </section>
   );

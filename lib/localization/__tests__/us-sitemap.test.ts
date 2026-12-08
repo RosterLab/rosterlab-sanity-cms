@@ -52,6 +52,7 @@ test("sitemap includes public regional routes once and uses only real CMS dates"
       ),
     ),
   ).toBe(false);
+  expect(urls).not.toContain("https://rosterlab.com/start-free");
   const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
     (match) => match[1],
   );

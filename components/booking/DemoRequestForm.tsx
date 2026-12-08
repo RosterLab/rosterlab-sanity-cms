@@ -1,5 +1,7 @@
 "use client";
 
+import { runBestEffort } from "@/lib/analytics/best-effort";
+
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { HiArrowRight, HiCheck } from "react-icons/hi";
@@ -82,17 +84,20 @@ export default function DemoRequestForm({
       });
       if (!response.ok) throw new Error(`Request failed (${response.status})`);
       setSubmitted(true);
-      await analytics.identify(String(data.email), {
-        email: String(data.email),
-        name: String(data.name),
-      });
-      analytics.track("demo_request_submitted", {
-        detected_country: decision.countryCode,
-        market_access_policy_version: decision.policyVersion,
-        industry,
-        referral_source: referralSource || undefined,
-        roster_size: rosterSize || undefined,
-        decision_role: decisionRole,
+      // The request is accepted even if analytics is blocked or unavailable.
+      runBestEffort("demo request tracking", () => {
+        analytics.identify(String(data.email), {
+          email: String(data.email),
+          name: String(data.name),
+        });
+        analytics.track("demo_request_submitted", {
+          detected_country: decision.countryCode,
+          market_access_policy_version: decision.policyVersion,
+          industry,
+          referral_source: referralSource || undefined,
+          roster_size: rosterSize || undefined,
+          decision_role: decisionRole,
+        });
       });
     } catch {
       setError("We couldn't submit your request. Please try again.");

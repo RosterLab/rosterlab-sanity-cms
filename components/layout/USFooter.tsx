@@ -226,6 +226,14 @@ export default function USFooter() {
               </li>
               <li>
                 <Link
+                  href="/us/enterprise"
+                  className="text-gray-600 hover:text-blue-600 transition-colors text-sm"
+                >
+                  Enterprise & integrations
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/us/pricing"
                   className="text-gray-600 hover:text-blue-600 transition-colors text-sm"
                 >

@@ -6,8 +6,10 @@ Allow: /
 Disallow: /studio/
 
 # Disallow test pages
-Disallow: /test-2/
-Disallow: /test-modal/
+Disallow: /test-ai-bar$
+Disallow: /test-hero$
+Disallow: /test-identify$
+Disallow: /test-modals$
 
 # Disallow favicon indexing
 Disallow: /favicon.ico

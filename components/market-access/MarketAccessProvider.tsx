@@ -84,6 +84,10 @@ export function MarketAccessProvider({ children }: { children: ReactNode }) {
     const queryString = params.toString();
     const query = queryString ? `?${queryString}` : "";
 
+    // A stalled request must settle into the existing request-review fallback.
+    const timeout = window.setTimeout(() => {
+      controller.abort(new Error("Market access timed out"));
+    }, 8000);
     fetch(`/api/market-access${query}`, {
       cache: "no-store",
       credentials: "omit",
@@ -108,7 +112,10 @@ export function MarketAccessProvider({ children }: { children: ReactNode }) {
         });
       })
       .catch((error) => {
-        if (error instanceof DOMException && error.name === "AbortError")
+        if (
+          controller.signal.reason instanceof DOMException &&
+          controller.signal.reason.name === "AbortError"
+        )
           return;
         setDecision(FAIL_CLOSED_DECISION);
         setStatus("error");
@@ -118,9 +125,13 @@ export function MarketAccessProvider({ children }: { children: ReactNode }) {
             failure: error instanceof Error ? error.message : "unknown",
           });
         });
-      });
+      })
+      .finally(() => window.clearTimeout(timeout));
 
-    return () => controller.abort();
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
   }, []);
 
   const value = useMemo<MarketAccessContextValue>(

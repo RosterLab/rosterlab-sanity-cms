@@ -163,8 +163,8 @@ function Row({
                 // over a solid fill instead: exact, whatever the file's own
                 // colours are.
                 <span
-                  role="img"
-                  aria-label={logo.alt}
+                  role={copy === 0 ? "img" : undefined}
+                  aria-label={copy === 0 ? logo.alt : undefined}
                   style={
                     {
                       "--logo-h": `${logo.opticalHeight}px`,
@@ -185,7 +185,7 @@ function Row({
               ) : (
                 <Image
                   src={logo.src}
-                  alt={logo.alt}
+                  alt={copy === 0 ? logo.alt : ""}
                   width={Math.round(logo.opticalHeight * logo.aspectRatio)}
                   height={logo.opticalHeight}
                   style={

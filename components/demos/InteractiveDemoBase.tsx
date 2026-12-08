@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import SiteLayout from "@/components/layout/SiteLayout";
@@ -54,6 +55,7 @@ interface InteractiveDemoBaseProps {
 }
 
 export default function InteractiveDemoBase({
+  region,
   regionalContent,
   className = "",
 }: InteractiveDemoBaseProps) {
@@ -70,6 +72,9 @@ export default function InteractiveDemoBase({
 
     return () => window.removeEventListener("resize", checkDevice);
   }, []);
+
+  const prefix = region === "us" ? "/us" : "";
+  const { schedules } = regionalContent.terminology;
 
   return (
     <SiteLayout>
@@ -101,7 +106,7 @@ export default function InteractiveDemoBase({
                   />
                 ) : (
                   <iframe
-                    title="Rosterlab interactive media"
+                    title="Interactive RosterLab product walkthrough"
                     loading="lazy"
                     className="w-full h-full"
                     allowFullScreen
@@ -111,6 +116,37 @@ export default function InteractiveDemoBase({
               </div>
             </div>
           </div>
+          <section className="mx-auto max-w-4xl rounded-lg bg-white p-6 sm:p-8">
+            <h2 className="mb-4 text-2xl font-bold text-neutral-900">
+              The RosterLab workflow
+            </h2>
+            <ol className="list-decimal space-y-3 pl-5 text-neutral-700">
+              <li>
+                Set up staff, shift coverage, skill requirements and work rules.
+              </li>
+              <li>
+                Collect staff availability and preferences with{" "}
+                <Link
+                  className="text-blue-700 underline"
+                  href={`${prefix}/feature/self-scheduling`}
+                >
+                  self-scheduling
+                </Link>
+                .
+              </li>
+              <li>
+                Generate {schedules} automatically, then review coverage and
+                check for requirements that need attention.
+              </li>
+              <li>
+                Publish the approved {schedules} so staff can see their shifts.
+              </li>
+              <li>
+                Handle changes after publishing, including shift swaps and open
+                shifts.
+              </li>
+            </ol>
+          </section>
         </Container>
       </div>
 

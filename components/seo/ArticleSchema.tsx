@@ -1,9 +1,14 @@
+interface ArticleAuthor {
+  name: string;
+  type?: "Person" | "Organization";
+}
+
 export interface ArticleSchemaProps {
   title: string;
   description: string;
   // A single author or several co-authors; schema.org accepts either shape.
-  author: { name: string } | { name: string }[];
-  publishedTime: string;
+  author: ArticleAuthor | ArticleAuthor[];
+  publishedTime?: string;
   modifiedTime?: string;
   image?: string;
   url: string;
@@ -28,7 +33,10 @@ export default function ArticleSchema({
     description: description,
     author: (Array.isArray(author) ? author : [author])
       .filter((person) => person?.name)
-      .map((person) => ({ "@type": "Person", name: person.name })),
+      .map((person) => ({
+        "@type": person.type ?? "Person",
+        name: person.name,
+      })),
     publisher: {
       "@type": "Organization",
       name: "RosterLab",
@@ -37,7 +45,7 @@ export default function ArticleSchema({
         url: "https://rosterlab.com/images/rosterlab-logo.png",
       },
     },
-    datePublished: publishedTime,
+    ...(publishedTime && { datePublished: publishedTime }),
     ...(modifiedTime && { dateModified: modifiedTime }),
     ...(image && {
       image: {
