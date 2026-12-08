@@ -1,0 +1,21 @@
+# RosterLab
+
+> RosterLab is workforce rostering and scheduling software for healthcare and other shift-based teams.
+
+## Global
+
+- [Automated rostering](https://rosterlab.com/feature/automated-rostering)
+- [Pricing and plan comparison](https://rosterlab.com/pricing)
+- [Enterprise, security and integrations](https://rosterlab.com/enterprise)
+- [Case studies](https://rosterlab.com/case-studies)
+- [Product tour](https://rosterlab.com/staff-rostering-interactive-demo)
+- [Demo booking and requests](https://rosterlab.com/book-a-demo)
+
+## United States
+
+- [Automated scheduling](https://rosterlab.com/us/feature/auto-scheduling)
+- [Pricing and plan comparison](https://rosterlab.com/us/pricing)
+- [Enterprise, security and integrations](https://rosterlab.com/us/enterprise)
+- [Case studies](https://rosterlab.com/us/case-studies)
+- [Product tour](https://rosterlab.com/us/product-tour)
+- [Demo booking and requests](https://rosterlab.com/us/book-a-demo)

@@ -10,11 +10,11 @@ import SurveyPreferencesClient from "@/app/tools/survey-preferences/client";
 export const metadata: Metadata = resourceMetadata({
   title: "Holiday Shift Preference Survey & Assignment",
   description:
-    "Collect preferences for holiday shifts this season. Then use the auto-distribution feature to fairly assignment shifts - no login required.",
+    "Collect preferences for holiday shifts this season. Then use the auto-distribution feature to assign shifts fairly - no login required.",
   openGraph: {
     title: "Holiday Shift Preferences Survey & Automated Assignment",
     description:
-      "Collect preferences for holiday shifts this season. Then use the auto-distribution feature to fairly assignment shifts - no login required.",
+      "Collect preferences for holiday shifts this season. Then use the auto-distribution feature to assign shifts fairly - no login required.",
     type: "website",
     images: [
       {

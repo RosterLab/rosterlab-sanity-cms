@@ -31,6 +31,10 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  // The sitemap inventories page and layout files even on traced deployments.
+  outputFileTracingIncludes: {
+    "/sitemap.xml": ["./app/**/page.tsx", "./app/**/layout.tsx"],
+  },
   trailingSlash: false, // Explicitly set to false to avoid redirect chains
   images: {
     domains: ["cdn.sanity.io", "rosterlab.com"],
@@ -130,10 +134,19 @@ const nextConfig: NextConfig = {
       //                               background rather than in a visitor's
       //                               request.
       //
+      // Signup eligibility varies by visitor and must never be cached.
+      {
+        source: "/start-free",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "Netlify-CDN-Cache-Control", value: "no-store" },
+        ],
+      },
       // Scoped away from /_next/* (immutable assets), /api/*, and the
       // authenticated/preview surfaces, which must never be shared-cached.
       {
-        source: "/:path((?!_next/|api/|studio|draft|azure-ad).*)",
+        source:
+          "/:path((?!_next/|api/|studio|draft|azure-ad|start-free(?:/|$)).*)",
         // Let Next and the Netlify adapter handle private Draft Mode responses.
         missing: [{ type: "cookie", key: "__prerender_bypass" }],
         headers: [
@@ -193,7 +206,7 @@ const nextConfig: NextConfig = {
       // Only normalize numbered variants of logos that actually exist.
       {
         source:
-          "/images/logos/new-logos/:logo(central_island|ver_services_hawkes_bay|peticare|hospice_west_auckland|legalaid|singhealth|st_george).svg-:suffix(\\d+)",
+          "/images/logos/new-logos/:logo(central_island|ver_services_hawkes_bay|peticare|hospice_west_auckland|legalaid|singhealth|st_george|syd_kids).svg-:suffix(\\d+)",
         destination: "/images/logos/new-logos/:logo.svg",
         permanent: true,
       },

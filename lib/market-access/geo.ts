@@ -1,8 +1,10 @@
 import type { NextRequest } from "next/server";
 import { normalizeCountryCode } from "./policy";
 
-function countryFromNetlifyHeader(request: NextRequest): string | null {
-  const raw = request.headers.get("x-nf-geo");
+function countryFromNetlifyHeader(
+  headers: Pick<Headers, "get">,
+): string | null {
+  const raw = headers.get("x-nf-geo");
   if (!raw) return null;
 
   try {
@@ -16,15 +18,27 @@ function countryFromNetlifyHeader(request: NextRequest): string | null {
 }
 
 export function detectRequestCountry(request: NextRequest): string | null {
+  return resolveCountry(
+    request.headers,
+    request.nextUrl.searchParams.get("test-country"),
+    (request as NextRequest & { geo?: { country?: string } }).geo?.country,
+  );
+}
+
+export function resolveCountry(
+  headers: Pick<Headers, "get">,
+  testCountry?: string | null,
+  platformCountry?: string,
+): string | null {
   if (
-    process.env.NODE_ENV !== "production" ||
-    process.env.MARKET_ACCESS_ALLOW_TEST_COUNTRY === "true"
+    testCountry &&
+    (process.env.NODE_ENV !== "production" ||
+      process.env.MARKET_ACCESS_ALLOW_TEST_COUNTRY === "true")
   ) {
-    const testCountry = request.nextUrl.searchParams.get("test-country");
-    if (testCountry) return normalizeCountryCode(testCountry);
+    return normalizeCountryCode(testCountry);
   }
 
-  const frameworkGeo = normalizeCountryCode((request as any).geo?.country);
+  const frameworkGeo = normalizeCountryCode(platformCountry);
   if (frameworkGeo) return frameworkGeo;
 
   const headerNames = [
@@ -36,9 +50,9 @@ export function detectRequestCountry(request: NextRequest): string | null {
     "x-detected-country",
   ];
   for (const headerName of headerNames) {
-    const country = normalizeCountryCode(request.headers.get(headerName));
+    const country = normalizeCountryCode(headers.get(headerName));
     if (country) return country;
   }
 
-  return countryFromNetlifyHeader(request);
+  return countryFromNetlifyHeader(headers);
 }

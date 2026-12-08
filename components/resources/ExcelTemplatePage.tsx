@@ -1,3 +1,4 @@
+import DownloadableTemplateSchema from "@/components/seo/DownloadableTemplateSchema";
 import { getClient } from "@/sanity/lib/client";
 import { groq } from "next-sanity";
 import { draftMode } from "next/headers";
@@ -120,6 +121,25 @@ export function createExcelTemplatePage(isUS = false) {
       : client.fetch(recommendedPostsQuery));
     return (
       <SiteLayout>
+        <DownloadableTemplateSchema
+          name={
+            isUS
+              ? "Free Staff Schedule Template for Excel"
+              : "Free Staff Roster Template for Excel"
+          }
+          description={
+            isUS
+              ? "A free Excel template for planning six weeks of staff schedules."
+              : "A free Excel template for planning six weeks of staff rosters."
+          }
+          path={
+            isUS
+              ? "/us/templates/free-staff-schedule-template-excel"
+              : "/templates/free-staff-roster-template-excel"
+          }
+          format="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          isUS={isUS}
+        />
         <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
           {/* Hero Section - Server Rendered */}
           <div className="py-20">

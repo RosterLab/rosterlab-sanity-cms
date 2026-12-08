@@ -225,6 +225,14 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <Link
+                  href="/enterprise"
+                  className="text-gray-600 hover:text-blue-600 transition-colors text-sm"
+                >
+                  Enterprise & integrations
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/pricing"
                   className="text-gray-600 hover:text-blue-600 transition-colors text-sm"
                 >

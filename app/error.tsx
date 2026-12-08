@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Button from "@/components/ui/Button";
+import { retryClientError } from "@/lib/monitoring/retry-client-error";
 import { captureClientException } from "@/lib/monitoring/posthog-client";
 
 export default function Error({
@@ -39,7 +40,7 @@ export default function Error({
         {/* Action buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
           <Button
-            onClick={reset}
+            onClick={() => retryClientError(error, reset)}
             className="bg-blue-600 text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-blue-700 transition-colors"
             analyticsLabel="Try Again"
             analyticsLocation="Error Page"

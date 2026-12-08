@@ -169,32 +169,47 @@ const SCREEN = { w: 2560, h: 1300 };
  * the animation is worth. The poster carries the screen until then, and it is
  * the video's own first frame, so nothing moves when the src lands.
  */
-function useDeferredSrc(enabled: boolean, locale: Locale) {
+function useDeferredSrc(
+  enabled: boolean,
+  locale: Locale,
+  mediaRef: React.RefObject<HTMLDivElement | null>,
+) {
   const [src, setSrc] = useState<string | undefined>(undefined);
   useEffect(() => {
-    if (!enabled) return;
+    const media = mediaRef.current;
+    if (!enabled || !media) return;
+    let observer: IntersectionObserver | undefined;
     let cancelled = false;
-    const start = () => {
-      if (cancelled) return;
-      const idle = (
-        window as unknown as { requestIdleCallback?: typeof setTimeout }
-      ).requestIdleCallback;
-      const cuts = VIDEO_SRC[locale];
-      const chosen = window.matchMedia(`(max-width: ${MOBILE_VIDEO_MAX_W}px)`)
-        .matches
-        ? cuts.mobile
-        : cuts.desktop;
-      if (typeof idle === "function") idle(() => !cancelled && setSrc(chosen));
-      else window.setTimeout(() => !cancelled && setSrc(chosen), 300);
+    const observe = () => {
+      const reveal = () => {
+        if (cancelled) return;
+        const cuts = VIDEO_SRC[locale];
+        setSrc(
+          window.matchMedia(`(max-width: ${MOBILE_VIDEO_MAX_W}px)`).matches
+            ? cuts.mobile
+            : cuts.desktop,
+        );
+      };
+      if (typeof IntersectionObserver === "undefined") return reveal();
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          observer?.disconnect();
+          reveal();
+        },
+        { rootMargin: "100px" },
+      );
+      observer.observe(media);
     };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    if (document.readyState === "complete") observe();
+    else window.addEventListener("load", observe, { once: true });
     return () => {
       cancelled = true;
-      window.removeEventListener("load", start);
+      observer?.disconnect();
+      window.removeEventListener("load", observe);
     };
-  }, [enabled, locale]);
-  return src;
+  }, [enabled, locale, mediaRef]);
+  return enabled ? src : undefined;
 }
 
 /**
@@ -226,7 +241,7 @@ export default function LandingHero({
   const posterBase = POSTER_BASE[locale];
   const webpSrcSet = posterSrcSet(posterBase, "webp");
   const avifSrcSet = locale === "au" ? posterSrcSet(posterBase, "avif") : null;
-  const videoSrc = useDeferredSrc(!reduceMotion, locale);
+  const videoSrc = useDeferredSrc(!reduceMotion, locale, windowRef);
   const [readyVideoSrc, setReadyVideoSrc] = useState<string>();
 
   useEffect(() => {
@@ -542,15 +557,22 @@ export default function LandingHero({
                 {/* Serve the pre-encoded poster directly at the selected width. */}
                 <picture>
                   {avifSrcSet && (
-                    <source type="image/avif" srcSet={avifSrcSet} sizes={POSTER_SIZES} />
+                    <source
+                      type="image/avif"
+                      srcSet={avifSrcSet}
+                      sizes={POSTER_SIZES}
+                    />
                   )}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`${posterBase}.webp`}
                     srcSet={webpSrcSet}
                     sizes={POSTER_SIZES}
-                    alt=""
-                    aria-hidden="true"
+                    alt={
+                      locale === "us"
+                        ? "RosterLab schedule grid showing employees, open shifts, and controls to generate and publish a schedule"
+                        : "RosterLab roster grid showing employees, open shifts, and controls to generate and publish a roster"
+                    }
                     fetchPriority="high"
                     decoding="async"
                     className="absolute inset-0 block h-full w-full object-cover"

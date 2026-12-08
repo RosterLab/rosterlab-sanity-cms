@@ -47,7 +47,7 @@ export function loadPostHog(): Promise<PostHog | null> {
         // session replay.
         autocapture: true,
         capture_pageview: true,
-        capture_pageleave: false,
+        capture_pageleave: true,
         capture_heatmaps: true,
         capture_dead_clicks: false,
         capture_performance: true,

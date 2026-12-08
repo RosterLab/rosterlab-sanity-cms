@@ -55,18 +55,10 @@ const MEDIA_BOX = "h-[220px] sm:h-[300px] lg:h-[420px] xl:h-[480px]";
  */
 const SECTION_MIN_H = "lg:min-h-[672px]";
 
-/**
- * Slot width hint for the responsive srcset. The unscaled media box is
- * ~55vw beside the text and ~92vw once stacked (860px once the container
- * stops growing at 1536px), but `scale` paints the asset wider than its
- * box — so the hint has to be scaled with it. Undershooting here makes
- * the browser pick a candidate that renders soft.
- */
+/** Width of the scaled image inside the grid at each container breakpoint. */
 function heroSizes(scale: number) {
-  const fixed = Math.round(860 * scale);
-  const lg = Math.round(55 * scale);
-  const base = Math.min(100, Math.round(92 * scale));
-  return `(min-width: 1536px) ${fixed}px, (min-width: 1024px) ${lg}vw, ${base}vw`;
+  const pixels = (width: number) => Math.round(width * scale);
+  return `(min-width: 1448px) ${pixels(728)}px, (min-width: 1328px) ${pixels(661)}px, (min-width: 1024px) ${pixels(518)}px, (min-width: 800px) ${pixels(720)}px, (min-width: 672px) ${pixels(592)}px, calc((100vw - 64px) * ${scale})`;
 }
 
 /**
@@ -204,7 +196,6 @@ export default function SolutionHero({
                 alt={image.alt}
                 fill
                 priority
-                fetchPriority="high"
                 sizes={heroSizes(image.scale ?? 1)}
                 style={
                   image.scale && image.scale !== 1

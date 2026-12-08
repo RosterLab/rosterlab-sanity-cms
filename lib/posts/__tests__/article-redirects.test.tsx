@@ -58,3 +58,19 @@ test.each([
 ])("leaves unrelated links unchanged: %s", (href) => {
   expect(canonicalArticleHref(href)).toBe(href);
 });
+
+test.each([
+  [
+    "/blog/healthcare-scheduling-software-buyers-guide",
+    "/blog/healthcare-rostering-software-buyers-guide",
+  ],
+  [
+    "/us/blog/healthcare-rostering-software-buyers-guide",
+    "/us/blog/healthcare-scheduling-software-buyers-guide",
+  ],
+])("corrects the buyer’s-guide slug within its region", (source, target) => {
+  expect(canonicalArticleHref(source + "?ref=guide#pricing")).toBe(
+    target + "?ref=guide#pricing",
+  );
+  expect(canonicalArticleHref(target)).toBe(target);
+});
