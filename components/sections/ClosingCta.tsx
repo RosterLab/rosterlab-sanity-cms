@@ -8,6 +8,7 @@ interface ClosingCtaProps {
   headingClassName?: string;
   description?: string;
   containerClassName?: string;
+  sectionClassName?: string;
   descriptionClassName?: string;
   children: ReactNode;
 }
@@ -18,11 +19,12 @@ export default function ClosingCta({
   headingClassName,
   description,
   containerClassName,
+  sectionClassName,
   descriptionClassName,
   children,
 }: ClosingCtaProps) {
   return (
-    <section aria-labelledby={headingId} className="py-16 md:py-20">
+    <section aria-labelledby={headingId} className={cn("py-16 md:py-20", sectionClassName)}>
       <Container className={containerClassName}>
         <div className="relative overflow-hidden rounded-2xl bg-[#3B7FE8] px-6 py-16 text-center text-white sm:px-12 md:py-24">
           <svg
