@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DemoLinkStatus from "./DemoLinkStatus";
 import Container from "@/components/ui/Container";
 import IndustryHero from "@/components/sections/IndustryHero";
 import Button from "@/components/ui/Button";
@@ -85,9 +86,9 @@ const CAPABILITIES = [
     },
   },
   {
-    title: "Make it easier to fill vacant shifts",
+    title: "Make it easier to manage shift changes",
     description:
-      "When extra cover is needed, offer available shifts directly to eligible staff through the RosterLab app. Keep track of who has picked up a shift and where cover is still needed.",
+      "Publish the roster to the RosterLab app so staff can see their shifts and request swaps. When someone calls in sick, offer the vacant shift to eligible staff and see who picks it up or where cover is still needed.",
     link: {
       label: "Explore open shifts",
       href: "/feature/open-shifts",
@@ -134,7 +135,7 @@ const FAQ_ITEMS = [
     question:
       "Can RosterLab help us plan staffing around care minutes targets?",
     answer:
-      "For Australian aged care providers, staffing levels, shift lengths and skill requirements can be configured to support workforce planning around care minutes targets. Our team can discuss your requirements and the available reporting options during setup.",
+      "Australian residential aged care providers can configure staffing levels, shift lengths and skill requirements to help plan around their facility’s care-minutes target. During setup, we’ll confirm which roster data you can export for reporting.",
   },
   {
     question:
@@ -153,10 +154,20 @@ const FAQ_ITEMS = [
       'Yes. Staff can submit leave requests, update their availability and indicate their preferred shifts through the <a class="underline" href="/solutions/staff-roster-mobile-app">RosterLab mobile app</a>. Approved leave and staff preferences are taken into account when generating the roster.',
   },
   {
+    question: "Can we use RosterLab for time and attendance and timesheets?",
+    answer:
+      'Yes. Start with your published roster and record the hours staff actually worked, including changes to start times, finish times and breaks. Managers can review and approve <a class="underline" href="https://help.rosterlab.com/en/articles/11925748-timesheets">timesheets</a> and export them as a CSV for payroll.',
+  },
+  {
     question:
       "Can RosterLab work with our existing payroll and workforce systems?",
     answer:
       "RosterLab offers enterprise integrations and API access. We'll review your existing systems and confirm the supported connections, export options and setup your organisation needs.",
+  },
+  {
+    question: "Does RosterLab schedule in-home care visits?",
+    answer:
+      "RosterLab schedules staff shifts at residential care facilities. Providers that assign carers or nurses to individual homes and plan travel routes need a separate home care scheduling tool.",
   },
 ];
 
@@ -193,7 +204,7 @@ export default function AgedCarePage() {
             aged care providers
           </>
         }
-        description="Aged care rostering software that helps you balance residents' care needs, staff wellbeing and employment requirements."
+        description="Rostering software for residential aged care that helps you balance residents' care needs, staff wellbeing and employment requirements."
         analyticsLocation={LOCATION}
         primaryCta={{
           href: "/book-a-demo",
@@ -230,9 +241,9 @@ export default function AgedCarePage() {
               delay={0.12}
               className="mt-6 text-lg text-gray-600 leading-relaxed"
             >
-              Your time is better spent caring for residents and supporting your
-              team, not wrestling with next week’s roster. Let RosterLab handle
-              the scheduling, so you can focus on what matters most.
+              Set overnight registered nurse coverage and skill requirements for
+              your dementia care wing. RosterLab drafts the roster around those
+              needs and flags gaps before you publish.
             </Reveal>
           </div>
 
@@ -420,6 +431,7 @@ export default function AgedCarePage() {
               </p>
               <Link
                 href="/book-a-demo"
+                prefetch
                 className="group mt-6 inline-flex items-center gap-2 text-base font-semibold text-[#2563EB] transition hover:text-[#1F2A5C]"
               >
                 Discuss your aged care setup
@@ -427,6 +439,7 @@ export default function AgedCarePage() {
                   aria-hidden="true"
                   className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                 />
+                <DemoLinkStatus />
               </Link>
             </div>
           </div>
