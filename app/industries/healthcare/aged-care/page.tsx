@@ -49,7 +49,7 @@ const CARE_SETTINGS = [
   "Residential aged care",
   "Dementia care",
   "High-dependency care",
-  "Respite care",
+  "Residential respite care",
 ];
 
 const BENEFITS = [
