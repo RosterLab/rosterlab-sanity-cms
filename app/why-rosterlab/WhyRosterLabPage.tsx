@@ -284,26 +284,35 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
 
       <section
         aria-labelledby="rostering-roi-heading"
-        className="bg-[#141B3F] py-12 text-white md:py-16"
+        className="relative isolate overflow-hidden bg-[#141B3F] py-16 text-white md:py-24"
       >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 300 620"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="22"
+          className="pointer-events-none absolute -right-32 top-1/2 -z-10 h-[145%] min-h-[800px] w-auto -translate-y-1/2 -scale-x-100 text-[#355486]/45 md:-right-24"
+        >
+          <rect x="11" y="11" width="278" height="128" rx="64" />
+          <rect x="11" y="231" width="178" height="128" rx="64" />
+          <circle cx="60" cy="530" r="49" />
+        </svg>
         <Container className="max-w-[85rem]">
-          <div className="grid gap-8 text-left lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-x-10 lg:gap-y-4 xl:gap-x-14">
-            <div className="min-w-0 text-center lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:text-left">
-              <h2
-                id="rostering-roi-heading"
-                className={`scroll-mt-24 ${sectionHeadingClass}`}
-              >
-                Real impact.{" "}<br />
-                Backed by results.
-              </h2>
-              <div>
-                <p className="mx-auto mt-4 max-w-xl text-balance text-base leading-relaxed text-white/90 lg:mx-0 lg:mt-0">
-                  {t(
-                    "The proof is in the results. Here's what organisations have achieved with RosterLab.",
-                  )}
-                </p>
-
-                <ul className="mt-6 grid divide-y divide-white/20 sm:grid-cols-3 sm:divide-y-0 md:mt-8">
+          <div className="text-center lg:text-left">
+            <h2
+              id="rostering-roi-heading"
+              className={`scroll-mt-24 ${sectionHeadingClass}`}
+            >
+              Real impact. Backed by results.
+            </h2>
+            <p className="mx-auto mt-5 max-w-4xl text-balance text-base leading-relaxed text-white/90 lg:mx-0">
+              {t("The proof is in the results. Here's what organisations have achieved with RosterLab.")}
+            </p>
+          </div>
+          <div className="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16 xl:gap-20">
+            <div className="min-w-0 text-center lg:text-left">
+                <ul className="grid gap-6 sm:grid-cols-3 sm:gap-5">
                   {[
                     { value: "~90%", label: "less time spent on rostering" },
                     { value: "~5%", label: "improvement in staffing efficiency" },
@@ -311,12 +320,12 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
                   ].map(({ value, label }) => (
                     <li
                       key={label}
-                      className="py-7 sm:px-3 sm:py-5 md:py-6 lg:first:pl-0 lg:last:pr-0"
+                      className="py-2"
                     >
-                      <span className="block text-[2.5rem] font-medium leading-none tracking-tight text-[#03FABF] md:text-5xl lg:text-[2.5rem] xl:text-5xl">
+                      <span className="block text-[2.5rem] font-medium leading-none tracking-tight text-[#93C5FD] md:text-5xl lg:text-[2.5rem] xl:text-5xl">
                         {value}
                       </span>
-                      <span className="mx-auto mt-3 block text-pretty text-base leading-relaxed text-white/90 sm:mt-2 sm:max-w-[11rem] sm:text-balance lg:mx-0">
+                      <span className="mx-auto mt-3 block text-pretty text-base leading-relaxed text-white/90 sm:mt-2 sm:max-w-[12rem] sm:text-balance lg:mx-0">
                         {t(label)}
                       </span>
                     </li>
@@ -328,7 +337,7 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
                     href={href("/tools/roi-calculator")}
                     label="Calculate your ROI"
                     onDark
-                    className="text-[#03FABF] hover:text-white focus-visible:text-white"
+                    className="text-[#93C5FD] hover:text-white focus-visible:text-white"
                     analyticsLocation={analyticsLocation}
                     analyticsProperties={{
                       cta_type: "roi_calculator",
@@ -337,7 +346,6 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
                     }}
                   />
                 </div>
-              </div>
             </div>
             <RoiTestimonials analyticsLocation={`${analyticsLocation} ROI`} />
           </div>
