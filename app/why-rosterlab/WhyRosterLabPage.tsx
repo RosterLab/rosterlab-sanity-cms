@@ -33,7 +33,7 @@ const reasonsToChoose: Feature[] = [
   {
     title: "Solves the whole roster at once",
     highlight: "Built to solve",
-    description: "Our purpose-built AI optimisation engine solves the entire roster at once, accounting for clinical coverage, skill mix, employment agreements and staff preferences. Days of manual planning, down to minutes.",
+    description: "Our purpose-built AI optimisation engine solves the entire roster at once, accounting for clinical coverage, skill mix, employment agreements and staff preferences — days of manual planning, down to minutes.",
     link: { label: "Explore AI rostering", href: "/solutions/ai-roster-generator" },
   },
   {
@@ -68,10 +68,10 @@ const alternativeComparisons = [
     icon: PiBuildings,
     question: "We already have scheduling. Why add another platform?",
     rosterlab:
-      "RosterLab is designed to complement your existing workforce systems, adding advanced rostering capabilities and the flexibility to accommodate the full range of your clinical staffing requirements.",
+      "RosterLab works alongside your existing workforce systems, adding specialist AI rostering capabilities to meet the full range of your clinical staffing requirements.",
     alternativeLabel: "Your existing workforce management platform",
     alternative:
-      "Scheduling is one of many functions within a workforce management system. Its breadth may leave gaps in the depth and flexibility individual clinical services need.",
+      "Scheduling is one of many functions within a workforce management system. It can fall short when services run around the clock, staffing needs change and employment agreements shape who can work each shift.",
   },
   {
     category: "General rostering tool",
@@ -81,7 +81,7 @@ const alternativeComparisons = [
       "RosterLab goes beyond conventional shift scheduling, with the ability to model complex clinical requirements and account for how each staffing decision affects the rest of the roster.",
     alternativeLabel: "General rostering tool",
     alternative:
-      "Healthcare rostering comes with requirements that general scheduling software isn't always equipped to handle, leaving some of the most demanding aspects of the job to your team.",
+      "Healthcare rostering comes with requirements that general scheduling software isn't always equipped to handle, leaving the most demanding aspects of the job to your team.",
   },
   {
     category: "Other medical rostering software",
@@ -91,14 +91,14 @@ const alternativeComparisons = [
       "Our technology is built to optimise, not just automate. We give teams the tools to assess roster quality, refine the underlying rules and explore better staffing arrangements.",
     alternativeLabel: "Other medical rostering software",
     alternative:
-      "Medical rostering platforms differ in the quality of the rosters they produce, the manual effort involved and the depth of specialist support they provide.",
+      "Medical rostering platforms differ in the quality of their rosters, the work needed to get them ready to publish, and the specialist support available to your team.",
   },
   {
     category: "General-purpose AI tools",
     icon: PiSparkle,
     question: "Could we just use ChatGPT, Claude or Copilot to build our rosters?",
     rosterlab:
-      "RosterLab turns your staffing requirements into a roster you can verify. A dedicated solver optimises allocations against your workforce data and rules, with built-in checks to identify gaps and breaches before publication.",
+      "Staffing rules are built into the rostering process, not left to a prompt. A dedicated solver works with your workforce data and configured requirements, with checks to flag coverage gaps, skill mismatches and rule breaches before publication.",
     alternativeLabel: "General-purpose AI tools",
     alternative:
       "General-purpose AI tools can produce a convincing roster without necessarily producing a valid one. Gaps in clinical cover, breaches of employment agreements and fatigue risks can go unnoticed.",
@@ -392,7 +392,7 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
       {/* FAQ Section */}
       <section
         aria-labelledby="why-rosterlab-faq-heading"
-        className="bg-white py-16 md:py-24"
+        className="bg-white pt-16 pb-12 md:pt-24 md:pb-16"
       >
         <Container className="max-w-[85rem]">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
@@ -432,11 +432,6 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
                   answer: `Yes, and those departments don't need to roster in the same way. A nursing ward, an emergency department and a radiology service can each have their own staffing models, rules and rostering workflows within RosterLab. <a class="font-medium text-blue-700 underline underline-offset-4" href="${href("/industries/healthcare")}">See all the healthcare specialities we support</a>.`,
                 },
                 {
-                  question: "Can I review and adjust AI-generated rosters?",
-                  answer:
-                    "Absolutely. You can review and adjust every AI-generated roster in RosterLab before it's published. The AI does the heavy lifting, while your team stays in control of the final roster.",
-                },
-                {
                   question: "How quickly can we see results with RosterLab?",
                   answer: `<p>Teams can expect to see measurable results from their very first roster. At one tertiary hospital emergency department in Sydney, RosterLab <a class="font-medium text-blue-700 underline underline-offset-4" href="${href("/case-studies/sydney-tertiary-hospital-saves-300-hours-with-ai-rostering")}">reduced the time spent rostering by 70%</a> on the first roster alone.</p>
                     <p class="mt-4">The extent of the savings will depend on the complexity of your rosters and how much manual work goes into creating and maintaining them today.</p>`,
@@ -461,6 +456,7 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
       </section>
 
       <ClosingCta
+        sectionClassName="pt-0 md:pt-0"
         containerClassName="max-w-[85rem]"
         heading={t("Your next roster could be a whole lot easier")}
         headingId="why-rosterlab-cta-heading"
