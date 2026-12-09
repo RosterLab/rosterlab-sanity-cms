@@ -1,19 +1,24 @@
 import type { ReactNode } from "react";
 import Container from "@/components/ui/Container";
+import { cn } from "@/lib/utils";
 
 interface ClosingCtaProps {
   heading: string;
   headingId?: string;
+  headingClassName?: string;
   description?: string;
   containerClassName?: string;
+  descriptionClassName?: string;
   children: ReactNode;
 }
 
 export default function ClosingCta({
   heading,
   headingId,
+  headingClassName,
   description,
   containerClassName,
+  descriptionClassName,
   children,
 }: ClosingCtaProps) {
   return (
@@ -35,12 +40,12 @@ export default function ClosingCta({
           <div className="relative mx-auto max-w-3xl">
             <h2
               id={headingId}
-              className="scroll-mt-24 text-balance text-4xl font-semibold leading-[1.1] tracking-tight md:text-5xl lg:text-6xl"
+              className={cn("scroll-mt-24 text-balance text-4xl font-semibold leading-[1.1] tracking-tight md:text-5xl lg:text-6xl", headingClassName)}
             >
               {heading}
             </h2>
             {description && (
-              <p className="mx-auto mt-5 max-w-2xl text-lg md:text-xl text-white/90">
+              <p className={cn("mx-auto mt-5 max-w-2xl text-lg md:text-xl text-white/90", descriptionClassName)}>
                 {description}
               </p>
             )}
