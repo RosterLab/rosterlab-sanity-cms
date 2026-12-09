@@ -159,10 +159,9 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
               <h1 className="mx-auto max-w-[24ch] text-balance text-4xl font-semibold leading-[1.12] tracking-[-0.024em] text-[#1F2A5C] sm:text-5xl lg:text-6xl">
                 {t("Why choose RosterLab for healthcare rostering?")}
               </h1>
-              <p className="mx-auto mt-4 max-w-[36ch] text-balance text-base leading-relaxed text-gray-600 sm:mt-5 sm:max-w-2xl">
-                {t(
-                  "We bring together advanced AI and deep healthcare expertise to solve your most demanding rosters.",
-                )}
+              <p className="mx-auto mt-6 max-w-[38ch] text-pretty text-base leading-7 text-gray-600 sm:max-w-[46rem] sm:text-lg sm:leading-8 lg:mt-7">
+                {t("We bring together advanced AI and deep healthcare expertise to solve")}{" "}
+                <span className="inline-block">{t("your most demanding rosters.")}</span>
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3 sm:mt-7">
                 <Button href={demoHref} className={primaryDemoButtonClass}>
