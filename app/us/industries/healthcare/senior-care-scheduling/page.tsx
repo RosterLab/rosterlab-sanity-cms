@@ -55,7 +55,7 @@ const CARE_SETTINGS = [
   "Skilled nursing",
   "Memory care",
   "Long-term care",
-  "Respite care",
+  "Residential respite care",
 ];
 
 const BENEFITS = [
@@ -67,7 +67,7 @@ const BENEFITS = [
   {
     title: "Make better use of your staffing hours",
     description:
-      "Optimize staff allocations around contracted hours and availability to help reduce avoidable overtime and reliance on agency coverage.",
+      "Build schedules around contracted hours and staff availability to help reduce avoidable overtime and reliance on agency coverage.",
   },
   {
     title: "Give staff more say in when they work",
@@ -92,9 +92,9 @@ const CAPABILITIES = [
     },
   },
   {
-    title: "Make it easier to fill vacant shifts",
+    title: "Make it easier to manage shift changes",
     description:
-      "When extra coverage is needed, offer available shifts directly to eligible staff through the RosterLab app. Keep track of who has picked up a shift and where coverage is still needed.",
+      "Publish the schedule to the RosterLab app so staff can see their shifts and request swaps. When someone calls out, offer the open shift to eligible staff and see who picks it up or where coverage is still needed.",
     link: {
       label: "Explore open shifts",
       href: "/us/feature/open-shifts",
@@ -104,16 +104,16 @@ const CAPABILITIES = [
 
 const COMPARISON: ComparisonRow[] = [
   {
-    task: "Creating allocations",
+    task: "Assigning staff to shifts",
     manual:
       "Shifts filled individually, with nursing coverage and skill requirements checked by hand.",
     rosterlab:
-      "AI allocates staff around the care and staffing requirements of each shift.",
+      "AI assigns staff based on each shift’s care and staffing requirements.",
   },
   {
     task: "Balancing connected needs",
     manual:
-      "Contracted hours, staff availability and rest periods weighed up one shift at a time.",
+      "Contracted hours, staff availability and rest periods reviewed one shift at a time.",
     rosterlab:
       "Employment rules and staff preferences balanced across the entire schedule.",
   },
@@ -131,12 +131,13 @@ const FAQ_ITEMS = [
     question:
       "Can we schedule registered nurses and nursing assistants together?",
     answer:
-      "Yes. You can define different staff roles, qualifications and staffing requirements within the same schedule. RosterLab uses these requirements to allocate eligible staff to shifts.",
+      "Yes. You can define different staff roles, qualifications and staffing requirements within the same schedule. RosterLab uses these requirements to assign eligible staff to shifts.",
   },
   {
-    question: "Can RosterLab accommodate permanent, per diem and agency staff?",
+    question:
+      "Can RosterLab accommodate full-time, part-time, per diem, and agency staff?",
     answer:
-      "RosterLab can account for different employment arrangements, contracted hours and staff availability within the same schedule, giving you greater flexibility in how you allocate shifts across your workforce.",
+      "RosterLab can account for different employment arrangements, contracted hours and staff availability within the same schedule, giving you greater flexibility in how you assign shifts across your team.",
   },
   {
     question: "Can RosterLab help us plan staffing around resident care needs?",
@@ -150,7 +151,7 @@ const FAQ_ITEMS = [
       "Working-hour limits, minimum rest periods, contracted hours and relevant employment rules can be configured in RosterLab. Unmet schedule requirements are highlighted for review, helping managers identify potential issues before publishing.",
   },
   {
-    question: "What happens when a staff member calls in sick?",
+    question: "What happens when a staff member calls out?",
     answer:
       'RosterLab\'s rescheduling feature helps you find suitable coverage while minimizing changes to the rest of the schedule. You can also offer vacant shifts to eligible staff through the <a class="underline" href="/us/solutions/staff-scheduling-mobile-app">RosterLab mobile app</a>.',
   },
@@ -160,10 +161,15 @@ const FAQ_ITEMS = [
       'Yes. Staff can submit leave requests, update their availability and indicate their preferred shifts through the <a class="underline" href="/us/solutions/staff-scheduling-mobile-app">RosterLab mobile app</a>. Approved leave and staff preferences are taken into account when generating the schedule.',
   },
   {
+    question: "Can we track hours worked and approve timesheets in RosterLab?",
+    answer:
+      'Yes. Use your published schedule to track time and attendance. Record the hours staff actually worked, including changes to start times, end times, and breaks. Managers can review and approve <a class="underline" href="https://help.rosterlab.com/en/articles/11925748-timesheets">timesheets</a> and export approved entries as a CSV file for payroll.',
+  },
+  {
     question:
       "Can RosterLab work with our existing payroll and workforce systems?",
     answer:
-      "RosterLab offers enterprise integrations and API access. We'll review your existing systems and confirm the supported connections, export options and setup your organisation needs.",
+      "RosterLab offers enterprise integrations and API access. We'll review your existing systems and confirm the supported connections, export options and setup your organization needs.",
   },
 ];
 
@@ -193,14 +199,8 @@ export default function SeniorCarePage() {
       <IndustryHero
         imageBelowCtasOnMobile
         descriptionClassName="lg:max-w-[30rem]"
-        title={
-          <>
-            Simplify scheduling for
-            <br />
-            senior care providers
-          </>
-        }
-        description="Senior care scheduling software that helps you balance residents' care needs, staff well-being and employment requirements."
+        title="Senior Care Scheduling Software"
+        description="Build staff schedules for nursing homes, skilled nursing facilities, and memory care communities. Plan shift coverage, balance the mix of nurses and nursing assistants, and fill open shifts when someone calls out."
         analyticsLocation={LOCATION}
         primaryCta={{
           href: "/us/book-a-demo",
@@ -420,11 +420,11 @@ export default function SeniorCarePage() {
             <h2 className={H2}>Saving time from your very first schedule</h2>
             <div>
               <p className="text-lg text-gray-600 leading-relaxed">
-                Our specialists set up your unit’s rules, train your schedule
-                writers and review your first schedule with you. We discuss how
-                RosterLab fits your existing systems. Your rules stay
-                documented, so a change of schedule writer doesn’t mean starting
-                again.
+                Our specialists set up your unit’s rules, train your staff
+                schedulers, and review your first schedule with you. We discuss
+                how RosterLab fits your existing systems. Your rules stay
+                documented so the next person who builds the schedule can pick
+                up where you left off.
               </p>
               <Link
                 href="/us/book-a-demo"
