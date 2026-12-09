@@ -13,32 +13,39 @@ import RosterComparison, {
 } from "@/app/industries/healthcare/nurse-rostering/RosterComparison";
 import { PiArrowRightBold } from "react-icons/pi";
 
-const TITLE = "Senior Care Scheduling Software | RosterLab";
-const DESCRIPTION =
-  "Simplify senior care scheduling with RosterLab’s AI-powered software. Optimize staffing, manage workforce costs and support continuity of care.";
-const PATH = "/us/industries/healthcare/senior-care-scheduling";
-const OG_IMAGE = "/images/og-images/IndustryAgedCare.png";
-
+// Keep this expression self-contained for the US SEO metadata tests.
 export const metadata = withHreflang(
   {
-    title: TITLE,
-    description: DESCRIPTION,
-    alternates: { canonical: `https://rosterlab.com${PATH}` },
+    title: "Senior Care Scheduling Software | RosterLab",
+    description:
+      "Simplify senior care scheduling with RosterLab’s AI-powered software. Optimize staffing, manage workforce costs and support continuity of care.",
+    alternates: {
+      canonical:
+        "https://rosterlab.com/us/industries/healthcare/senior-care-scheduling",
+    },
     openGraph: {
-      title: TITLE,
-      description: DESCRIPTION,
+      title: "Senior Care Scheduling Software | RosterLab",
+      description:
+        "Simplify senior care scheduling with RosterLab’s AI-powered software. Optimize staffing, manage workforce costs and support continuity of care.",
       type: "website",
-      url: `https://rosterlab.com${PATH}`,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630 }],
+      url: "https://rosterlab.com/us/industries/healthcare/senior-care-scheduling",
+      images: [
+        {
+          url: "/images/og-images/IndustryAgedCare.png",
+          width: 1200,
+          height: 630,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: TITLE,
-      description: DESCRIPTION,
-      images: [OG_IMAGE],
+      title: "Senior Care Scheduling Software | RosterLab",
+      description:
+        "Simplify senior care scheduling with RosterLab’s AI-powered software. Optimize staffing, manage workforce costs and support continuity of care.",
+      images: ["/images/og-images/IndustryAgedCare.png"],
     },
   },
-  PATH,
+  "/us/industries/healthcare/senior-care-scheduling",
 );
 
 const LOCATION = "US Industry Page Senior Care Scheduling";
