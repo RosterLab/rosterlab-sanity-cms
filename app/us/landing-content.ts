@@ -375,7 +375,7 @@ export const TESTIMONIALS_US: Testimonial[] = [
       " while maintaining a safer schedule.",
     ],
     author: "Dr. Fernando",
-    role: "Attending Physician, Auckland Tertiary Hospital",
+    role: "Consultant, Auckland Tertiary Hospital",
     caseStudyLink:
       "/us/case-studies/auckland-tertiary-hospital-improves-fairness-for-on-call-schedule",
   },

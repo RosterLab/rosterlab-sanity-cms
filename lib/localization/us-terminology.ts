@@ -102,7 +102,7 @@ const profiles: Record<string, Record<string, string>> = {
   "auckland-tertiary-hospital-improves-fairness-for-on-call-roster": {
     "10 consultants":
       "10 consultant physicians (comparable to US attending physicians)",
-    "junior consultant": "early-career consultant physician",
+    "junior consultant Dr. Fernando": "consultant radiologist Dr. Fernando",
     consultants: "attending physicians",
   },
   "hospital-in-perth-partners-with-rosterlab-for-smarter-rosters": {
