@@ -240,6 +240,7 @@ interface TrustedByDualRowProps {
   centerHeadingOnMobile?: boolean;
   /** Replaces the heading's default size and colour classes. */
   headingClassName?: string;
+  headingContainerClassName?: string;
   containerClassName?: string;
   headingAboveLogos?: boolean;
   sectionClassName?: string;
@@ -254,6 +255,7 @@ export default function TrustedByDualRow({
   singleRow = false,
   centerHeadingOnMobile = false,
   headingClassName,
+  headingContainerClassName,
   containerClassName,
   headingAboveLogos = false,
   sectionClassName,
@@ -279,13 +281,14 @@ export default function TrustedByDualRow({
           )}
         >
           <div
-            className={
+            className={cn(
               headingAboveLogos
                 ? "text-center"
                 : centerHeadingOnMobile
                   ? "text-center lg:max-w-md lg:text-left"
-                  : "max-w-md"
-            }
+                  : "max-w-md",
+              headingContainerClassName,
+            )}
           >
             <h2
               className={cn(
