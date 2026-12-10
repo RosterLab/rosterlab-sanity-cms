@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import DemoLinkStatus from "./DemoLinkStatus";
 import Container from "@/components/ui/Container";
@@ -78,6 +79,10 @@ const BENEFITS = [
 const CAPABILITIES = [
   {
     title: "Coordinate staffing across different care needs",
+    image: {
+      src: "/images/industries/aged-care-staffing-rules-v2.webp",
+      alt: "Aged care roster alongside dementia wing staffing requirements and a weekly shift limit for casual staff",
+    },
     description:
       "RosterLab lets you define the staffing levels, nursing cover and competencies needed across different shifts and care areas, while accounting for a mix of permanent, part-time and casual staff.",
     link: {
@@ -87,6 +92,10 @@ const CAPABILITIES = [
   },
   {
     title: "Make it easier to manage shift changes",
+    image: {
+      src: "/images/industries/aged-care-shift-changes.webp",
+      alt: "Aged care shift view alongside an accepted open shift in the mobile app",
+    },
     description:
       "Publish the roster to the RosterLab app so staff can see their shifts and request swaps. When someone calls in sick, offer the vacant shift to eligible staff and see who picks it up or where cover is still needed.",
     link: {
@@ -270,10 +279,14 @@ export default function AgedCarePage() {
 
       <section className="py-16 md:py-24">
         <Container>
-          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,5fr)]">
-            <div
-              aria-hidden="true"
-              className="hidden rounded-[1.25rem] bg-[#F4F6FB] ring-1 ring-inset ring-[#1F2A5C]/10 md:rounded-[1.75rem] lg:block"
+          <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-4 lg:grid-cols-2">
+            <Image
+              src="/images/industries/aged-care-roster-generation.webp"
+              alt="RosterLab generating an aged care roster for Rosewood Lodge"
+              width={1600}
+              height={1200}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="h-auto w-full rounded-[1.25rem] md:rounded-[1.75rem]"
             />
 
             <div className="relative overflow-hidden rounded-[1.25rem] bg-[#1F2A5C] p-6 text-white sm:p-9 md:rounded-[1.75rem] md:p-12">
@@ -366,7 +379,16 @@ export default function AgedCarePage() {
                   className={`aspect-[4/3] rounded-2xl bg-[#3B7FE8] shadow-sm ring-1 ring-[#1F2A5C]/5 ${
                     i % 2 === 1 ? "md:order-first" : ""
                   }`}
-                ></Reveal>
+                >
+                  <Image
+                    src={c.image.src}
+                    alt={c.image.alt}
+                    width={1600}
+                    height={1200}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="h-auto w-full rounded-2xl"
+                  />
+                </Reveal>
               </div>
             ))}
           </div>
