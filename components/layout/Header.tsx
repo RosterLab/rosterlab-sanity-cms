@@ -122,7 +122,10 @@ function ProductFeatureLabel({ item }: { item: SubMenuItem }) {
   return item.showAiIcon ? (
     <span className="inline-flex items-center gap-1.5">
       {item.title}
-      <PiSparkleFill aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#69A5EF]" />
+      <PiSparkleFill
+        aria-hidden="true"
+        className="h-3.5 w-3.5 shrink-0 text-[#69A5EF]"
+      />
     </span>
   ) : (
     item.title
@@ -1031,13 +1034,10 @@ export default function Header({
             <Link
               href={demoLink}
               className={cn(
-                "xl:px-3 2xl:px-4 py-2 rounded-md xl:text-xs 2xl:text-sm font-medium transition-colors",
-                // Brand blue would vanish into the hero, so over it the button
-                // is a white outline. The border is there in both states so
-                // the button keeps its size through the switch.
+                "border xl:px-3 2xl:px-4 py-2 rounded-md xl:text-xs 2xl:text-sm font-medium transition-colors",
                 overHero
-                  ? "border border-white text-white hover:bg-white/15"
-                  : "border border-blue-600 bg-blue-600 text-white hover:border-blue-700 hover:bg-blue-700",
+                  ? "border-white bg-white text-blue-700 hover:bg-blue-50"
+                  : "border-blue-600 bg-blue-600 text-white hover:border-blue-700 hover:bg-blue-700",
               )}
               onClick={() =>
                 trackSmartButtonClick("Book a Demo", demoLink, "Header Desktop")
@@ -1045,23 +1045,25 @@ export default function Header({
             >
               <DemoCtaLabel href={demoLink}>Book a Demo</DemoCtaLabel>
             </Link>
-            <Link
+            <a
               href="/start-free"
-              className={`bg-green-700 text-white hover:bg-green-800 xl:px-3 2xl:px-4 py-2 rounded-md xl:text-xs 2xl:text-sm font-medium transition-colors ${FREE_SIGNUP_GATE_CLASS}`}
-              onClick={(e) => {
-                e.preventDefault();
+              className={cn(
+                "border xl:px-3 2xl:px-4 py-2 rounded-md xl:text-xs 2xl:text-sm font-medium transition-colors",
+                overHero
+                  ? "border-white text-white hover:bg-white/15"
+                  : "border-blue-600 bg-white text-blue-700 hover:bg-blue-50",
+                FREE_SIGNUP_GATE_CLASS,
+              )}
+              onClick={() =>
                 trackSmartButtonClick(
                   "Start for free",
                   "/start-free",
                   "Header Desktop",
-                );
-                setTimeout(() => {
-                  window.location.href = "/start-free";
-                }, 100);
-              }}
+                )
+              }
             >
               Start for free
-            </Link>
+            </a>
           </div>
 
           {/* Mobile menu button */}
@@ -1223,19 +1225,26 @@ export default function Header({
                             For Enterprise
                           </Link>
                           <div className="border-t border-gray-200 pt-2">
-                            {item.subItems.slice(1, 7).flatMap((subItem, index) => [
-                              subItem,
-                              ...item.subItems.slice(index + 7, index + 8),
-                            ]).concat(item.subItems.slice(13)).map((subItem) => (
-                              <Link
-                                key={subItem.link}
-                                href={subItem.link}
-                                className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 block px-3 py-2 rounded-md text-sm"
-                                onClick={() => setIsMenuOpen(false)}
-                              >
-                                {subItem.title.replace(/ (Rostering|Scheduling)$/, "")}
-                              </Link>
-                            ))}
+                            {item.subItems
+                              .slice(1, 7)
+                              .flatMap((subItem, index) => [
+                                subItem,
+                                ...item.subItems.slice(index + 7, index + 8),
+                              ])
+                              .concat(item.subItems.slice(13))
+                              .map((subItem) => (
+                                <Link
+                                  key={subItem.link}
+                                  href={subItem.link}
+                                  className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 block px-3 py-2 rounded-md text-sm"
+                                  onClick={() => setIsMenuOpen(false)}
+                                >
+                                  {subItem.title.replace(
+                                    / (Rostering|Scheduling)$/,
+                                    "",
+                                  )}
+                                </Link>
+                              ))}
                           </div>
                           <div className="mt-3 border-t border-gray-200 pt-2">
                             <Link
@@ -1252,9 +1261,7 @@ export default function Header({
                             <div className="mt-1 px-3">
                               <Link
                                 href={
-                                  isUSVersion
-                                    ? "/us/industries"
-                                    : "/industries"
+                                  isUSVersion ? "/us/industries" : "/industries"
                                 }
                                 className="text-[#4a9288] hover:text-[#3a7268] text-xs font-semibold"
                                 onClick={() => setIsMenuOpen(false)}
@@ -1405,24 +1412,19 @@ export default function Header({
             >
               <DemoCtaLabel href={demoLink}>Book a Demo</DemoCtaLabel>
             </Link>
-            <Link
+            <a
               href="/start-free"
               className={`bg-green-700 text-white hover:bg-green-800 block px-3 py-2 rounded-md text-base font-medium ${FREE_SIGNUP_GATE_CLASS}`}
-              onClick={(e) => {
-                e.preventDefault();
+              onClick={() =>
                 trackSmartButtonClick(
                   "Start for free",
                   "/start-free",
                   "Header Mobile",
-                );
-                setIsMenuOpen(false);
-                setTimeout(() => {
-                  window.location.href = "/start-free";
-                }, 100);
-              }}
+                )
+              }
             >
               Start for free
-            </Link>
+            </a>
           </div>
         </div>
       </div>

@@ -1,8 +1,9 @@
+import PlanFeatureValue from "@/components/pricing/PlanFeatureValue";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import SiteLayout from "@/components/layout/SiteLayout";
 import FAQAccordion from "@/components/ui/FAQAccordion";
-import { HiCheck, HiMinus, HiInformationCircle } from "react-icons/hi";
+import { HiCheck, HiInformationCircle } from "react-icons/hi";
 import React from "react";
 import { withHreflang } from "@/components/seo/HreflangTags";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
@@ -188,25 +189,25 @@ const features = [
         name: "API",
         digital: false,
         ai: false,
-        enterprise: true,
+        enterprise: "Available on request",
       },
       {
         name: "Integrations",
         digital: false,
         ai: false,
-        enterprise: true,
+        enterprise: "Available on request",
       },
       {
         name: "RPA",
         digital: false,
         ai: false,
-        enterprise: true,
+        enterprise: "Available on request",
       },
       {
         name: "Consulting",
         digital: false,
         ai: false,
-        enterprise: true,
+        enterprise: "Available on request",
       },
     ],
   },
@@ -414,24 +415,36 @@ export default function PricingPage() {
               <table className="w-full bg-white rounded-lg shadow-lg">
                 <thead>
                   <tr className="bg-gray-50 border-b border-gray-200">
-                    <th className="text-left py-4 px-2 sm:py-6 sm:px-6 font-bold text-gray-900 text-xs sm:text-base">
+                    <th
+                      scope="col"
+                      className="text-left py-4 px-2 sm:py-6 sm:px-6 font-bold text-gray-900 text-xs sm:text-base"
+                    >
                       Features
                     </th>
-                    <th className="text-center py-4 px-2 sm:py-6 sm:px-6 font-bold text-gray-900 text-xs sm:text-base">
+                    <th
+                      scope="col"
+                      className="text-center py-4 px-2 sm:py-6 sm:px-6 font-bold text-gray-900 text-xs sm:text-base"
+                    >
                       Digital
                       <br />
                       <span className="text-xs font-normal text-gray-600">
                         Free
                       </span>
                     </th>
-                    <th className="text-center py-4 px-2 sm:py-6 sm:px-6 font-bold text-gray-900 text-xs sm:text-base">
+                    <th
+                      scope="col"
+                      className="text-center py-4 px-2 sm:py-6 sm:px-6 font-bold text-gray-900 text-xs sm:text-base"
+                    >
                       AI
                       <br />
                       <span className="text-xs font-normal text-gray-600">
                         $20/user
                       </span>
                     </th>
-                    <th className="text-center py-4 px-2 sm:py-6 sm:px-6 font-bold text-gray-900 text-xs sm:text-base">
+                    <th
+                      scope="col"
+                      className="text-center py-4 px-2 sm:py-6 sm:px-6 font-bold text-gray-900 text-xs sm:text-base"
+                    >
                       Enterprise
                       <br />
                       <span className="text-xs font-normal text-gray-600">
@@ -456,61 +469,24 @@ export default function PricingPage() {
                           key={`${categoryIndex}-${index}`}
                           className="border-b border-gray-100 hover:bg-gray-50"
                         >
-                          <td
-                            className={`py-3 px-2 sm:py-4 sm:px-6 text-gray-700 font-medium text-xs sm:text-base ${
+                          <th
+                            scope="row"
+                            className={`py-3 px-2 sm:py-4 sm:px-6 text-left text-gray-700 font-medium text-xs sm:text-base ${
                               feature.name.includes("AI assigning")
                                 ? "pl-8 sm:pl-12"
                                 : ""
                             }`}
                           >
-                            <span className="flex items-center gap-2">
-                              {feature.name.trim()}
-                              {(feature.name === "API" ||
-                                feature.name === "Integrations" ||
-                                feature.name === "RPA" ||
-                                feature.name === "Consulting") && (
-                                <div className="relative group inline-block">
-                                  <HiInformationCircle className="w-4 h-4 text-gray-400 cursor-help" />
-                                  <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10">
-                                    Upon request
-                                    <div className="absolute top-full left-1/2 transform -translate-x-1/2 -mt-1 w-0 h-0 border-l-4 border-l-transparent border-r-4 border-r-transparent border-t-4 border-t-gray-800"></div>
-                                  </div>
-                                </div>
-                              )}
-                            </span>
+                            {feature.name.trim()}
+                          </th>
+                          <td className="py-3 px-2 sm:py-4 sm:px-6 text-center">
+                            <PlanFeatureValue value={feature.digital} />
                           </td>
                           <td className="py-3 px-2 sm:py-4 sm:px-6 text-center">
-                            {typeof feature.digital === "string" ? (
-                              <span className="text-xs sm:text-sm text-gray-600">
-                                {feature.digital}
-                              </span>
-                            ) : feature.digital ? (
-                              <HiCheck className="w-5 h-5 sm:w-6 sm:h-6 text-green-500 mx-auto" />
-                            ) : (
-                              <HiMinus className="w-5 h-5 sm:w-6 sm:h-6 text-gray-300 mx-auto" />
-                            )}
+                            <PlanFeatureValue value={feature.ai} />
                           </td>
                           <td className="py-3 px-2 sm:py-4 sm:px-6 text-center">
-                            {typeof feature.ai === "string" ? (
-                              <span className="text-xs sm:text-sm text-gray-600">
-                                {feature.ai}
-                              </span>
-                            ) : feature.ai ? (
-                              <HiCheck className="w-5 h-5 sm:w-6 sm:h-6 text-green-500 mx-auto" />
-                            ) : (
-                              <HiMinus className="w-5 h-5 sm:w-6 sm:h-6 text-gray-300 mx-auto" />
-                            )}
-                          </td>
-                          <td className="py-3 px-2 sm:py-4 sm:px-6 text-center">
-                            {typeof feature.enterprise === "string" ? (
-                              <span className="text-xs sm:text-sm text-gray-600">
-                                {feature.enterprise}
-                              </span>
-                            ) : feature.enterprise ? (
-                              <HiCheck className="w-5 h-5 sm:w-6 sm:h-6 text-green-500 mx-auto" />
-                            ) : (
-                              <HiMinus className="w-5 h-5 sm:w-6 sm:h-6 text-gray-300 mx-auto" />
-                            )}
+                            <PlanFeatureValue value={feature.enterprise} />
                           </td>
                         </tr>
                       ))}

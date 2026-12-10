@@ -268,53 +268,6 @@ function BenefitClip({
  */
 const VISUAL_BOX = "relative aspect-[4/3] w-full";
 
-/**
- * One benefit as a plain, self-contained block — the mobile layout.
- *
- * The pinned tab scroller only works when the whole panel fits the viewport.
- * On a phone the copy alone runs past the fold, so the visual sat below it
- * unreachable: swiping advanced the tabs instead of scrolling to the artwork.
- * Below `lg` the four benefits are stacked normally instead, one per swipe,
- * and each visual mounts as it comes into view rather than all four at once.
- */
-function BenefitCard({ tab, visual }: { tab: BenefitTab; visual: ReactNode }) {
-  return (
-    <section className="py-10 first:pt-4">
-      <Container>
-        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight mb-3">
-          {tab.title}
-        </h2>
-        <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-4">
-          {tab.description}
-        </p>
-        <ul className="mb-5 space-y-2">
-          {tab.highlights.map((highlight) => (
-            <li key={highlight} className="flex items-start">
-              <span
-                aria-hidden="true"
-                className="mt-[0.5em] mr-3 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600"
-              />
-              <span className="text-sm sm:text-base font-semibold text-gray-800">
-                {highlight}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <Button
-          href={tab.cta.href}
-          prefetch={true}
-          analyticsLabel={tab.cta.label}
-          analyticsLocation={LOCATION}
-          className="inline-flex items-center bg-blue-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-blue-700 transition"
-        >
-          {tab.cta.label}
-        </Button>
-        <LazyVisual className={`mt-8 ${VISUAL_BOX}`}>{visual}</LazyVisual>
-      </Container>
-    </section>
-  );
-}
-
 export default function BenefitsNew({
   tabs = BENEFIT_TABS_AU,
 }: {
@@ -331,14 +284,21 @@ export default function BenefitsNew({
   // band of empty space above and below the content on tall screens.
   const pinMetrics = useRef({ top: HEADER_PX, height: 0 });
   const syncScrollRef = useRef<() => void>(() => {});
-  const visualRef = useRef<HTMLDivElement>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
   const reduceMotion = usePrefersReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [inView, setInView] = useState(false);
-  const active = benefitTabs[activeIndex] ?? benefitTabs[0];
   // A glide in progress. While it runs the target tab stays active — the
   // scroll would otherwise pass through, and flash up, every tab in between.
   const glideRef = useRef<{ frame: number; stop: () => void } | null>(null);
+
+  useEffect(() => {
+    const query = window.matchMedia(DESKTOP_QUERY);
+    const sync = () => setIsDesktop(query.matches);
+    sync();
+    query.addEventListener?.("change", sync);
+    return () => query.removeEventListener?.("change", sync);
+  }, []);
 
   // The clip and its timer only run while the track is on screen.
   useEffect(() => {
@@ -359,7 +319,7 @@ export default function BenefitsNew({
     const measure = () => {
       frame = 0;
       const height = el.offsetHeight;
-      if (!height) return; // The desktop panel is hidden on small screens.
+      if (!window.matchMedia(DESKTOP_QUERY).matches || !height) return;
       const top = Math.max(
         HEADER_PX,
         HEADER_PX + (window.innerHeight - HEADER_PX - height) / 2,
@@ -597,189 +557,172 @@ export default function BenefitsNew({
   };
 
   return (
-    <>
-      {/* Mobile: one benefit per swipe. */}
-      <div className="lg:hidden">
-        {benefitTabs.map((tab) => (
-          <BenefitCard
-            key={tab.id}
-            tab={tab}
-            visual={<BenefitClip id={tab.id} />}
-          />
-        ))}
-      </div>
-
-      {/* Desktop: a pinned scroller. The tabs and panel hold in place while
-          the page scrolls through the track, and scroll position picks the
-          tab. Progress follows scrolling in either direction; the active clip
-          loops until the user moves on. The track is the block's
-          own height plus TAB_SCROLL_VH per tab, with extra room for Save Time. */}
+    <div
+      ref={trackRef}
+      className="relative lg:h-[var(--benefit-track-height)] lg:[overflow-anchor:none]"
+      style={
+        {
+          "--benefit-track-height": `calc(var(--benefit-pin-height, 100vh) + ${(count + FIRST_TAB_SCROLL_WEIGHT - 1) * TAB_SCROLL_VH}vh)`,
+        } as React.CSSProperties
+      }
+    >
       <div
-        ref={trackRef}
-        className="hidden lg:block relative [overflow-anchor:none]"
-        style={{
-          height: `calc(var(--benefit-pin-height, 100vh) + ${(count + FIRST_TAB_SCROLL_WEIGHT - 1) * TAB_SCROLL_VH}vh)`,
-        }}
+        ref={pinRef}
+        className="sticky lg:top-[var(--benefit-pin-top,60px)] lg:py-16"
       >
-        <div
-          ref={pinRef}
-          className="sticky py-16"
-          style={{ top: `var(--benefit-pin-top, ${HEADER_PX}px)` }}
-        >
-          <Container className="w-full lg:px-12 xl:px-20">
-            {/* Tab bar: four connected cells under one hairline border, with
+        <Container className="w-full lg:px-12 xl:px-20">
+          {/* Tab bar: four connected cells under one hairline border, with
               each tab's progress drawn along the box's bottom edge. Both rows
               are grid-cols-4 inside the same border, so a segment lines up
               with its tab without measuring anything. */}
-            <div className="mx-auto mb-14 w-full max-w-4xl overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-              <div
-                role="tablist"
-                aria-label="Benefits"
-                onKeyDown={onTabKeyDown}
-                className="grid grid-cols-4 divide-x divide-gray-200"
-              >
-                {benefitTabs.map((tab, i) => {
-                  const isActive = i === activeIndex;
-                  return (
-                    <button
-                      key={tab.id}
-                      ref={(el) => {
-                        tabRefs.current[i] = el;
-                      }}
-                      type="button"
-                      role="tab"
-                      id={`benefit-tab-${tab.id}`}
-                      aria-selected={isActive}
-                      aria-controls={`benefit-panel-${tab.id}`}
-                      tabIndex={isActive ? 0 : -1}
-                      onClick={() => selectTab(i)}
-                      className={`px-3 py-3.5 text-sm xl:text-base font-medium leading-tight transition-colors ${
-                        isActive
-                          ? "text-gray-900"
-                          : "text-gray-500 hover:bg-gray-50 hover:text-gray-900"
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Square ends, flush to the box's bottom edge. */}
-              <div aria-hidden="true" className="grid grid-cols-4">
-                {benefitTabs.map((tab, i) => (
-                  <span key={tab.id} className="h-[3px] overflow-hidden">
-                    <span
-                      ref={(el) => {
-                        barRefs.current[i] = el;
-                      }}
-                      className="block h-full bg-blue-600 origin-left transition-transform duration-100 ease-linear motion-reduce:transition-none"
-                      style={{ transform: "scaleX(0)" }}
-                    />
-                  </span>
-                ))}
-              </div>
+          <div className="mx-auto mb-14 hidden w-full max-w-4xl overflow-hidden lg:block rounded-xl border border-gray-200 bg-white shadow-sm">
+            <div
+              role="tablist"
+              aria-label="Benefits"
+              onKeyDown={onTabKeyDown}
+              className="grid grid-cols-4 divide-x divide-gray-200"
+            >
+              {benefitTabs.map((tab, i) => {
+                const isActive = i === activeIndex;
+                return (
+                  <button
+                    key={tab.id}
+                    ref={(el) => {
+                      tabRefs.current[i] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    id={`benefit-tab-${tab.id}`}
+                    aria-selected={isActive}
+                    aria-controls={`benefit-panel-${tab.id}`}
+                    tabIndex={isActive ? 0 : -1}
+                    onClick={() => selectTab(i)}
+                    className={`px-3 py-3.5 text-sm xl:text-base font-medium leading-tight transition-colors ${
+                      isActive
+                        ? "text-gray-900"
+                        : "text-gray-500 hover:bg-gray-50 hover:text-gray-900"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
             </div>
 
-            <div
-              id={`benefit-panel-${active.id}`}
-              role="tabpanel"
-              aria-labelledby={`benefit-tab-${active.id}`}
-              className="grid grid-cols-[minmax(0,1fr),minmax(0,1.4fr)] items-center gap-16"
-            >
-              {/* Copy: every tab's copy shares one grid cell, so the column is
+            {/* Square ends, flush to the box's bottom edge. */}
+            <div aria-hidden="true" className="grid grid-cols-4">
+              {benefitTabs.map((tab, i) => (
+                <span key={tab.id} className="h-[3px] overflow-hidden">
+                  <span
+                    ref={(el) => {
+                      barRefs.current[i] = el;
+                    }}
+                    className="block h-full bg-blue-600 origin-left transition-transform duration-100 ease-linear motion-reduce:transition-none"
+                    style={{ transform: "scaleX(0)" }}
+                  />
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:grid lg:grid-cols-[minmax(0,1fr),minmax(0,1.4fr)] lg:items-center lg:gap-16">
+            {/* Copy: every tab's copy shares one grid cell, so the column is
                 as tall as the longest and nothing below moves on a change.
                 Only the active one shows; the rest are faded out and inert. */}
-              <div className="grid">
-                {benefitTabs.map((tab, i) => {
-                  const isActive = i === activeIndex;
-                  const revealState = isActive
-                    ? "opacity-100 translate-y-0 blur-none"
-                    : "opacity-0 translate-y-4 blur-[3px]";
-                  return (
-                    <div
-                      key={tab.id}
-                      inert={!isActive}
-                      aria-hidden={!isActive}
-                      className={`[grid-area:1/1] self-center max-w-md transition-opacity duration-500 motion-reduce:transition-none ${
-                        isActive
-                          ? "opacity-100"
-                          : "pointer-events-none opacity-0"
-                      }`}
+            <div className="lg:grid">
+              {benefitTabs.map((tab, i) => {
+                const isActive = i === activeIndex;
+                const revealState = isActive
+                  ? "lg:opacity-100 lg:translate-y-0 lg:blur-none"
+                  : "lg:opacity-0 lg:translate-y-4 lg:blur-[3px]";
+                return (
+                  <div
+                    key={tab.id}
+                    id={`benefit-panel-${tab.id}`}
+                    role={isDesktop ? "tabpanel" : undefined}
+                    aria-labelledby={
+                      isDesktop ? `benefit-tab-${tab.id}` : undefined
+                    }
+                    inert={isDesktop && !isActive}
+                    aria-hidden={isDesktop && !isActive ? true : undefined}
+                    className={`py-10 first:pt-4 lg:py-0 lg:first:pt-0 lg:[grid-area:1/1] lg:self-center lg:max-w-md lg:transition-opacity lg:duration-500 motion-reduce:transition-none ${
+                      isActive
+                        ? "opacity-100"
+                        : "lg:pointer-events-none lg:opacity-0"
+                    }`}
+                  >
+                    <h2
+                      className={`text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight mb-4 ${COPY_REVEAL} ${revealState} ${tab.titleClassName ?? ""}`}
                     >
-                      <h2
-                        className={`text-4xl font-bold text-gray-900 leading-tight mb-4 ${COPY_REVEAL} ${revealState} ${tab.titleClassName ?? ""}`}
+                      {tab.title}
+                    </h2>
+                    <p
+                      className={`text-sm sm:text-base lg:text-lg text-gray-600 leading-relaxed mb-5 ${COPY_REVEAL} ${revealState} ${isActive ? "delay-[120ms]" : "delay-0"}`}
+                    >
+                      {tab.description}
+                    </p>
+                    <ul
+                      className={`mb-6 space-y-2 ${COPY_REVEAL} ${revealState} ${isActive ? "delay-[240ms]" : "delay-0"}`}
+                    >
+                      {tab.highlights.map((highlight) => (
+                        <li key={highlight} className="flex items-start">
+                          <span
+                            aria-hidden="true"
+                            className="mt-[0.5em] mr-3 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600"
+                          />
+                          <span className="text-base font-semibold text-gray-800">
+                            {highlight}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div
+                      className={`${COPY_REVEAL} ${revealState} ${isActive ? "delay-[360ms]" : "delay-0"}`}
+                    >
+                      <Button
+                        href={tab.cta.href}
+                        prefetch={true}
+                        analyticsLabel={tab.cta.label}
+                        analyticsLocation={LOCATION}
+                        className="inline-flex items-center bg-blue-600 text-white px-6 py-3 rounded-full text-base font-semibold hover:bg-blue-700 transition"
                       >
-                        {tab.title}
-                      </h2>
-                      <p
-                        className={`text-lg text-gray-600 leading-relaxed mb-5 ${COPY_REVEAL} ${revealState} ${isActive ? "delay-[120ms]" : "delay-0"}`}
-                      >
-                        {tab.description}
-                      </p>
-                      <ul
-                        className={`mb-6 space-y-2 ${COPY_REVEAL} ${revealState} ${isActive ? "delay-[240ms]" : "delay-0"}`}
-                      >
-                        {tab.highlights.map((highlight) => (
-                          <li key={highlight} className="flex items-start">
-                            <span
-                              aria-hidden="true"
-                              className="mt-[0.5em] mr-3 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600"
-                            />
-                            <span className="text-base font-semibold text-gray-800">
-                              {highlight}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                      <div
-                        className={`${COPY_REVEAL} ${revealState} ${isActive ? "delay-[360ms]" : "delay-0"}`}
-                      >
-                        <Button
-                          href={tab.cta.href}
-                          prefetch={true}
-                          analyticsLabel={tab.cta.label}
-                          analyticsLocation={LOCATION}
-                          className="inline-flex items-center bg-blue-600 text-white px-6 py-3 rounded-full text-base font-semibold hover:bg-blue-700 transition"
-                        >
-                          {tab.cta.label}
-                        </Button>
-                      </div>
+                        {tab.cta.label}
+                      </Button>
                     </div>
-                  );
-                })}
-              </div>
+                    <LazyVisual className={`mt-8 lg:hidden ${VISUAL_BOX}`}>
+                      <BenefitClip id={tab.id} />
+                    </LazyVisual>
+                  </div>
+                );
+              })}
+            </div>
 
-              {/* Capped by viewport height (as a 4:3 width) so the tabs, copy
+            {/* Capped by viewport height (as a 4:3 width) so the tabs, copy
                 and clip fit on one screen. Every tab's poster is stacked here
                 so a change cross-fades between frames that are already
                 loaded; only the active tab fetches and plays its video. */}
-              <div
-                ref={visualRef}
-                className="w-full max-w-[calc((100vh-16.5rem)*4/3)] ml-auto"
-              >
-                <LazyVisual className={VISUAL_BOX}>
-                  {benefitTabs.map((tab, i) => (
-                    <div
-                      key={tab.id}
-                      data-clip={i}
-                      aria-hidden={i !== activeIndex}
-                      className={`absolute inset-0 transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
-                        i === activeIndex ? "opacity-100" : "opacity-0"
-                      }`}
-                    >
-                      <BenefitClip
-                        id={tab.id}
-                        playing={i === activeIndex && inView}
-                      />
-                    </div>
-                  ))}
-                </LazyVisual>
-              </div>
+            <div className="hidden lg:block w-full max-w-[calc((100vh-16.5rem)*4/3)] ml-auto">
+              <LazyVisual className={VISUAL_BOX}>
+                {benefitTabs.map((tab, i) => (
+                  <div
+                    key={tab.id}
+                    data-clip={i}
+                    aria-hidden={i !== activeIndex}
+                    className={`absolute inset-0 transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
+                      i === activeIndex ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    <BenefitClip
+                      id={tab.id}
+                      playing={i === activeIndex && inView}
+                    />
+                  </div>
+                ))}
+              </LazyVisual>
             </div>
-          </Container>
-        </div>
+          </div>
+        </Container>
       </div>
-    </>
+    </div>
   );
 }

@@ -315,7 +315,7 @@ export const FEATURED_CASE_STUDY_US: FeaturedCaseStudy = {
   statLabel: "back for clinical work",
   title: "179 hours back for clinical work",
   summary:
-    "Whanganui Radiography saved more than 179 hours a year with RosterLab, returning physician time to clinical work.",
+    "Whanganui Radiography saved more than 179 hours a year with RosterLab, returning clinician time to clinical work.",
   // The slug has no roster terms, so the US path is the global one under /us.
   href: "/us/case-studies/whanganui-radiography-redirects-179-hours-of-admin-back-to-clinical-work-through-rosterlab",
   image: {
@@ -375,7 +375,7 @@ export const TESTIMONIALS_US: Testimonial[] = [
       " while maintaining a safer schedule.",
     ],
     author: "Dr. Fernando",
-    role: "Attending Physician, Auckland Tertiary Hospital",
+    role: "Consultant, Auckland Tertiary Hospital",
     caseStudyLink:
       "/us/case-studies/auckland-tertiary-hospital-improves-fairness-for-on-call-schedule",
   },

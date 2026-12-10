@@ -11,7 +11,6 @@ export default function BookADemoClient() {
       expert: "Rostering Expert",
     },
     links: {
-      contact: "/contact",
       meetingConfirmed: "/meeting-confirmed",
     },
     calendlyUrls: {

@@ -16,14 +16,14 @@ import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
 export const metadata = withHreflang(
   {
-    title: "Rostering Software for Healthcare",
+    title: "Hospital & Healthcare Rostering Software",
     description:
       "Learn how our rostering software simplifies staff scheduling in healthcare. Create fair, efficient rosters that improve patient care, compliance & saves time.",
     alternates: {
       canonical: "https://rosterlab.com/industries/healthcare",
     },
     openGraph: {
-      title: "Rostering Software for Healthcare - RosterLab",
+      title: "Hospital & Healthcare Rostering Software | RosterLab",
       description:
         "Learn how our rostering software simplifies staff scheduling in healthcare. Create fair, efficient rosters that improve patient care, compliance & saves time.",
       type: "website",
@@ -39,7 +39,7 @@ export const metadata = withHreflang(
     },
     twitter: {
       card: "summary_large_image",
-      title: "Rostering Software for Healthcare - RosterLab",
+      title: "Hospital & Healthcare Rostering Software | RosterLab",
       description:
         "Learn how our rostering software simplifies staff scheduling in healthcare. Create fair, efficient rosters that improve patient care, compliance & saves time.",
       images: ["/images/og-images/IndustryHealthcare.png"],
@@ -128,8 +128,8 @@ export default async function HealthcarePage() {
       {/* Hero Section */}
       <IndustryHero
         stackedContentFirst
-        title="Healthcare Rostering Software for Teams"
-        description="Less time rostering, more time caring for patients. We specialise in all types of healthcare rosters, no matter how complex."
+        title="Rostering software for hospitals and healthcare teams"
+        description="Build rosters around the cover each ward needs. Set staffing levels, skill mix and local rostering rules, then review how the draft handles leave and staff preferences before publishing."
         analyticsLocation="Industry Page Healthcare Rostering"
         primaryCta={{
           href: "/book-a-demo",
@@ -141,10 +141,10 @@ export default async function HealthcarePage() {
           },
         }}
         secondaryCta={{
-          href: "/contact",
-          label: "Learn More",
+          href: "#hospital-rostering-workflow",
+          label: "See how hospital rostering works",
           analyticsProperties: {
-            cta_type: "contact",
+            cta_type: "workflow",
             page_name: "Healthcare Rostering",
             section: "hero",
           },
@@ -417,6 +417,43 @@ export default async function HealthcarePage() {
               </div>
             </Link>
           </div>
+        </Container>
+      </section>
+
+      <section
+        id="hospital-rostering-workflow"
+        aria-labelledby="hospital-rostering-heading"
+        className="scroll-mt-24 bg-white py-16"
+      >
+        <Container>
+          <h2
+            id="hospital-rostering-heading"
+            className="mb-8 text-3xl font-bold text-gray-900 md:text-4xl"
+          >
+            How hospital rostering works in RosterLab
+          </h2>
+          <ol className="list-decimal space-y-4 pl-6 text-lg text-gray-700">
+            <li>
+              <strong>Set coverage and rules.</strong> Define how many staff
+              each shift needs, which skills must be present, and which rest and
+              supervision rules apply.
+            </li>
+            <li>
+              <strong>Add leave and preferences.</strong> Bring together staff
+              availability, approved leave and shift preferences for the roster
+              period.
+            </li>
+            <li>
+              <strong>Generate a draft roster.</strong> Build assignments across
+              the roster period using your department’s requirements and
+              preferences.
+            </li>
+            <li>
+              <strong>Review and publish.</strong> Check coverage, skill mix and
+              any unresolved gaps. Adjust the draft as needed before sharing it
+              with your team.
+            </li>
+          </ol>
         </Container>
       </section>
 

@@ -1,3 +1,4 @@
+import StructuredData from "@/components/seo/StructuredData";
 import LandingHero from "@/components/sections/LandingHero";
 import FeatureTestimonial from "@/components/sections/FeatureTestimonial";
 import BenefitsNew from "@/components/sections/BenefitsNew";
@@ -80,6 +81,7 @@ function SectionFrame({
 export default function Home() {
   return (
     <div className="relative bg-white">
+      <StructuredData type="softwareApplication" />
       <DotFocalOverlay />
       <div className="relative z-10">
         {/* The hero's rounded bottom is its own edge — a straight rule would

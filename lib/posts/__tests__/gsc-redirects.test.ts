@@ -18,6 +18,7 @@ test("numbered logo URLs only redirect to existing SVG assets", async () => {
     ["legalaid", "16"],
     ["singhealth", "7"],
     ["st_george", "8"],
+    ["syd_kids", "9"],
   ]) {
     const result = matches(`/images/logos/new-logos/${logo}.svg-${suffix}`);
     expect(result.params).toEqual({ logo, suffix });

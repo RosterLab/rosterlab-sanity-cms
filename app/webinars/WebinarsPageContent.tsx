@@ -102,6 +102,7 @@ export default function WebinarsPageContent({
                     src={webinar.image}
                     alt={webinar.title}
                     fill
+                    sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, calc(100vw - 32px)"
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   {/* Format Badge */}

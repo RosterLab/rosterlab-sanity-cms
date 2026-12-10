@@ -68,7 +68,7 @@ test("clinical terminology is scoped and preserves quotations, attribution and s
   const source = JSON.stringify(post);
   const result = localizeUSPost(post);
   expect(rendered(result)).toBe(
-    "10 consultant physicians (comparable to US attending physicians) and early-career consultant physician Dr. Fernando; fellows. “Consultants roster.” Dr. Fernando, Consultant, Auckland Tertiary Hospital",
+    "10 consultant physicians (comparable to US attending physicians) and consultant radiologist Dr. Fernando; fellows. “Consultants roster.” Dr. Fernando, Consultant, Auckland Tertiary Hospital",
   );
   expect(result.body![0].children[1].marks).toEqual(["strong"]);
   expect(JSON.stringify(post)).toBe(source);

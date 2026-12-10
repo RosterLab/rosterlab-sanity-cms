@@ -1,52 +1,30 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Container from "@/components/ui/Container";
 import SiteLayout from "@/components/layout/SiteLayout";
-import Link from "next/link";
 import { useCalendlyWidget } from "@/lib/hooks";
-import { useCalendlyEventListener } from "react-calendly";
 import { trackDemoBookingComplete } from "@/lib/analytics/events/conversion-events";
 import { analytics } from "@/components/analytics/tracking";
-import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import TrustedBy from "@/components/sections/TrustedBy";
 import DemoRequestForm from "./DemoRequestForm";
 import { useMarketAccess } from "@/components/market-access/MarketAccessProvider";
 import { markDemoBooked } from "@/lib/analytics/user-behavior-tracker";
 import { BRAND_GRADIENT_TEXT } from "@/lib/brand";
-import { getRoutingAnswers } from "@/lib/calendly/routing-prefill";
+import { runBestEffort } from "@/lib/analytics/best-effort";
 
-// Embed size. Driven by CSS variables in app/globals.css so the height can be
-// tuned (and made responsive) in one place.
-const CALENDLY_EMBED_STYLES = {
-  height: "var(--calendly-embed-height, 700px)",
-  minWidth: "var(--calendly-embed-min-width, 320px)",
-} as const;
-
-// Calendly reports its own content height via `calendly.page_height`. The
-// routing form is much shorter than the calendar, so we follow that height
-// instead of reserving calendar-sized space for every step. Floored so a bogus
-// or mid-transition value can never collapse the embed.
+const INITIAL_EMBED_HEIGHT = "var(--calendly-embed-height, 700px)";
 const MIN_EMBED_HEIGHT_PX = 480;
 
-// Lazy load the Calendly widget
-const LazyInlineWidget = dynamic(
-  () => import("react-calendly").then((mod) => mod.InlineWidget),
-  {
-    loading: () => (
-      <div
-        className="flex items-center justify-center bg-gray-50 rounded-lg"
-        style={{ height: CALENDLY_EMBED_STYLES.height }}
-      >
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading calendar...</p>
-        </div>
-      </div>
-    ),
-    ssr: false,
-  },
-);
+interface CalendlyMessage {
+  event?: string;
+  payload?: {
+    height?: string;
+    event?: { uri?: string };
+    invitee?: { email?: string; name?: string };
+  };
+}
 
 interface RegionalContent {
   title: string;
@@ -55,7 +33,6 @@ interface RegionalContent {
     expert: string; // "Scheduling Expert" or "Rostering Expert"
   };
   links: {
-    contact: string;
     meetingConfirmed: string;
   };
   calendlyUrls: {
@@ -80,13 +57,10 @@ export default function DemoBookingBase({
   const { status: marketAccessStatus, decision } = useMarketAccess();
   // Height reported by the Calendly iframe; null until the first event.
   const [reportedHeight, setReportedHeight] = useState<number | null>(null);
-  const embedHeight = reportedHeight
-    ? `${reportedHeight}px`
-    : CALENDLY_EMBED_STYLES.height;
-  const embedStyles = useMemo(
-    () => ({ ...CALENDLY_EMBED_STYLES, height: embedHeight }),
-    [embedHeight],
-  );
+  const embedHeight = reportedHeight ?? INITIAL_EMBED_HEIGHT;
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const completed = useRef(false);
+  const router = useRouter();
   // Restricted countries, and any visitor whose decision could not be
   // resolved, get the request form in place of the calendar.
   const showsRequestForm =
@@ -101,25 +75,8 @@ export default function DemoBookingBase({
       ? regionalContent.calendlyUrls.usExtended
       : regionalContent.calendlyUrls.standard;
 
-  // Calendly widget integration
-  const { isBooking, calendlyUrl, shouldLoadWidget, widgetContainerRef } =
-    useCalendlyWidget({
-      config: {
-        baseUrl: canViewCalendar ? selectedCalendlyUrl : "",
-        queryParams: {
-          utm_content: analytics.getDeviceId() || "no_anon_id",
-        },
-        routingAnswers: getRoutingAnswers(),
-        region,
-        redirectPath: regionalContent.links.meetingConfirmed,
-        styles: embedStyles,
-        pageSettings: {
-          hideGdprBanner: true,
-        },
-      },
-      shouldLoad: canViewCalendar,
-      enablePerformanceOptimizations: true,
-    });
+  const { calendlyUrl, shouldLoadWidget, widgetContainerRef } =
+    useCalendlyWidget(canViewCalendar ? selectedCalendlyUrl : "");
 
   // Track page load and UTM parameters
   useEffect(() => {
@@ -148,67 +105,72 @@ export default function DemoBookingBase({
     }
   }, [shouldLoadWidget, calendlyUrl]);
 
-  // Handle Calendly events
-  useCalendlyEventListener({
-    // Shrink the embed to fit the routing form, grow it back for the calendar.
-    onPageHeightResize: (e) => {
-      const height = Number.parseInt(e?.data?.payload?.height ?? "", 10);
-      if (!Number.isFinite(height)) return;
-      setReportedHeight(Math.max(height, MIN_EMBED_HEIGHT_PX));
-    },
-    onEventScheduled: async (e: any) => {
-      markDemoBooked();
-      window.rlTracker?.formSubmit("book-demo");
-      const eventData = e?.data || e?.detail || e;
+  useEffect(() => {
+    if (!calendlyUrl || !shouldLoadWidget) return;
+    const calendlyOrigin = new URL(calendlyUrl).origin;
 
-      // Get UTM parameters from URL if present
-      const urlParams = new URLSearchParams(window.location.search);
-      const utmSource = urlParams.get("utm_source");
-      const utmMedium = urlParams.get("utm_medium");
-      const utmCampaign = urlParams.get("utm_campaign");
-      const utmContent = urlParams.get("utm_content");
+    function onCalendlyMessage(event: MessageEvent<CalendlyMessage>) {
+      if (
+        event.origin !== calendlyOrigin ||
+        event.source !== iframeRef.current?.contentWindow
+      )
+        return;
 
-      // CRITICAL: Identify the user when they book via Calendly
-      const userEmail = eventData?.invitee?.email || eventData?.email;
-      const userName = eventData?.invitee?.name || eventData?.name;
-
-      if (userEmail) {
-        const nameParts = userName?.split(" ") || [];
-        await analytics.identify(userEmail, {
-          email: userEmail,
-          firstName: nameParts[0] || undefined,
-          lastName: nameParts.slice(1).join(" ") || undefined,
-        });
+      const { event: eventName, payload } = event.data ?? {};
+      if (eventName === "calendly.page_height") {
+        const height = Number.parseInt(payload?.height ?? "", 10);
+        if (Number.isFinite(height)) {
+          setReportedHeight(Math.max(height, MIN_EMBED_HEIGHT_PX));
+        }
+        return;
       }
+      if (eventName !== "calendly.event_scheduled" || completed.current) return;
+      completed.current = true;
 
-      // Track in Amplitude
-      trackDemoBookingComplete(
-        {
-          form_guid: eventData?.event?.uri || eventData?.uri || "calendly-demo",
-          organizer_name: "RosterLab Team",
-          is_meeting_paid: false,
-          meeting_date:
-            eventData?.event?.start_time ||
-            eventData?.start_time ||
-            new Date().toISOString(),
-          duration_minutes: 30,
-          meeting_type: "demo",
-          page_location: window.location.pathname,
-          user_email: userEmail,
-          user_name: userName,
-          // Include UTM tracking
-          utm_source: utmSource || "direct",
-          utm_medium: utmMedium || undefined,
-          utm_campaign: utmCampaign || undefined,
-          utm_content: utmContent || undefined,
-        },
-        {
-          email: userEmail,
-          name: userName,
-        },
-      );
-    },
-  });
+      runBestEffort("Calendly booking completion", () => {
+        markDemoBooked();
+        window.rlTracker?.formSubmit("book-demo");
+        const params = new URLSearchParams(window.location.search);
+        const email = payload?.invitee?.email;
+        const name = payload?.invitee?.name;
+        if (email) {
+          const [firstName, ...lastNames] = name?.split(" ") ?? [];
+          analytics.identify(email, {
+            email,
+            firstName,
+            lastName: lastNames.join(" ") || undefined,
+          });
+        }
+        trackDemoBookingComplete(
+          {
+            form_guid: payload?.event?.uri || "calendly-demo",
+            organizer_name: "RosterLab Team",
+            is_meeting_paid: false,
+            meeting_date: new Date().toISOString(),
+            duration_minutes: 30,
+            meeting_type: "demo",
+            page_location: window.location.pathname,
+            user_email: email,
+            user_name: name,
+            utm_source: params.get("utm_source") || "direct",
+            utm_medium: params.get("utm_medium") || undefined,
+            utm_campaign: params.get("utm_campaign") || undefined,
+            utm_content: params.get("utm_content") || undefined,
+          },
+          { email, name },
+        );
+      });
+      router.push(regionalContent.links.meetingConfirmed);
+    }
+
+    window.addEventListener("message", onCalendlyMessage);
+    return () => window.removeEventListener("message", onCalendlyMessage);
+  }, [
+    calendlyUrl,
+    shouldLoadWidget,
+    regionalContent.links.meetingConfirmed,
+    router,
+  ]);
 
   return (
     <SiteLayout>
@@ -251,7 +213,7 @@ export default function DemoBookingBase({
 
           {marketAccessStatus === "loading" ? (
             <div className="flex min-h-[420px] items-center justify-center rounded-lg bg-gray-50">
-              <div className="text-center">
+              <div role="status" className="text-center">
                 <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-b-2 border-blue-600" />
                 <p className="text-gray-600">Checking demo availability…</p>
               </div>
@@ -276,57 +238,31 @@ export default function DemoBookingBase({
               />
             </div>
           ) : (
-            <>
-              <div
-                ref={widgetContainerRef}
-                data-posthog-no-capture
-                className="relative pb-8 lg:pb-0"
-                style={{ minHeight: embedHeight }}
-              >
-                {shouldLoadWidget && calendlyUrl ? (
-                  <LazyInlineWidget
-                    url={calendlyUrl}
-                    styles={embedStyles}
-                    pageSettings={{ hideGdprBanner: true }}
-                  />
-                ) : (
-                  <div
-                    className="flex items-center justify-center bg-gray-50 rounded-lg"
-                    style={{ height: CALENDLY_EMBED_STYLES.height }}
-                  >
-                    <div className="text-center">
-                      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4" />
-                      <p className="text-gray-600">Loading calendar...</p>
-                    </div>
+            <div
+              ref={widgetContainerRef}
+              data-posthog-no-capture
+              className="relative -mx-4 sm:mx-0"
+            >
+              {shouldLoadWidget && calendlyUrl ? (
+                <iframe
+                  ref={iframeRef}
+                  title="RosterLab demo booking calendar"
+                  src={calendlyUrl}
+                  className="block w-full border-0"
+                  style={{ height: embedHeight }}
+                />
+              ) : (
+                <div
+                  className="flex items-center justify-center bg-gray-50 rounded-lg"
+                  style={{ height: INITIAL_EMBED_HEIGHT }}
+                >
+                  <div role="status" className="text-center">
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4" />
+                    <p className="text-gray-600">Loading calendar...</p>
                   </div>
-                )}
-                {isBooking && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-white/95 backdrop-blur-sm rounded-lg z-50">
-                    <div className="text-center">
-                      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4" />
-                      <p className="text-gray-900 font-medium text-lg mb-2">
-                        Confirming your booking...
-                      </p>
-                      <p className="text-gray-600 text-sm">
-                        Please wait while we secure your time slot
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="hidden lg:block text-center mt-4 pb-8">
-                <p className="text-gray-600">
-                  Can&apos;t find a suitable time?{" "}
-                  <Link
-                    href={regionalContent.links.contact}
-                    className="text-blue-600 hover:text-blue-700 underline"
-                  >
-                    Get in touch
-                  </Link>
-                </p>
-              </div>
-            </>
+                </div>
+              )}
+            </div>
           )}
         </Container>
 

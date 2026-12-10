@@ -257,15 +257,8 @@ export default function IndustryHero({
               src={image.src}
               alt={image.alt}
               fill
-              priority
-              fetchPriority="high"
-              /*
-                The wrapper is `lg:container`, so the slot stops growing at
-                the 1536px container: 87% of (1536 - 64) = 1281px. Past that
-                a plain `87vw` would over-request by ~75% on a wide monitor.
-                Below `lg` the box is inset by the panel's `px-6`.
-              */
-              sizes="(min-width: 1536px) 1281px, (min-width: 1024px) 87vw, calc(100vw - 48px)"
+              priority={!imageBelowCtasOnMobile && !stackedContentFirst}
+              sizes="(min-width: 1400px) 1163px, (min-width: 1280px) 1058px, (min-width: 1024px) 836px, calc(100vw - 48px)"
               className="object-cover"
               style={{ objectPosition: image.objectPosition ?? "center" }}
             />

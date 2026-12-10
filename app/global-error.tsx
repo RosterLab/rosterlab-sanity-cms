@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { retryClientError } from "@/lib/monitoring/retry-client-error";
 import { captureClientException } from "@/lib/monitoring/posthog-client";
 
 export default function GlobalError({
@@ -30,7 +31,7 @@ export default function GlobalError({
             </p>
             <button
               type="button"
-              onClick={reset}
+              onClick={() => retryClientError(error, reset)}
               className="mt-8 rounded-full bg-blue-600 px-8 py-3 font-semibold text-white"
             >
               Try again
