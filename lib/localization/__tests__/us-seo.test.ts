@@ -11,6 +11,7 @@ import {
 } from "@/components/seo/HreflangTags";
 import { resourceMetadata } from "../us-resources";
 import { enterpriseMetadata } from "@/app/enterprise/enterprise-metadata";
+import { whyRosterLabMetadata } from "@/app/why-rosterlab/why-rosterlab-metadata";
 import { ottoMetadata } from "@/app/feature/ai-staff-rostering-assistant/otto-metadata";
 
 // Reading a route's metadata means evaluating the object literal it exports,
@@ -45,6 +46,7 @@ function evaluateMetadata(expression: string, pathname: string) {
     withHreflang,
     resourceMetadata,
     enterpriseMetadata,
+    whyRosterLabMetadata,
     ottoMetadata,
     URL,
   };
