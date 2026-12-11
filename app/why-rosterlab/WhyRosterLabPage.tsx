@@ -2,12 +2,15 @@ import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import InlineCtaLink from "@/components/ui/InlineCtaLink";
 import SiteLayout from "@/components/layout/SiteLayout";
-import Image from "next/image";
+import ImplementationBenefits from "@/components/sections/ImplementationBenefits";
 import {
-  PiChartLineUp,
+  PiBuildings,
+  PiCalendarBlank,
+  PiFirstAidKit,
   PiHandshake,
   PiPlugsConnected,
-  PiSlidersHorizontal,
+  PiShieldCheck,
+  PiSparkle,
 } from "react-icons/pi";
 import { getUSPath } from "@/components/seo/HreflangTags";
 import { localizeUSText } from "@/lib/localization/us-text";
@@ -15,6 +18,7 @@ import { enterpriseText } from "@/app/enterprise/enterprise-copy";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 import TrustedByDualRow from "@/components/sections/TrustedByDualRow";
 import ClosingCta from "@/components/sections/ClosingCta";
+import EnterpriseFeatures, { type Feature } from "@/app/enterprise/EnterpriseFeatures";
 import EnterpriseFAQ from "@/app/enterprise/EnterpriseFAQ";
 import EnterpriseCaseStudies from "@/app/enterprise/EnterpriseCaseStudies";
 import { enterpriseStories } from "@/app/enterprise/enterprise-stories";
@@ -22,88 +26,105 @@ import RoiTestimonials from "./RoiTestimonials";
 
 const sectionHeadingClass =
   "text-balance text-3xl font-semibold leading-tight tracking-tight md:text-[2.75rem]";
-const cardHeadingClass =
-  "text-2xl font-medium leading-tight tracking-tight text-[#1F2A5C] lg:text-[26px]";
 const primaryDemoButtonClass =
   "whitespace-nowrap rounded-full bg-[#3779DD] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2A3F8F] focus:ring-[#3779DD] sm:px-8 sm:py-3.5 sm:text-base";
-const blueInlineCtaClass =
-  "text-[#2B68C4] hover:text-[#1F2A5C] focus-visible:text-[#1F2A5C]";
 
-const rosteringChallenges = [
+const reasonsToChoose: Feature[] = [
   {
-    title: "Clinical leads carry",
-    titleContinuation: "the admin burden",
-    description:
-      "Hours are lost to manual planning, resolving conflicts and constant roster adjustments.",
+    title: "Solves the whole roster at once",
+    highlight: "Built to solve",
+    description: "Our purpose-built AI optimisation engine solves the entire roster at once, accounting for clinical coverage, skill mix, employment agreements and staff preferences — days of manual planning, down to minutes.",
+    link: { label: "Explore AI rostering", href: "/solutions/ai-roster-generator" },
   },
   {
-    title: "Staff are stretched",
-    titleContinuation: "too thin",
-    description:
-      "Uneven workloads, back-to-back shifts and insufficient recovery time push clinicians to their limits.",
+    title: "Balances coverage, costs and staff wellbeing",
+    highlight: "Get more value",
+    description: "Make better use of the workforce you already have. Model different staffing arrangements, identify opportunities to reduce overtime and understand the impact of roster decisions on costs, coverage and staff wellbeing.",
+    link: { label: "Explore customer results", href: "/case-studies" },
   },
   {
-    title: "Patients face",
-    titleContinuation: "delays in care",
-    description:
-      "Unexpected absences and gaps in clinical cover can delay patient treatment and disrupt planned care.",
+    title: "Fits the way each clinical team works",
+    highlight: "Fits the way",
+    description: "RosterLab accommodates the distinct staffing models and clinical requirements of each specialty, from ED senior cover to junior doctor rotations. Bring your departments together on one platform while giving each the flexibility it needs.",
+    link: { label: "Explore RosterLab for enterprise", href: "/enterprise" },
+  },
+  {
+    title: "An AI assistant that knows your roster",
+    highlight: "An AI assistant",
+    description: "Otto gives your team a more intelligent way to work with their rosters. Drawing on your staff data, rules and roster history, our AI assistant can answer questions, uncover insights, test scenarios and make changes under your direction.",
+    link: { label: "Explore Otto", href: "/feature/ai-staff-rostering-assistant" },
+  },
+  {
+    title: "Keeps your team in control",
+    highlight: "Keeps your team",
+    description: "Your team decides which rules are non-negotiable and where there's room for flexibility. Every generated roster can be reviewed and adjusted, with built-in rule checks to flag issues before publication.",
+    link: { label: "Explore re-rostering", href: "/feature/re-rostering" },
   },
 ];
 
-const healthcareRosteringBenefits = [
+const alternativeComparisons = [
   {
-    title: "Days back for the work that matters",
-    description:
-      "Turn days of manual planning into minutes with AI that works through the complexities of rostering for you.",
+    category: "Your HRIS or workforce platform",
+    icon: PiBuildings,
+    question: "We already have scheduling. Why add another platform?",
+    rosterlab:
+      "RosterLab works alongside your existing workforce systems, adding specialist AI rostering capabilities to meet the full range of your clinical staffing requirements.",
+    alternativeLabel: "Your existing workforce management platform",
+    alternative:
+      "Scheduling is one of many functions within a workforce management system. It can fall short when services run around the clock, staffing needs change and employment agreements shape who can work each shift.",
   },
   {
-    title: "Clinicians feel valued and supported",
-    description:
-      "Give clinicians a fairer share of shifts, time to recover and schedules that accommodate their individual working arrangements.",
+    category: "General rostering tool",
+    icon: PiCalendarBlank,
+    question: "Why won't a simpler scheduling tool do?",
+    rosterlab:
+      "RosterLab goes beyond conventional shift scheduling, with the ability to model complex clinical requirements and account for how each staffing decision affects the rest of the roster.",
+    alternativeLabel: "General rostering tool",
+    alternative:
+      "Healthcare rostering comes with requirements that general scheduling software isn't always equipped to handle, leaving the most demanding aspects of the job to your team.",
   },
   {
-    title: "Fewer gaps in clinical cover",
-    description:
-      "Align staffing levels and clinical skill mix across shifts, maintaining the coverage needed to deliver care with fewer disruptions.",
+    category: "Other medical rostering software",
+    icon: PiFirstAidKit,
+    question: "What makes RosterLab different from other medical rostering platforms?",
+    rosterlab:
+      "Our technology is built to optimise, not just automate. We give teams the tools to assess roster quality, refine the underlying rules and explore better staffing arrangements.",
+    alternativeLabel: "Other medical rostering software",
+    alternative:
+      "Medical rostering platforms differ in the quality of their rosters, the work needed to get them ready to publish, and the specialist support available to your team.",
   },
   {
-    title: "More from your existing workforce",
-    description:
-      "Make better use of contracted hours and available staff, reducing avoidable overtime and reliance on costly temporary staffing.",
+    category: "General-purpose AI tools",
+    icon: PiSparkle,
+    question: "Could we just use ChatGPT, Claude or Copilot to build our rosters?",
+    rosterlab:
+      "Staffing rules are built into the rostering process, not left to a prompt. A dedicated solver works with your workforce data and configured requirements, with checks to flag coverage gaps, skill mismatches and rule breaches before publication.",
+    alternativeLabel: "General-purpose AI tools",
+    alternative:
+      "General-purpose AI tools can produce a convincing roster without necessarily producing a valid one. Gaps in clinical cover, breaches of employment agreements and fatigue risks can go unnoticed.",
   },
 ];
 
 const implementationBenefits = [
   {
-    icon: PiSlidersHorizontal,
-    title: "Smarter rostering, your way",
-    description:
-      "Configure shift patterns, clinical requirements and working arrangements around how your team actually operates.",
-  },
-  {
     icon: PiHandshake,
-    title: "Easy transition with expert support",
+    title: "Specialists in roster design",
     description:
-      "Work with a team that understands healthcare rostering inside out, guiding you from initial setup to your first optimised roster.",
+      "Moving to RosterLab is an opportunity to improve the roster itself. Our implementation specialists work alongside your team to identify opportunities for better roster design, with hands-on support well beyond go-live.",
   },
   {
     icon: PiPlugsConnected,
-    title: "Works alongside your existing systems",
+    title: "Connects with your existing systems",
     description:
-      "Add AI rostering capabilities without having to replace the workforce systems you already have in place.",
+      "RosterLab offers enterprise integrations and API access to connect rostering with your existing HR, payroll and workforce management systems, reducing the need to maintain information across separate platforms.",
   },
   {
-    icon: PiChartLineUp,
-    title: "One platform, every department",
+    icon: PiShieldCheck,
+    title: "Security and privacy by design",
     description:
-      "Scale across workforce groups, departments and locations while accommodating the distinct needs of each team.",
-    href: "/enterprise",
-    linkLabel: "Explore RosterLab for Enterprise",
+      "RosterLab protects your workforce data through encryption, secure authentication, role-based access and audit trails, supporting your organisation’s security, privacy and governance requirements.",
   },
 ];
-
-const featurePlaceholderClass =
-  "aspect-video w-full rounded-3xl bg-[#F4F6FB] lg:aspect-[3/2]";
 
 const usTerminology = {
   "roster admin": "scheduling admin",
@@ -133,17 +154,16 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
       {/* Hero Section */}
       <section className="bg-white pt-10 sm:pt-16 lg:pt-24">
         <Container className="max-w-[85rem]">
-          <div className="grid items-center gap-8 border-b border-slate-200 pb-6 md:pb-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12 xl:gap-16">
+          <div className="border-b border-slate-200 pb-8 text-center md:pb-12">
             <div>
-              <h1 className="max-w-[20ch] text-balance text-[clamp(1.875rem,8vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.024em] text-[#1F2A5C] sm:text-[clamp(2.25rem,4.2vw,3.75rem)] sm:leading-[1.1] lg:max-w-none lg:text-[clamp(2.75rem,4.1vw,3.25rem)]">
+              <h1 className="mx-auto max-w-[24ch] text-balance text-4xl font-semibold leading-[1.12] tracking-[-0.024em] text-[#1F2A5C] sm:text-5xl lg:text-6xl">
                 {t("Why choose RosterLab for healthcare rostering?")}
               </h1>
-              <p className="mt-4 max-w-[36ch] text-pretty text-base leading-relaxed text-gray-600 sm:mt-5 sm:max-w-xl sm:text-lg">
-                {t(
-                  "The only rostering platform with advanced AI at the core and deep healthcare expertise behind it.",
-                )}
+              <p className="mx-auto mt-6 max-w-[38ch] text-pretty text-base leading-7 text-gray-600 sm:max-w-[46rem] sm:text-lg sm:leading-8 lg:mt-7">
+                {t("We bring together advanced AI and deep healthcare expertise to solve")}{" "}
+                <span className="inline-block">{t("your most demanding rosters.")}</span>
               </p>
-              <div className="mt-6 flex flex-wrap gap-3 sm:mt-7">
+              <div className="mt-6 flex flex-wrap justify-center gap-3 sm:mt-7">
                 <Button href={demoHref} className={primaryDemoButtonClass}>
                   Book a demo
                 </Button>
@@ -157,11 +177,6 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
               </div>
             </div>
 
-            {/* Space reserved for the hero image. */}
-            <div
-              aria-hidden="true"
-              className="aspect-video w-full rounded-3xl bg-[#F4F6FB] lg:aspect-[5/4]"
-            />
           </div>
         </Container>
       </section>
@@ -169,269 +184,134 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
       <TrustedByDualRow
         singleRow
         heading="Trusted by leading hospitals and health systems"
-        headingClassName="text-center text-xl text-[#1F2A5C] md:text-2xl lg:text-left"
-        headingContainerClassName="max-w-none lg:max-w-md"
+        headingAboveLogos
+        headingClassName="text-center text-base font-medium text-[#1F2A5C] md:text-lg"
+        headingContainerClassName="mx-auto max-w-xl px-6"
         sectionClassName="pt-4 md:pt-8"
         logoColor="#1F2A5C"
-        containerClassName="max-w-[85rem]"
+        containerClassName="max-w-none px-0 sm:px-0 lg:px-0"
       />
 
       <section
-        aria-labelledby="rostering-challenges-heading"
+        aria-labelledby="why-rosterlab-features-heading"
         className="bg-[#F4F6FB] py-16 md:py-24"
       >
-        <Container className="max-w-[85rem] text-center">
+        <Container className="max-w-[85rem]">
+          <p className="text-sm font-semibold text-[#2B68C4]">
+            The RosterLab difference
+          </p>
           <h2
-            id="rostering-challenges-heading"
-            className={`mx-auto max-w-4xl text-[#1F2A5C] ${sectionHeadingClass}`}
+            id="why-rosterlab-features-heading"
+            className={`mt-3 text-[#1F2A5C] xl:whitespace-nowrap ${sectionHeadingClass}`}
           >
-            {t("When healthcare rosters fall short, everyone feels it")}
+            {t("Built for complexity. Designed for people.")}
           </h2>
-
-          <div className="mx-auto mt-10 grid max-w-xl divide-y divide-dashed divide-slate-300 md:max-w-none md:grid-cols-3 md:divide-x md:divide-y-0">
-            {rosteringChallenges.map(
-              ({ title, titleContinuation, description }) => (
-                <div
-                  key={title}
-                  className="py-7 sm:px-4 sm:py-8 md:row-span-3 md:grid md:grid-rows-subgrid md:px-3 md:py-0 xl:px-5"
-                >
-                  <div
-                    aria-hidden="true"
-                    className="mx-auto mb-4 size-14 rounded-full border border-[#D8E1F0] bg-[#EAF1FF] sm:mb-5 sm:size-24 min-[1100px]:size-36"
-                  />
-                  <h3 className={`text-balance md:min-h-[2lh] ${cardHeadingClass}`}>
-                    {t(title)} <br className="hidden min-[1100px]:block" />
-                    {t(titleContinuation)}
-                  </h3>
-                  <p className="mx-auto mt-3 max-w-[25rem] text-pretty text-base leading-relaxed text-gray-600 md:text-[15px] min-[1100px]:tracking-tight xl:max-w-[21.5rem] xl:text-balance xl:text-base xl:tracking-normal">
-                    {t(description)}
-                  </p>
-                </div>
-              ),
-            )}
-          </div>
-        </Container>
-      </section>
-
-      <section
-        aria-labelledby="healthcare-rostering-benefits-heading"
-        className="bg-white py-16 md:py-24"
-      >
-        <Container className="max-w-[85rem]">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="mb-3 text-sm font-semibold text-[#2A3F8F]">
-              Why RosterLab
-            </p>
-            <h2
-              id="healthcare-rostering-benefits-heading"
-              className={`text-[#1F2A5C] ${sectionHeadingClass}`}
-            >
-              {t("A better roster changes the way you run")}
-            </h2>
-          </div>
-
-          <div className="mx-auto mt-12 grid grid-cols-1 gap-y-9 md:mt-14 md:grid-cols-2 md:gap-x-16 md:gap-y-8 md:before:col-span-2 md:before:row-start-2 md:before:border-t md:before:border-[#1F2A5C]/10">
-            {healthcareRosteringBenefits.map(({ title, description }) => (
-              <div key={title} className="text-center md:text-left">
-                <h3
-                  className={`text-balance md:max-lg:min-h-[2lh] ${cardHeadingClass}`}
-                >
-                  {t(title)}
-                </h3>
-                <p className="mx-auto mt-3 max-w-[34rem] text-pretty text-base leading-relaxed text-gray-600 md:mx-0 md:text-balance">
-                  {t(description)}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 text-center md:mt-12">
-            <Button
-              href={demoHref}
-              className={primaryDemoButtonClass}
-              analyticsLabel="Book a Demo"
+          <div className="mt-8 md:mt-9">
+            <EnterpriseFeatures
+              className="lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:gap-10"
+              placeholderClassName="bg-[#F4F6FB]"
+              headingClassName="text-xl font-medium md:text-2xl"
               analyticsLocation={analyticsLocation}
-              analyticsProperties={{
-                cta_type: "demo",
-                page_name: analyticsLocation,
-                section: "healthcare_rostering_benefits",
-              }}
-            >
-              Book a Demo
-            </Button>
-          </div>
-        </Container>
-      </section>
-
-      <section
-        aria-labelledby="ai-optimisation-heading"
-        className="bg-[#F4F6FB] py-16 md:py-24"
-      >
-        <Container className="max-w-[85rem]">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
-            <div>
-              <p className="mb-3 text-sm font-semibold text-[#2A3F8F]">
-                {t("AI Roster Optimisation")}
-              </p>
-              <h2
-                id="ai-optimisation-heading"
-                className={`text-[#1F2A5C] ${sectionHeadingClass}`}
-              >
-                {t("AI rostering that goes beyond simple automation")}
-              </h2>
-              <p className="mt-5 text-base leading-relaxed text-gray-600">
-                {t(
-                  "There's a difference between pre-filling individual shifts and solving the roster itself. RosterLab's AI optimisation engine considers the whole roster together, evaluating every possible staffing combination against your rules, preferences and constraints to find the best fit, not just one that works.",
-                )}
-              </p>
-              <InlineCtaLink
-                href={href("/solutions/ai-roster-generator")}
-                label={t("Explore AI rostering")}
-                className={`mt-6 ${blueInlineCtaClass}`}
-                analyticsLocation={analyticsLocation}
-                analyticsProperties={{
-                  cta_type: "learn_more",
-                  page_name: analyticsLocation,
-                  section: "ai_optimisation",
-                }}
-              />
-            </div>
-            <div
-              aria-hidden="true"
-              className={`${featurePlaceholderClass} border border-slate-200`}
+              features={reasonsToChoose.map((feature) => ({
+                ...feature,
+                title: t(feature.title),
+                highlight: "",
+                description: t(feature.description),
+                link: feature.link ? {
+                  label: t(feature.link.label),
+                  href: href(feature.link.href),
+                } : undefined,
+              }))}
             />
           </div>
         </Container>
       </section>
 
       <section
-        aria-labelledby="healthcare-design-heading"
-        className="bg-white py-16 md:py-24"
+        aria-labelledby="rostering-comparison-heading"
+        className="bg-white py-16 text-[#1F2A5C] md:py-24"
       >
         <Container className="max-w-[85rem]">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
-            <div className="lg:col-start-2 lg:row-start-1">
-              <p className="mb-3 text-sm font-semibold text-[#2A3F8F]">
-                Healthcare by Design
-              </p>
+          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] lg:gap-12 xl:gap-16">
+            <div className="lg:sticky lg:top-28">
               <h2
-                id="healthcare-design-heading"
-                className={`text-[#1F2A5C] ${sectionHeadingClass}`}
+                id="rostering-comparison-heading"
+                className={`max-w-sm text-balance ${sectionHeadingClass}`}
               >
-                Built around the realities of clinical work
+                {t("Comparing your rostering options")}
               </h2>
-              <div className="mt-5 space-y-4 text-base leading-relaxed text-gray-600">
-                <p>
-                  {t(
-                    "No two clinical teams roster the same way. RosterLab is designed to handle the intricacies of different clinical specialities and workforce groups, accounting for:",
-                  )}
-                </p>
-                <ul className="list-disc space-y-2 pl-5">
-                  {[
-                    "Clinical skill mix, staffing ratios and supervision",
-                    "Employment agreements and fatigue management",
-                    "Clinical rotations and protected non-clinical time",
-                  ].map((requirement) => (
-                    <li key={requirement}>{t(requirement)}</li>
-                  ))}
-                </ul>
-              </div>
-              <InlineCtaLink
-                href={href("/feature/rules-engine")}
-                label="Explore the rules engine"
-                className={`mt-6 ${blueInlineCtaClass}`}
-                analyticsLocation={analyticsLocation}
-                analyticsProperties={{
-                  cta_type: "learn_more",
-                  page_name: analyticsLocation,
-                  section: "healthcare_design",
-                }}
-              />
             </div>
-            <div
-              aria-hidden="true"
-              className={`${featurePlaceholderClass} lg:col-start-1 lg:row-start-1`}
-            />
-          </div>
-        </Container>
-      </section>
-
-      <section
-        aria-labelledby="otto-roster-assistant-heading"
-        className="bg-[#F4F6FB] py-16 md:py-24"
-      >
-        <Container className="max-w-[85rem]">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
-            <div>
-              <p className="mb-3 text-sm font-semibold text-[#2A3F8F]">
-                {t("Otto - AI Rostering Assistant")}
-              </p>
-              <h2
-                id="otto-roster-assistant-heading"
-                className={`text-[#1F2A5C] ${sectionHeadingClass}`}
-              >
-                {t("Rostering intelligence at your fingertips")}
-              </h2>
-              <div className="mt-5 space-y-4 text-base leading-relaxed text-gray-600">
-                <p>
-                  {t(
-                    "Discover the smartest way to manage your rosters with Otto, RosterLab's built-in AI rostering assistant.",
-                  )}
-                </p>
-                <p>Otto helps you to:</p>
-                <ul className="list-disc space-y-2 pl-5">
-                  {[
-                    "Get instant answers about your rosters without digging through data",
-                    "Find the best way to fill gaps, assess swaps and adjust shifts",
-                    "Make roster changes simply by asking, while staying in control",
-                    "Spot workforce trends and uncover opportunities to improve planning",
-                  ].map((benefit) => (
-                    <li key={benefit}>{t(benefit)}</li>
-                  ))}
-                </ul>
-              </div>
-              <InlineCtaLink
-                href={href("/feature/ai-staff-rostering-assistant")}
-                label="Explore Otto"
-                className={`mt-6 ${blueInlineCtaClass}`}
-                analyticsLocation={analyticsLocation}
-                analyticsProperties={{
-                  cta_type: "learn_more",
-                  page_name: analyticsLocation,
-                  section: "otto_roster_assistant",
-                }}
-              />
+            <div className="min-w-0 space-y-12 md:space-y-16">
+              {alternativeComparisons.map(({ icon: Icon, ...comparison }) => (
+                <article key={comparison.category} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-4 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-7 lg:gap-8">
+                  <div aria-hidden="true" className="flex flex-col items-center">
+                    <Icon className="size-8 shrink-0 text-[#1F2A5C] sm:size-12" />
+                    <span className="mt-5 w-px flex-1 bg-[#CCD5E4] sm:mt-6" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold leading-relaxed text-[#2B68C4]">
+                      {t(comparison.category)}
+                    </p>
+                    <h3 className="mt-2 max-w-3xl text-pretty text-xl font-normal italic leading-snug tracking-tight md:text-2xl">
+                      “{t(comparison.question)}”
+                    </h3>
+                    <dl className="mt-6 space-y-6">
+                      <div>
+                        <dt className="text-base font-semibold md:text-lg">
+                          RosterLab
+                        </dt>
+                        <dd className="mt-2 text-pretty text-base leading-relaxed">
+                          {t(comparison.rosterlab)}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-base font-semibold md:text-lg">
+                          {t(comparison.alternativeLabel)}
+                        </dt>
+                        <dd className="mt-2 text-pretty text-base leading-relaxed text-gray-600">
+                          {t(comparison.alternative)}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                </article>
+              ))}
             </div>
-            <div
-              aria-hidden="true"
-              className={`${featurePlaceholderClass} border border-slate-200`}
-            />
           </div>
         </Container>
       </section>
 
       <section
         aria-labelledby="rostering-roi-heading"
-        className="bg-[#141B3F] py-12 text-white md:py-16"
+        className="relative isolate overflow-hidden bg-[#141B3F] py-16 text-white md:py-24"
       >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 300 620"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="22"
+          className="pointer-events-none absolute -right-32 top-1/2 -z-10 h-[145%] min-h-[800px] w-auto -translate-y-1/2 -scale-x-100 text-[#355486]/45 md:-right-24"
+        >
+          <rect x="11" y="11" width="278" height="128" rx="64" />
+          <rect x="11" y="231" width="178" height="128" rx="64" />
+          <circle cx="60" cy="530" r="49" />
+        </svg>
         <Container className="max-w-[85rem]">
-          <div className="grid gap-8 text-left lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-x-10 lg:gap-y-4 xl:gap-x-14">
-            <div className="min-w-0 text-center lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:text-left">
-              <h2
-                id="rostering-roi-heading"
-                className={`scroll-mt-24 ${sectionHeadingClass}`}
-              >
-                Real impact.{" "}<br />
-                Backed by results.
-              </h2>
-              <div>
-                <p className="mx-auto mt-4 max-w-xl text-balance text-base leading-relaxed text-white/90 md:text-lg lg:mx-0 lg:mt-0">
-                  {t(
-                    "The proof is in the results. Here's what organisations have achieved with RosterLab.",
-                  )}
-                </p>
-
-                <ul className="mt-6 grid divide-y divide-white/20 sm:grid-cols-3 sm:divide-y-0 md:mt-8">
+          <div className="text-center lg:text-left">
+            <h2
+              id="rostering-roi-heading"
+              className={`scroll-mt-24 ${sectionHeadingClass}`}
+            >
+              Real impact. Backed by results.
+            </h2>
+            <p className="mx-auto mt-5 max-w-4xl text-balance text-base leading-relaxed text-white/90 lg:mx-0">
+              {t("The proof is in the results. Here's what organisations have achieved with RosterLab.")}
+            </p>
+          </div>
+          <div className="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16 xl:gap-20">
+            <div className="min-w-0 text-center lg:text-left">
+                <ul className="grid gap-6 sm:grid-cols-3 sm:gap-5">
                   {[
                     { value: "~90%", label: "less time spent on rostering" },
                     { value: "~5%", label: "improvement in staffing efficiency" },
@@ -439,12 +319,12 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
                   ].map(({ value, label }) => (
                     <li
                       key={label}
-                      className="py-7 sm:px-3 sm:py-5 md:py-6 lg:first:pl-0 lg:last:pr-0"
+                      className="py-2"
                     >
-                      <span className="block text-[2.5rem] font-medium leading-none tracking-tight text-[#03FABF] md:text-5xl lg:text-[2.5rem] xl:text-5xl">
+                      <span className="block text-[2.5rem] font-medium leading-none tracking-tight text-[#93C5FD] md:text-5xl lg:text-[2.5rem] xl:text-5xl">
                         {value}
                       </span>
-                      <span className="mx-auto mt-3 block text-pretty text-base leading-relaxed text-white/90 sm:mt-2 sm:max-w-[11rem] sm:text-balance sm:leading-normal lg:mx-0 lg:text-sm">
+                      <span className="mx-auto mt-3 block text-pretty text-base leading-relaxed text-white/90 sm:mt-2 sm:max-w-[12rem] sm:text-balance lg:mx-0">
                         {t(label)}
                       </span>
                     </li>
@@ -456,7 +336,7 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
                     href={href("/tools/roi-calculator")}
                     label="Calculate your ROI"
                     onDark
-                    className="text-[#03FABF] hover:text-white focus-visible:text-white"
+                    className="text-[#93C5FD] hover:text-white focus-visible:text-white"
                     analyticsLocation={analyticsLocation}
                     analyticsProperties={{
                       cta_type: "roi_calculator",
@@ -465,7 +345,6 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
                     }}
                   />
                 </div>
-              </div>
             </div>
             <RoiTestimonials analyticsLocation={`${analyticsLocation} ROI`} />
           </div>
@@ -481,82 +360,49 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
         </Container>
       </section>
 
-      <section
-        aria-labelledby="implementation-benefits-heading"
-        className="relative isolate overflow-hidden bg-[#3779DD] bg-[linear-gradient(115deg,#2F68BF_0%,#3779DD_55%,#578BDA_100%)] py-16 text-white md:py-24"
+      <ImplementationBenefits
+        heading={t("Specialist expertise, with the essentials covered")}
+        headingId="implementation-benefits-heading"
+        headingClassName={sectionHeadingClass}
+        containerClassName="max-w-[85rem]"
+        tone="light-blue"
+        cardDescriptionClassName="text-base text-slate-600"
+        cards={implementationBenefits.map((benefit) => ({
+          ...benefit,
+          title: t(benefit.title),
+          description: t(benefit.description),
+        }))}
       >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute inset-y-0 right-0 w-2/3 overflow-hidden opacity-25 mix-blend-luminosity [mask-image:radial-gradient(ellipse_95%_80%_at_100%_20%,black_10%,transparent_85%)] md:w-[52%] md:opacity-45">
-            <Image
-              src="/images/industries/healthcare-hero.webp"
-              alt=""
-              fill
-              sizes="(min-width: 768px) 52vw, 67vw"
-              className="origin-[70%_40%] scale-[1.85] object-cover object-[67%_40%]"
-            />
-          </div>
+        <div className="flex md:justify-end">
+          <InlineCtaLink
+            href={href("/enterprise")}
+            label="Explore RosterLab for Enterprise"
+            className="text-[#2B68C4] hover:text-[#1F2A5C]"
+            analyticsLocation={analyticsLocation}
+            analyticsProperties={{
+              cta_type: "learn_more",
+              page_name: analyticsLocation,
+              section: "implementation_benefits",
+            }}
+          />
         </div>
-        <Container className="relative max-w-[85rem]">
-          <div>
-            <h2
-              id="implementation-benefits-heading"
-              className={`max-w-3xl text-balance ${sectionHeadingClass}`}
-            >
-              {t("However your team rosters, RosterLab fits in")}
-            </h2>
-            <div className="mt-10 grid grid-cols-1 gap-x-4 gap-y-6 md:mt-12 md:grid-cols-2 xl:grid-cols-4">
-              {implementationBenefits.map(({ icon: Icon, title, description, href: path, linkLabel }) => (
-                <div
-                  key={title}
-                  className="row-span-3 grid min-w-0 grid-rows-subgrid rounded-2xl border border-white/25 bg-white/[0.07] p-6 backdrop-blur-md"
-                >
-                  <span className="flex size-12 items-center justify-center rounded-lg border border-white/25 bg-white/10">
-                    <Icon aria-hidden="true" className="size-7 text-white" />
-                  </span>
-                  <h3 className="text-pretty text-2xl font-medium leading-tight tracking-tight">
-                    {t(title)}
-                  </h3>
-                  <div className="min-w-0">
-                    <p className="text-pretty text-base leading-relaxed text-blue-50">
-                      {t(description)}
-                    </p>
-                    {path && linkLabel && (
-                      <InlineCtaLink
-                        href={href(path)}
-                        label={linkLabel}
-                        className="mt-4"
-                        onDark
-                        analyticsLocation={analyticsLocation}
-                        analyticsProperties={{
-                          cta_type: "learn_more",
-                          page_name: analyticsLocation,
-                          section: "implementation_benefits",
-                        }}
-                      />
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </section>
+      </ImplementationBenefits>
 
       {/* FAQ Section */}
       <section
         aria-labelledby="why-rosterlab-faq-heading"
-        className="bg-[#F4F6FB] py-16 md:py-24"
+        className="bg-white pt-16 pb-12 md:pt-24 md:pb-16"
       >
         <Container className="max-w-[85rem]">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
             <div>
               <h2
                 id="why-rosterlab-faq-heading"
-                className="text-4xl md:text-5xl font-semibold text-[#1F2A5C] leading-tight tracking-tight"
+                className={`text-[#1F2A5C] ${sectionHeadingClass}`}
               >
                 Frequently asked questions
               </h2>
-              <p className="mt-4 max-w-sm text-lg text-gray-600 leading-relaxed">
+              <p className="mt-4 max-w-sm text-base text-gray-600 leading-relaxed">
                 {t("Common questions about AI-powered rostering with RosterLab")}
               </p>
             </div>
@@ -585,11 +431,6 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
                   answer: `Yes, and those departments don't need to roster in the same way. A nursing ward, an emergency department and a radiology service can each have their own staffing models, rules and rostering workflows within RosterLab. <a class="font-medium text-blue-700 underline underline-offset-4" href="${href("/industries/healthcare")}">See all the healthcare specialities we support</a>.`,
                 },
                 {
-                  question: "Can I review and adjust AI-generated rosters?",
-                  answer:
-                    "Absolutely. You can review and adjust every AI-generated roster in RosterLab before it's published. The AI does the heavy lifting, while your team stays in control of the final roster.",
-                },
-                {
                   question: "How quickly can we see results with RosterLab?",
                   answer: `<p>Teams can expect to see measurable results from their very first roster. At one tertiary hospital emergency department in Sydney, RosterLab <a class="font-medium text-blue-700 underline underline-offset-4" href="${href("/case-studies/sydney-tertiary-hospital-saves-300-hours-with-ai-rostering")}">reduced the time spent rostering by 70%</a> on the first roster alone.</p>
                     <p class="mt-4">The extent of the savings will depend on the complexity of your rosters and how much manual work goes into creating and maintaining them today.</p>`,
@@ -614,6 +455,7 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
       </section>
 
       <ClosingCta
+        sectionClassName="pt-0 md:pt-0"
         containerClassName="max-w-[85rem]"
         heading={t("Your next roster could be a whole lot easier")}
         headingId="why-rosterlab-cta-heading"
