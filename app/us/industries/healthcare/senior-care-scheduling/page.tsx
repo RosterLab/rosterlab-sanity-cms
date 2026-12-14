@@ -1,28 +1,32 @@
-import Container from "@/components/ui/Container";
-import Button from "@/components/ui/Button";
-import Image from "next/image";
 import Link from "next/link";
-import SiteLayout from "@/components/layout/SiteLayout";
+import Container from "@/components/ui/Container";
 import IndustryHero from "@/components/sections/IndustryHero";
-import USTrustedBy from "@/app/us/components/TrustedBy";
-import FAQAccordion from "@/components/ui/FAQAccordion";
-import StaffingEnvelopeChart from "@/components/ui/StaffingEnvelopeChart";
+import Button from "@/components/ui/Button";
+import SiteLayout from "@/components/layout/SiteLayout";
+import TrustedByDualRow from "@/components/sections/TrustedByDualRow";
 import { withHreflang } from "@/components/seo/HreflangTags";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import EnterpriseFAQ from "@/app/enterprise/EnterpriseFAQ";
+import Reveal from "@/app/enterprise/Reveal";
+import RosterComparison, {
+  type ComparisonRow,
+} from "@/app/industries/healthcare/nurse-rostering/RosterComparison";
+import { PiArrowRightBold } from "react-icons/pi";
 
+// Keep this expression self-contained for the US SEO metadata tests.
 export const metadata = withHreflang(
   {
-    title: "Senior Care Staff Scheduling Software",
+    title: "Senior Care Scheduling Software | RosterLab",
     description:
-      "Build your senior care schedule with RosterLab. Automatically generate fair, compliant & flexible schedules that save time and money and boost well-being.",
+      "Simplify senior care scheduling with RosterLab’s AI-powered software. Optimize staffing, manage workforce costs and support continuity of care.",
     alternates: {
       canonical:
         "https://rosterlab.com/us/industries/healthcare/senior-care-scheduling",
     },
     openGraph: {
-      title: "Senior Care Staff Scheduling Software - RosterLab",
+      title: "Senior Care Scheduling Software | RosterLab",
       description:
-        "Build your senior care schedule with RosterLab. Automatically generate fair, compliant & flexible schedules that save time and money and boost well-being.",
+        "Simplify senior care scheduling with RosterLab’s AI-powered software. Optimize staffing, manage workforce costs and support continuity of care.",
       type: "website",
       url: "https://rosterlab.com/us/industries/healthcare/senior-care-scheduling",
       images: [
@@ -35,656 +39,489 @@ export const metadata = withHreflang(
     },
     twitter: {
       card: "summary_large_image",
-      title: "Senior Care Staff Scheduling Software - RosterLab",
+      title: "Senior Care Scheduling Software | RosterLab",
       description:
-        "Build your senior care schedule with RosterLab. Automatically generate fair, compliant & flexible schedules that save time and money and boost well-being.",
+        "Simplify senior care scheduling with RosterLab’s AI-powered software. Optimize staffing, manage workforce costs and support continuity of care.",
       images: ["/images/og-images/IndustryAgedCare.png"],
     },
   },
   "/us/industries/healthcare/senior-care-scheduling",
 );
 
-const faqItems = [
+const LOCATION = "US Industry Page Senior Care Scheduling";
+const PAGE_NAME = "Senior Care Scheduling";
+
+const CARE_SETTINGS = [
+  "Skilled nursing",
+  "Memory care",
+  "Long-term care",
+  "Residential respite care",
+];
+
+const BENEFITS = [
   {
-    question: "What is senior care staff scheduling?",
-    answer:
-      "Senior care staff scheduling involves creating work schedules for nursing staff, care assistants, and support personnel in senior care facilities. It requires careful consideration of resident care needs, staff qualifications, regulatory requirements, and compliance with labor laws while ensuring adequate coverage across all shifts and care levels.",
+    title: "The right mix of staff, around the clock",
+    description:
+      "Maintain the right balance of nurses, nursing assistants and support staff across shifts, with any gaps in coverage or skill mix highlighted before publishing.",
   },
   {
-    question: "What devices can the platform be used on?",
-    answer:
-      "Your schedules are stored safely in the cloud which means you and your teams can access your schedules from anywhere in the world and distribute the published schedules digitally on any device.",
+    title: "Make better use of your staffing hours",
+    description:
+      "Build schedules around contracted hours and staff availability to help reduce avoidable overtime and reliance on agency coverage.",
   },
   {
-    question: "How does the platform help reduce scheduling mistakes?",
-    answer:
-      "With the highly flexible RosterLab Rules Engine, you can create the constraints for your specific schedule and feel safe knowing that the A.I. will never break any hard rules you set. The A.I. will always consider every staff member's skillset and availability, so you won't schedule someone onto a shift they can't work.",
+    title: "Give staff more say in when they work",
+    description:
+      "Accommodate different working arrangements and staff preferences while distributing nights, weekends and holidays fairly across the team.",
+  },
+  {
+    title: "Support continuity of care",
+    description:
+      "Build schedules that support consistent care teams, so residents can receive care from familiar staff who know their routines and needs.",
   },
 ];
 
-export default function AgedCarePage() {
+const CAPABILITIES = [
+  {
+    title: "Coordinate staffing across different care needs",
+    description:
+      "RosterLab lets you define the staffing levels, nursing coverage and competencies needed across different shifts and care areas, while accounting for a mix of full-time, part-time and per diem staff.",
+    link: {
+      label: "Explore scheduling rules",
+      href: "/us/feature/rules-engine",
+    },
+  },
+  {
+    title: "Make it easier to manage shift changes",
+    description:
+      "Publish the schedule to the RosterLab app so staff can see their shifts and request swaps. When someone calls out, offer the open shift to eligible staff and see who picks it up or where coverage is still needed.",
+    link: {
+      label: "Explore open shifts",
+      href: "/us/feature/open-shifts",
+    },
+  },
+];
+
+const COMPARISON: ComparisonRow[] = [
+  {
+    task: "Assigning staff to shifts",
+    manual:
+      "Shifts filled individually, with nursing coverage and skill requirements checked by hand.",
+    rosterlab:
+      "AI assigns staff based on each shift’s care and staffing requirements.",
+  },
+  {
+    task: "Balancing connected needs",
+    manual:
+      "Contracted hours, staff availability and rest periods reviewed one shift at a time.",
+    rosterlab:
+      "Employment rules and staff preferences balanced across the entire schedule.",
+  },
+  {
+    task: "Finding coverage",
+    manual:
+      "Staff contacted individually to find someone available and suitably qualified.",
+    rosterlab:
+      "Suitable coverage identified automatically, taking availability, skills and rest into account.",
+  },
+];
+
+const FAQ_ITEMS = [
+  {
+    question:
+      "Can we schedule registered nurses and nursing assistants together?",
+    answer:
+      "Yes. You can define different staff roles, qualifications and staffing requirements within the same schedule. RosterLab uses these requirements to assign eligible staff to shifts.",
+  },
+  {
+    question:
+      "Can RosterLab accommodate full-time, part-time, per diem, and agency staff?",
+    answer:
+      "RosterLab can account for different employment arrangements, contracted hours and staff availability within the same schedule, giving you greater flexibility in how you assign shifts across your team.",
+  },
+  {
+    question: "Can RosterLab help us plan staffing around resident care needs?",
+    answer:
+      "Staffing levels, shift lengths and skill requirements can be configured around the needs of residents in different care areas. Our team can discuss your requirements and the available reporting options during setup.",
+  },
+  {
+    question:
+      "How does RosterLab account for labor rules and employment agreements?",
+    answer:
+      "Working-hour limits, minimum rest periods, contracted hours and relevant employment rules can be configured in RosterLab. Unmet schedule requirements are highlighted for review, helping managers identify potential issues before publishing.",
+  },
+  {
+    question: "What happens when a staff member calls out?",
+    answer:
+      'RosterLab\'s rescheduling feature helps you find suitable coverage while minimizing changes to the rest of the schedule. You can also offer vacant shifts to eligible staff through the <a class="underline" href="/us/solutions/staff-scheduling-mobile-app">RosterLab mobile app</a>.',
+  },
+  {
+    question: "Can staff request leave and submit shift preferences?",
+    answer:
+      'Yes. Staff can submit leave requests, update their availability and indicate their preferred shifts through the <a class="underline" href="/us/solutions/staff-scheduling-mobile-app">RosterLab mobile app</a>. Approved leave and staff preferences are taken into account when generating the schedule.',
+  },
+  {
+    question: "Can we track hours worked and approve timesheets in RosterLab?",
+    answer:
+      'Yes. Use your published schedule to track time and attendance. Record the hours staff actually worked, including changes to start times, end times, and breaks. Managers can review and approve <a class="underline" href="https://help.rosterlab.com/en/articles/11925748-timesheets">timesheets</a> and export approved entries as a CSV file for payroll.',
+  },
+  {
+    question:
+      "Can RosterLab work with our existing payroll and workforce systems?",
+    answer:
+      "RosterLab offers enterprise integrations and API access. We'll review your existing systems and confirm the supported connections, export options and setup your organization needs.",
+  },
+];
+
+const H2 =
+  "text-balance text-3xl md:text-[2.75rem] font-semibold text-[#1F2A5C] leading-tight tracking-tight";
+
+function RosterPattern({ className }: { className: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 300 420"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="22"
+    >
+      <rect x="11" y="11" width="278" height="98" rx="49" />
+      <rect x="11" y="161" width="178" height="98" rx="49" />
+      <circle cx="60" cy="360" r="49" />
+    </svg>
+  );
+}
+
+export default function SeniorCarePage() {
   return (
     <SiteLayout>
-      {/* Hero Section */}
       <IndustryHero
-        stackedContentFirst
-        title="Senior Care Staff Scheduling"
-        description="Deliver better care with smart scheduling. Achieve 5% efficiency gains while reducing scheduling errors and ensuring full compliance."
-        analyticsLocation="US Industry Page Senior Care Scheduling"
+        imageBelowCtasOnMobile
+        descriptionClassName="lg:max-w-[30rem]"
+        title="Senior Care Scheduling Software"
+        description="Build staff schedules for nursing homes, skilled nursing facilities, and memory care communities. Plan shift coverage, balance the mix of nurses and nursing assistants, and fill open shifts when someone calls out."
+        analyticsLocation={LOCATION}
         primaryCta={{
           href: "/us/book-a-demo",
-          label: "Book a Demo",
+          label: "Book a demo",
           analyticsProperties: {
             cta_type: "demo",
-            page_name: "Senior Care Scheduling",
-            section: "hero",
-          },
-        }}
-        secondaryCta={{
-          href: "/us/contact",
-          label: "Contact Us",
-          analyticsProperties: {
-            cta_type: "contact",
-            page_name: "Senior Care Scheduling",
+            page_name: PAGE_NAME,
             section: "hero",
           },
         }}
         image={{
           src: "/images/industries/aged-care.webp",
-          alt: "Senior care staff supporting a resident",
+          alt: "Care worker with a senior care resident",
+          objectPosition: "center top",
         }}
       />
 
-      {/* Key Benefits */}
-      <section className="py-20 bg-white">
+      <TrustedByDualRow
+        singleRow
+        centerHeadingOnMobile
+        headingClassName="text-xl md:text-2xl text-[#1F2A5C]"
+        logoColor="#1F2A5C"
+        heading="Trusted by healthcare teams"
+      />
+
+      <section className="bg-[#F4F6FB] py-16 md:py-24">
         <Container>
-          <div className="text-center mb-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Compassionate Care Starts with Smart Scheduling
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Balance resident needs, staff well-being, and regulatory
-              requirements with intelligent scheduling designed specifically for
-              skilled nursing facilities (SNF).
+          <div className="mx-auto max-w-4xl text-center">
+            <Reveal as="h2" className={H2}>
+              More time for the residents in your care
+            </Reveal>
+            <Reveal
+              as="p"
+              delay={0.12}
+              className="mt-6 text-lg text-gray-600 leading-relaxed"
+            >
+              Your time is better spent caring for residents and supporting your
+              team, not wrestling with next week’s schedule. Let RosterLab
+              handle the scheduling, so you can focus on what matters most.
+            </Reveal>
+          </div>
+
+          <Reveal
+            delay={0.24}
+            className="mx-auto mt-10 max-w-4xl rounded-2xl bg-white px-5 py-6 text-center sm:px-8"
+          >
+            <p className="font-medium text-[#1F2A5C]">
+              Designed for scheduling across:
             </p>
-          </div>
-
-          {/* Staffing Envelope Chart */}
-          <div className="mb-16 max-w-3xl mx-auto">
-            <StaffingEnvelopeChart />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center p-6">
-              <div className="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg
-                  className="w-10 h-10 text-teal-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+            <ul className="mt-4 flex flex-wrap justify-center gap-2">
+              {CARE_SETTINGS.map((setting) => (
+                <li
+                  key={setting}
+                  className="rounded-lg bg-[#F4F6FB] px-3.5 py-2 text-[15px] text-[#1F2A5C]"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
-                Higher Staff Retention
-              </h3>
-              <p className="text-gray-600">
-                Let staff have their preferences when all rules and staffing
-                requirements are met. Improve staff satisfaction with
-                better-quality schedule.
-              </p>
-            </div>
+                  {setting}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </Container>
+      </section>
 
-            <div className="text-center p-6">
-              <div className="w-20 h-20 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg
-                  className="w-10 h-10 text-cyan-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
-                Reduce Scheduling Costs
-              </h3>
-              <p className="text-gray-600">
-                Improve schedule planning efficiency by reducing temporary clinician use,
-                overtime costs, and sick calls through fully optimized staff
-                coverage.
-              </p>
-            </div>
+      <section className="py-16 md:py-24">
+        <Container>
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,5fr)]">
+            <div
+              aria-hidden="true"
+              className="hidden rounded-[1.25rem] bg-[#F4F6FB] ring-1 ring-inset ring-[#1F2A5C]/10 md:rounded-[1.75rem] lg:block"
+            />
 
-            <div className="text-center p-6">
-              <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg
-                  className="w-10 h-10 text-blue-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+            <div className="relative overflow-hidden rounded-[1.25rem] bg-[#1F2A5C] p-6 text-white sm:p-9 md:rounded-[1.75rem] md:p-12">
+              <RosterPattern className="pointer-events-none absolute right-0 top-1/2 h-[115%] w-auto translate-x-[69%] -translate-y-1/2 text-[#2A3F8F]/70" />
+              <div className="relative lg:pr-16">
+                <h2 className="text-3xl md:text-4xl font-semibold leading-tight tracking-tight">
+                  See a senior care schedule come together in minutes
+                </h2>
+                <p className="mt-5 max-w-2xl text-white/85 leading-relaxed md:text-lg">
+                  See how RosterLab&apos;s AI brings your staffing requirements,
+                  employment rules and staff requests together in a complete
+                  schedule, ready for your review.
+                </p>
+                <Link
+                  href="/us/solutions/ai-staff-schedule-maker"
+                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1F2A5C] transition hover:bg-[#03F9BE] md:text-base"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+                  See how it works
+                  <PiArrowRightBold
+                    aria-hidden="true"
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                   />
-                </svg>
+                </Link>
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
-                Easily Fill Open Shifts
-              </h3>
-              <p className="text-gray-600">
-                Fill gaps quickly with smart in-app notifications, offer shifts
-                to the right person with the right skills.
-              </p>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Specific Features */}
-      <section className="py-20 bg-gray-50">
+      <section className="bg-[#F4F6FB] py-16 md:py-24">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="order-2 lg:order-1">
-              <Image
-                src="/images/illustration/aged_care_excellence.png"
-                alt="Senior care scheduling illustration"
-                width={600}
-                height={400}
-                className="block w-full h-auto rounded-lg"
-              />
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2 md:gap-y-14">
+            {BENEFITS.map(({ title, description }, i) => (
+              <Reveal key={title} delay={(i % 2) * 0.12}>
+                <h3 className="text-xl md:text-2xl font-semibold text-[#1F2A5C] leading-snug tracking-tight">
+                  {title}
+                </h3>
+                <p className="mt-3 text-base text-gray-600 leading-relaxed">
+                  {description}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-white py-16 md:py-28">
+        <Container>
+          <Reveal as="h2" className={`mx-auto max-w-4xl text-center ${H2}`}>
+            Built around the daily demands of senior care
+          </Reveal>
+
+          <div className="mx-auto mt-12 max-w-6xl space-y-16 md:mt-20 md:space-y-28">
+            {CAPABILITIES.map((c, i) => (
+              <div
+                key={c.title}
+                className={`grid grid-cols-1 items-center gap-8 md:gap-12 lg:gap-16 ${
+                  i % 2 === 0
+                    ? "md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+                    : "md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+                }`}
+              >
+                <Reveal>
+                  <h3 className="text-2xl md:text-3xl font-semibold text-[#1F2A5C] leading-tight tracking-tight">
+                    {c.title}
+                  </h3>
+                  <p className="mt-4 text-lg text-gray-600 leading-relaxed">
+                    {c.description}
+                  </p>
+                  <Button
+                    href={c.link.href}
+                    className="group mt-6 gap-2 bg-transparent px-0 py-0 text-base font-semibold text-[#1F2A5C] hover:bg-transparent hover:text-[#3B7FE8]"
+                    analyticsLabel={c.link.label}
+                    analyticsLocation={LOCATION}
+                    analyticsProperties={{
+                      cta_type: "learn_more",
+                      page_name: PAGE_NAME,
+                      section: "capabilities",
+                    }}
+                  >
+                    {c.link.label}
+                    <PiArrowRightBold
+                      aria-hidden="true"
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    />
+                  </Button>
+                </Reveal>
+                <Reveal
+                  delay={0.12}
+                  className={`aspect-[4/3] rounded-2xl bg-[#3B7FE8] shadow-sm ring-1 ring-[#1F2A5C]/5 ${
+                    i % 2 === 1 ? "md:order-first" : ""
+                  }`}
+                ></Reveal>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="relative overflow-hidden bg-[#F4F6FB] pt-16 pb-20 md:pt-24 md:pb-28">
+        <Container>
+          <div className="mx-auto max-w-4xl text-center">
+            <Reveal as="h2" className={H2}>
+              The whole schedule, considered together
+            </Reveal>
+            <Reveal
+              as="p"
+              delay={0.12}
+              className="mt-6 text-lg text-gray-600 leading-relaxed"
+            >
+              One shift change can affect someone’s rest, contracted hours or
+              availability later in the week. RosterLab works through these
+              connected requirements across the entire schedule, helping you
+              find a workable balance without checking every combination by
+              hand.
+            </Reveal>
+          </div>
+
+          <div className="mx-auto mt-14 max-w-6xl">
+            <h3 className="mb-6 text-center text-xl md:text-2xl font-semibold text-[#1F2A5C] leading-tight tracking-tight">
+              Manual scheduling and RosterLab compared
+            </h3>
+            <RosterComparison
+              rows={COMPARISON}
+              labels={{
+                task: "Scheduling task",
+                manualHeading: "Manual scheduling",
+                manualNote: "in Excel or traditional software",
+              }}
+            />
+          </div>
+        </Container>
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 1440 80"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 -bottom-px h-12 w-full text-white md:h-20"
+          fill="currentColor"
+        >
+          <path d="M0 32C360 96 960-32 1440 32V80H0Z" />
+        </svg>
+      </section>
+
+      <section className="relative overflow-hidden bg-white pt-16 pb-32 md:pt-24 md:pb-40">
+        <Container>
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+            <h2 className={H2}>Saving time from your very first schedule</h2>
+            <div>
+              <p className="text-lg text-gray-600 leading-relaxed">
+                Our specialists set up your unit’s rules, train your staff
+                schedulers, and review your first schedule with you. We discuss
+                how RosterLab fits your existing systems. Your rules stay
+                documented so the next person who builds the schedule can pick
+                up where you left off.
+              </p>
+              <Link
+                href="/us/book-a-demo"
+                className="group mt-6 inline-flex items-center gap-2 text-base font-semibold text-[#2563EB] transition hover:text-[#1F2A5C]"
+              >
+                Discuss your senior care setup
+                <PiArrowRightBold
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
             </div>
-            <div className="order-1 lg:order-2">
-              <h2 className="text-3xl font-bold text-gray-900 mb-16">
-                Designed for Senior Care Excellence
+          </div>
+        </Container>
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 1440 80"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 -bottom-px h-12 w-full text-[#F4F6FB] md:h-20"
+          fill="currentColor"
+        >
+          <path d="M0 32C480-32 1080 96 1440 32V80H0Z" />
+        </svg>
+      </section>
+
+      <section className="bg-[#F4F6FB] pt-28 pb-16 md:pt-36 md:pb-24">
+        <Container>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+            <div>
+              <h2 className={H2}>Frequently Asked Questions</h2>
+              <p className="mt-4 max-w-sm text-lg text-gray-600 leading-relaxed">
+                Common questions about senior care scheduling with RosterLab
+              </p>
+            </div>
+            <EnterpriseFAQ items={FAQ_ITEMS} />
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-16 md:py-20">
+        <Container>
+          <div className="relative overflow-hidden rounded-2xl bg-[#7ADFE1] px-6 py-16 text-center text-[#053B3D] sm:px-12 md:py-24">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 300 420"
+              className="pointer-events-none absolute -left-24 top-1/2 h-[130%] -translate-y-1/2 text-[#5CD2D5]/70 md:-left-16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="22"
+            >
+              <rect x="11" y="11" width="278" height="98" rx="49" />
+              <rect x="11" y="161" width="178" height="98" rx="49" />
+              <circle cx="60" cy="360" r="49" />
+            </svg>
+            <div className="relative mx-auto max-w-3xl">
+              <h2 className="text-balance text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight">
+                See how RosterLab could work for your team
               </h2>
-              <div className="space-y-6">
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg
-                      className="w-6 h-6 text-green-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Ensure the right skill-mix
-                    </h3>
-                    <p className="text-gray-600">
-                      Always make sure the right skill mix is available to
-                      provide the right care for residents.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg
-                      className="w-6 h-6 text-cyan-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Compliance Assurance
-                    </h3>
-                    <p className="text-gray-600">
-                      Meet all union and contractual rules, while maintain
-                      proper staff-to-resident ratios.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg
-                      className="w-6 h-6 text-blue-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Continuity of Care
-                    </h3>
-                    <p className="text-gray-600">
-                      Incorporate rules into schedules to ensure continuity of
-                      care. Distribute shifts fairly and safely based on skill
-                      sets to maximize staff engagement.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg
-                      className="w-6 h-6 text-purple-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Reduce Scheduling Mistakes
-                    </h3>
-                    <p className="text-gray-600">
-                      Eliminate human errors by digitizing and standardising the
-                      scheduling process. All requirements are automatically
-                      handled by AI.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg
-                      className="w-6 h-6 text-teal-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Cloud-enabled that's always accessible
-                    </h3>
-                    <p className="text-gray-600">
-                      Access and share schedules from anywhere, with your
-                      scheduling know-how stored digitally. Standardize rules
-                      and processes to build resilient, high-quality schedules.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Workflow Section */}
-      <section className="py-20 bg-white">
-        <Container>
-          <div className="text-center mb-12">
-            <span className="text-sm font-semibold text-green-700 uppercase tracking-wide">
-              COMPLETE WORKFLOW
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">
-              Your Complete Senior Care Scheduling Workflow
-            </h2>
-            <p className="text-xl text-gray-600 max-w-5xl mx-auto">
-              From planning to payroll, manage every aspect of your senior care
-              facility staffing.
-            </p>
-          </div>
-
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Step 1 */}
-              <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-green-600 font-bold">1</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Set Care Requirements
-                    </h3>
-                    <p className="text-gray-600">
-                      Define staffing ratios, skill requirements, and care
-                      levels for each unit or wing.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 2 */}
-              <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-green-600 font-bold">2</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Collect Preferences
-                    </h3>
-                    <p className="text-gray-600">
-                      Staff submit availability and shift preferences through
-                      the mobile app.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 3 */}
-              <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-green-600 font-bold">3</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Generate Optimal Schedule
-                    </h3>
-                    <p className="text-gray-600">
-                      AI creates compliant schedules balancing all requirements
-                      in minutes.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 4 */}
-              <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-green-600 font-bold">4</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Publish & Notify
-                    </h3>
-                    <p className="text-gray-600">
-                      Share schedules instantly with automatic notifications and
-                      calendar sync.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 5 */}
-              <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-green-600 font-bold">5</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Manage Changes
-                    </h3>
-                    <p className="text-gray-600">
-                      Handle sick leave, swaps, and emergencies while
-                      maintaining compliance.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 6 */}
-              <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-green-600 font-bold">6</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Export to Payroll
-                    </h3>
-                    <p className="text-gray-600">
-                      Export schedule data into payroll systems for accurate and
-                      timely processing.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* CTA */}
-            <div className="text-center mt-12">
-              <p className="text-gray-600 mb-6">
-                Ready to streamline your senior care scheduling?
+              <p className="mx-auto mt-5 max-w-2xl text-lg md:text-xl text-[#053B3D]/90">
+                Bring your shift patterns, staffing requirements and biggest
+                scheduling challenges. We&apos;ll show you how RosterLab can
+                help.
               </p>
-              <Button
-                href="/us/book-a-demo"
-                className="bg-teal-600 text-white hover:bg-teal-700 px-8 py-3"
-              >
-                See How It Works
-              </Button>
+              <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+                <Button
+                  href="/us/book-a-demo"
+                  className="rounded-md bg-[#053B3D] px-7 py-3.5 text-base font-semibold text-white hover:bg-[#032A2C]"
+                  analyticsLabel="Book a demo"
+                  analyticsLocation={LOCATION}
+                  analyticsProperties={{
+                    cta_type: "demo",
+                    page_name: PAGE_NAME,
+                    section: "final_cta",
+                  }}
+                >
+                  Book a demo
+                </Button>
+                <Button
+                  href="/us/solutions/ai-staff-schedule-maker"
+                  variant="outline"
+                  className="rounded-md border-2 border-[#053B3D] px-7 py-3.5 text-base font-semibold text-[#053B3D] hover:bg-[#053B3D] hover:text-white"
+                  analyticsLabel="See how it works"
+                  analyticsLocation={LOCATION}
+                  analyticsProperties={{
+                    cta_type: "learn_more",
+                    page_name: PAGE_NAME,
+                    section: "final_cta",
+                  }}
+                >
+                  See how it works
+                </Button>
+              </div>
             </div>
           </div>
         </Container>
       </section>
-
-      {/* Cloud Features */}
-      <section className="py-20 bg-gray-50">
-        <Container>
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Modern Senior Care Staff Scheduling
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Secure, accessible, and integrated with your existing systems.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Link href="/us/feature/self-scheduling" className="block">
-              <div className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-                <div className="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mb-4">
-                  <svg
-                    className="w-6 h-6 text-teal-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
-                    />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Preferences & Rules
-                </h3>
-                <p className="text-base text-gray-600 mb-3">
-                  Configure staff preferences and organizational rules for
-                  optimal scheduling.
-                </p>
-                <span className="text-teal-600 text-base font-medium hover:text-teal-700">
-                  Learn more →
-                </span>
-              </div>
-            </Link>
-
-            <Link href="/us/feature/shift-swaps-and-trades" className="block">
-              <div className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-                <div className="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center mb-4">
-                  <svg
-                    className="w-6 h-6 text-cyan-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"
-                    />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Smart Shift Trades
-                </h3>
-                <p className="text-base text-gray-600 mb-3">
-                  Enable staff to easily swap shifts with automated approval
-                  workflows.
-                </p>
-                <span className="text-cyan-600 text-base font-medium hover:text-cyan-700">
-                  Learn more →
-                </span>
-              </div>
-            </Link>
-
-            <Link href="/us/feature/auto-scheduling" className="block">
-              <div className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                  <svg
-                    className="w-6 h-6 text-blue-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
-                    />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Auto Scheduling
-                </h3>
-                <p className="text-base text-gray-600 mb-3">
-                  Create compliant schedules in minutes with AI-powered
-                  optimization.
-                </p>
-                <span className="text-blue-600 text-base font-medium hover:text-blue-700">
-                  Learn more →
-                </span>
-              </div>
-            </Link>
-
-            <Link href="/us/feature/staff-rescheduling" className="block">
-              <div className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-                <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
-                  <svg
-                    className="w-6 h-6 text-indigo-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-                    />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Reschedule Changes
-                </h3>
-                <p className="text-base text-gray-600 mb-3">
-                  Handle unexpected changes with intelligent re-scheduling
-                  algorithms.
-                </p>
-                <span className="text-indigo-600 text-base font-medium hover:text-indigo-700">
-                  Learn more →
-                </span>
-              </div>
-            </Link>
-          </div>
-        </Container>
-      </section>
-
-      {/* Trusted By */}
-      <section className="py-20 bg-white">
-        <USTrustedBy />
-      </section>
-
-      {/* FAQ Section */}
-      <section className="py-20 bg-gray-50">
-        <Container>
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center text-gray-900 mb-4">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-center text-gray-600 mb-12 text-lg">
-              Common questions about senior care scheduling
-            </p>
-            <FAQAccordion items={faqItems} />
-          </div>
-        </Container>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-teal-600 to-cyan-500">
-        <Container>
-          <div className="text-center text-white">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Transform Senior Care Staff Scheduling
-            </h2>
-            <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-              Join senior care providers achieving better outcomes with smarter
-              scheduling.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                href="/us/book-a-demo"
-                className="bg-white text-teal-600 hover:bg-gray-100"
-              >
-                Book a Demo
-              </Button>
-              <Button
-                href="/us/pricing"
-                className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-teal-600"
-              >
-                View Pricing
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Hidden Breadcrumb Schema for SEO */}
 
       <BreadcrumbSchema
         items={[
