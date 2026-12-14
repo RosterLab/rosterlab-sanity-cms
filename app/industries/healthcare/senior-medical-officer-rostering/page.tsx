@@ -88,7 +88,7 @@ const CAPABILITIES: {
   {
     title: "Coordinate consultants’ clinical responsibilities",
     description:
-      "Plan ward cover and on-call duties around consultants’ regular clinics and theatre lists. RosterLab brings them together in one roster and assigns consultants based on the expertise and senior cover each shift needs.",
+      "Plan ward cover and on-call duties around consultants’ clinics and theatre lists. RosterLab assigns consultants based on the expertise and senior cover each shift needs.",
     draftReview:
       "Any breaches of your working hours or rest rules are automatically flagged in the draft roster, ready for your rostering lead to review before publishing.",
     link: {
@@ -257,13 +257,13 @@ export default function SeniorMedicalOfficerRosteringPage() {
               ))}
             </ul>
           </Reveal>
-          <div className="mx-auto mt-6 max-w-3xl text-center">
+          <div className="mx-auto mt-6 flex max-w-3xl flex-col items-center gap-2 text-center">
             <p className="text-lg leading-relaxed text-gray-600">
               Whatever your specialty, we’ve got you covered.
             </p>
             <Link
               href="/industries/healthcare"
-              className="group mt-2 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800 focus-visible:text-blue-800 sm:text-base"
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800 focus-visible:text-blue-800"
             >
               Explore healthcare specialties
               <PiArrowRightBold

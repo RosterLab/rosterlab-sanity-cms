@@ -94,7 +94,7 @@ const CAPABILITIES: {
   {
     title: "Coordinate attending physicians’ clinical responsibilities",
     description:
-      "Plan inpatient coverage and on-call duties around attending physicians’ regular clinics and OR schedules. RosterLab brings them together in one schedule and assigns physicians based on the expertise and attending coverage each shift needs.",
+      "Plan inpatient coverage and on-call duties around attending physicians’ clinics and OR schedules. RosterLab assigns physicians based on the expertise and attending coverage each shift needs.",
     draftReview:
       "Any breaches of your working hours or rest rules are automatically flagged in the draft schedule, ready for your scheduling lead to review before publishing.",
     link: {
@@ -262,13 +262,13 @@ export default function AttendingPhysicianSchedulingPage() {
               ))}
             </ul>
           </Reveal>
-          <div className="mx-auto mt-6 max-w-3xl text-center">
+          <div className="mx-auto mt-6 flex max-w-3xl flex-col items-center gap-2 text-center">
             <p className="text-lg leading-relaxed text-gray-600">
               Whatever your specialty, we’ve got you covered.
             </p>
             <Link
               href="/us/industries/healthcare-scheduling"
-              className="group mt-2 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800 focus-visible:text-blue-800 sm:text-base"
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800 focus-visible:text-blue-800"
             >
               Explore healthcare specialties
               <PiArrowRightBold
