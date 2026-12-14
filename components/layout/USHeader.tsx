@@ -80,7 +80,7 @@ export const usNavItems = [
         link: "/us/industries/healthcare/allied-health-scheduling",
       },
       {
-        title: "Physician Scheduling",
+        title: "Residents & Fellows",
         link: "/us/industries/healthcare/physician-scheduling",
       },
       {

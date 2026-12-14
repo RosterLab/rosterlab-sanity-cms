@@ -359,7 +359,7 @@ export default function Header({
           link: "/industries/healthcare/allied-health-rostering",
         },
         {
-          title: "Junior Doctors",
+          title: "Junior Doctor",
           link: "/industries/healthcare/junior-medical-officer-rostering",
         },
         {
