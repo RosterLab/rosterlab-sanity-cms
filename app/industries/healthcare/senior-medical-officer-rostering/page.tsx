@@ -16,7 +16,7 @@ import { PiArrowRightBold, PiQuotesFill } from "react-icons/pi";
 
 const TITLE = "Senior Medical Officer Rostering Software";
 const DESCRIPTION =
-  "Senior medical officer rostering software for hospital teams. Build term rosters around service needs, working arrangements and on-call duties.";
+  "AI rostering software for senior medical officers. Build rosters around local rules, on-call cover, post-call rest and skill mix.";
 const PATH = "/industries/healthcare/senior-medical-officer-rostering";
 const OG_IMAGE = "/images/us-images/smo-scheduling.jpg";
 
