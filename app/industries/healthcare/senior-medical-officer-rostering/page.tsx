@@ -81,13 +81,16 @@ const BENEFITS = [
 const CAPABILITIES: {
   title: string;
   description: string;
+  draftReview?: string;
   link: { label: string; href: string };
   image: { src: string; alt: string } | null;
 }[] = [
   {
     title: "Coordinate consultants’ clinical responsibilities",
     description:
-      "Plan ward cover and on-call duties around consultants’ regular clinics and procedure lists. RosterLab brings these duties together in one roster, assigning consultants based on the specialist expertise and level of senior cover your department needs.",
+      "Plan ward cover and on-call duties around consultants’ regular clinics and theatre lists. RosterLab brings them together in one roster and assigns consultants based on the expertise and senior cover each shift needs.",
+    draftReview:
+      "Any breaches of your working hours or rest rules are automatically flagged in the draft roster, ready for your rostering lead to review before publishing.",
     link: {
       label: "Explore AI rostering",
       href: "/solutions/ai-roster-generator",
@@ -131,7 +134,7 @@ const FAQ_ITEMS = [
     question:
       "How does RosterLab handle SMOs working across public and private sectors?",
     answer:
-      "A consultant might work three days at a public hospital and run a private clinic on another. RosterLab can accommodate these recurring working patterns, with the AI allocating duties according to each doctor’s contracted hours, availability and shift preferences.",
+      "A consultant might work three days a week at a public hospital and run a private clinic on another day. Save their regular working days and recurring unavailability once, and those patterns carry over to the next roster cycle. RosterLab uses them alongside the consultant’s contracted hours and shift preferences when allocating duties. You only need to update the pattern when their regular commitments change.",
   },
   {
     question:
@@ -254,6 +257,21 @@ export default function SeniorMedicalOfficerRosteringPage() {
               ))}
             </ul>
           </Reveal>
+          <div className="mx-auto mt-6 max-w-3xl text-center">
+            <p className="text-lg leading-relaxed text-gray-600">
+              Whatever your specialty, we’ve got you covered.
+            </p>
+            <Link
+              href="/industries/healthcare"
+              className="group mt-2 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800 focus-visible:text-blue-800 sm:text-base"
+            >
+              Explore healthcare specialties
+              <PiArrowRightBold
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5"
+              />
+            </Link>
+          </div>
         </Container>
       </section>
 
@@ -319,10 +337,9 @@ export default function SeniorMedicalOfficerRosteringPage() {
                   <Mint>80 hours saved</Mint> on the first term roster
                 </h3>
                 <p className="mt-5 max-w-2xl text-white/85 leading-relaxed md:text-lg">
-                  A Sydney tertiary hospital cut roster preparation time from
-                  120 to 40 hours, balancing part-time arrangements,
-                  cross-hospital commitments and 24/7 senior cover for over 60
-                  SMOs.
+                  A Sydney emergency department used RosterLab to plan 24/7
+                  cover for more than 60 senior medical officers, saving an
+                  estimated 320 hours a year across four roster cycles.
                 </p>
                 <figure className="mt-7 flex gap-4">
                   <PiQuotesFill
@@ -340,16 +357,28 @@ export default function SeniorMedicalOfficerRosteringPage() {
                     </figcaption>
                   </div>
                 </figure>
-                <Link
-                  href={CASE_STUDY}
-                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1F2A5C] transition hover:bg-[#03F9BE] md:text-base"
-                >
-                  Read the story
-                  <PiArrowRightBold
-                    aria-hidden="true"
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                  />
-                </Link>
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                  <Link
+                    href={CASE_STUDY}
+                    className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1F2A5C] transition hover:bg-[#03F9BE] md:text-base"
+                  >
+                    Read the case study
+                    <PiArrowRightBold
+                      aria-hidden="true"
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                  <Link
+                    href="/tools/roi-calculator"
+                    className="group inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#03F9BE] focus-visible:text-[#03F9BE] md:text-base"
+                  >
+                    Estimate your savings
+                    <PiArrowRightBold
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                </div>
               </div>
             </div>
           </article>
@@ -396,6 +425,11 @@ export default function SeniorMedicalOfficerRosteringPage() {
                   <p className="mt-4 text-lg text-gray-600 leading-relaxed">
                     {c.description}
                   </p>
+                  {c.draftReview && (
+                    <p className="mt-4 text-lg leading-relaxed text-gray-600">
+                      {c.draftReview}
+                    </p>
+                  )}
                   <Button
                     href={c.link.href}
                     className="group mt-6 gap-2 bg-transparent px-0 py-0 text-base font-semibold text-[#1F2A5C] hover:bg-transparent hover:text-[#3B7FE8]"
