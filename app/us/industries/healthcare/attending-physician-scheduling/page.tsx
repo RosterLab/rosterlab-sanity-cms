@@ -264,7 +264,8 @@ export default function AttendingPhysicianSchedulingPage() {
           </Reveal>
           <div className="mx-auto mt-6 flex max-w-3xl flex-col items-center gap-2 text-center">
             <p className="text-lg leading-relaxed text-gray-600">
-              Whatever your specialty, we’ve got you covered.
+              Whatever your specialty, we’ve got your attending physicians
+              covered.
             </p>
             <Link
               href="/us/industries/healthcare-scheduling"
