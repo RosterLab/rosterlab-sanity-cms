@@ -95,7 +95,10 @@ const CAPABILITIES: {
       label: "Explore AI rostering",
       href: "/solutions/ai-roster-generator",
     },
-    image: null,
+    image: {
+      src: "/images/industries/senior-doctor-clinical-responsibilities.webp",
+      alt: "Gastroenterology roster showing specialist assignments and a flagged weekly working hours limit",
+    },
   },
   {
     title: "Respect how your doctors prefer to work",
@@ -105,7 +108,10 @@ const CAPABILITIES: {
       label: "Explore the staff mobile app",
       href: "/solutions/staff-roster-mobile-app?utm_source=chatgpt.com",
     },
-    image: null,
+    image: {
+      src: "/images/industries/senior-doctor-work-preferences.webp",
+      alt: "Gastroenterology roster beside the mobile app showing a doctor’s shift preferences",
+    },
   },
 ];
 
@@ -257,7 +263,7 @@ export default function SeniorMedicalOfficerRosteringPage() {
               ))}
             </ul>
           </Reveal>
-          <div className="mx-auto mt-6 flex max-w-3xl flex-col items-center gap-2 text-center">
+          <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-2 text-center">
             <p className="text-lg leading-relaxed text-gray-600">
               Whatever your specialty, we’ve got your senior doctors covered.
             </p>
@@ -460,7 +466,7 @@ export default function SeniorMedicalOfficerRosteringPage() {
                       alt={c.image.alt}
                       fill
                       sizes="(min-width: 1152px) 690px, (min-width: 768px) 60vw, 100vw"
-                      className="object-contain p-4 sm:p-6"
+                      className="object-cover"
                     />
                   )}
                 </Reveal>

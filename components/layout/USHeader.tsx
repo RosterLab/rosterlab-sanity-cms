@@ -64,20 +64,12 @@ export const usNavItems = [
         link: "/us/industries/healthcare/senior-care-scheduling",
       },
       {
-        title: "Veterinary Scheduling",
+        title: "Veterinary",
         link: "/us/industries/healthcare/veterinary-scheduling",
-      },
-      {
-        title: "Long Term Planning",
-        link: "/us/type/long-term-schedule-planning",
       },
       {
         title: "Nursing & Midwifery",
         link: "/us/industries/healthcare/nurse-scheduling",
-      },
-      {
-        title: "Allied Health",
-        link: "/us/industries/healthcare/allied-health-scheduling",
       },
       {
         title: "Residents & Fellows",
@@ -87,10 +79,9 @@ export const usNavItems = [
         title: "Attending Physician",
         link: "/us/industries/healthcare/attending-physician-scheduling",
       },
-      { title: "On-Call Scheduling", link: "/us/type/on-call-scheduling" },
       {
-        title: "Telehealth Scheduling",
-        link: "/us/industries/healthcare/telehealth-scheduling",
+        title: "Allied Health",
+        link: "/us/industries/healthcare/allied-health-scheduling",
       },
     ],
   },

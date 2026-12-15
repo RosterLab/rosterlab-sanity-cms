@@ -349,14 +349,9 @@ export default function Header({
           title: "Veterinary",
           link: "/industries/healthcare/veterinary-rostering",
         },
-        { title: "Long-Term Planning", link: "/type/long-roster" },
         {
           title: "Nursing & Midwifery",
           link: "/industries/healthcare/nurse-rostering",
-        },
-        {
-          title: "Allied Health",
-          link: "/industries/healthcare/allied-health-rostering",
         },
         {
           title: "Junior Doctor",
@@ -366,10 +361,9 @@ export default function Header({
           title: "Senior Doctors",
           link: "/industries/healthcare/senior-medical-officer-rostering",
         },
-        { title: "On-Call", link: "/type/on-call-roster" },
         {
-          title: "Telehealth",
-          link: "/industries/healthcare/telehealth-rostering",
+          title: "Allied Health",
+          link: "/industries/healthcare/allied-health-rostering",
         },
       ],
     },
@@ -681,16 +675,19 @@ export default function Header({
                           >
                             For Enterprise
                           </DesktopNavigationLink>
-                          <div className="grid grid-cols-2 gap-6 border-t border-gray-200 pt-2">
+                          <div className="grid grid-cols-2 gap-6 border-t border-gray-200 pt-4">
                             {/* Left column */}
                             <div>
+                              <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 px-3">
+                                Care Areas
+                              </h3>
                               <div className="space-y-1">
-                                {item.subItems.slice(1, 7).map((subItem) => (
+                                {item.subItems.slice(1, 6).map((subItem) => (
                                   <DesktopNavigationLink
                                     navigate={navigateFromDesktop}
                                     key={subItem.link}
                                     href={subItem.link}
-                                    className="block rounded-lg p-3 font-medium text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
+                                    className="block rounded-lg px-3 py-2 font-medium text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
                                   >
                                     {subItem.title}
                                   </DesktopNavigationLink>
@@ -700,13 +697,16 @@ export default function Header({
 
                             {/* Right column */}
                             <div>
+                              <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 px-3">
+                                Staff Groups
+                              </h3>
                               <div className="space-y-1">
-                                {item.subItems.slice(7).map((subItem) => (
+                                {item.subItems.slice(6).map((subItem) => (
                                   <DesktopNavigationLink
                                     navigate={navigateFromDesktop}
                                     key={subItem.link}
                                     href={subItem.link}
-                                    className="block rounded-lg p-3 font-medium text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
+                                    className="block rounded-lg px-3 py-2 font-medium text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
                                   >
                                     {subItem.title}
                                   </DesktopNavigationLink>
@@ -716,7 +716,7 @@ export default function Header({
                           </div>
 
                           {/* Call to Action */}
-                          <div className="mt-6 pt-6 border-t border-gray-200">
+                          <div className="mt-3">
                             <DesktopNavigationLink
                               navigate={navigateFromDesktop}
                               href={
@@ -724,17 +724,31 @@ export default function Header({
                                   ? "/us/industries/healthcare-scheduling"
                                   : "/industries/healthcare"
                               }
-                              className="block px-3 py-2 text-sm font-medium italic text-blue-600 underline underline-offset-4 transition-colors hover:text-blue-700"
+                              className="flex w-fit items-center px-3 py-2 text-sm font-medium text-blue-600 hover:text-blue-700"
                             >
-                              View all healthcare specialties
+                              View all healthcare solutions
+                              <svg
+                                aria-hidden="true"
+                                className="ml-1 h-4 w-4"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M9 5l7 7-7 7"
+                                />
+                              </svg>
                             </DesktopNavigationLink>
-                            <div className="flex items-center justify-between">
+                            <div className="mt-3 flex items-center justify-between border-t border-gray-200 pt-3">
                               <DesktopNavigationLink
                                 navigate={navigateFromDesktop}
                                 href={
                                   isUSVersion ? "/us/industries" : "/industries"
                                 }
-                                className="text-sm font-medium text-[#4a9288] hover:text-[#3a7268] hover:bg-blue-50 flex items-center px-3 py-2 rounded-lg transition-colors"
+                                className="flex items-center rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:text-blue-700"
                               >
                                 View all industries
                                 <svg
@@ -1226,12 +1240,12 @@ export default function Header({
                           </Link>
                           <div className="border-t border-gray-200 pt-2">
                             {item.subItems
-                              .slice(1, 7)
+                              .slice(1, 6)
                               .flatMap((subItem, index) => [
                                 subItem,
-                                ...item.subItems.slice(index + 7, index + 8),
+                                ...item.subItems.slice(index + 6, index + 7),
                               ])
-                              .concat(item.subItems.slice(13))
+                              .concat(item.subItems.slice(11))
                               .map((subItem) => (
                                 <Link
                                   key={subItem.link}
@@ -1253,17 +1267,31 @@ export default function Header({
                                   ? "/us/industries/healthcare-scheduling"
                                   : "/industries/healthcare"
                               }
-                              className="block px-3 py-2 text-sm font-medium italic text-blue-600 underline underline-offset-4 hover:text-blue-700"
+                              className="flex w-fit items-center px-3 py-2 text-sm font-medium text-blue-600 hover:text-blue-700"
                               onClick={() => setIsMenuOpen(false)}
                             >
-                              View all healthcare specialties
+                              View all healthcare solutions
+                              <svg
+                                aria-hidden="true"
+                                className="ml-1 h-4 w-4"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M9 5l7 7-7 7"
+                                />
+                              </svg>
                             </Link>
                             <div className="mt-1 px-3">
                               <Link
                                 href={
                                   isUSVersion ? "/us/industries" : "/industries"
                                 }
-                                className="text-[#4a9288] hover:text-[#3a7268] text-xs font-semibold"
+                                className="text-sm font-medium text-slate-700 transition-colors hover:text-blue-700 focus-visible:text-blue-700"
                                 onClick={() => setIsMenuOpen(false)}
                               >
                                 View all industries →
