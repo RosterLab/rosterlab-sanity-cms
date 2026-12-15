@@ -687,7 +687,7 @@ export default function Header({
                                     navigate={navigateFromDesktop}
                                     key={subItem.link}
                                     href={subItem.link}
-                                    className="block rounded-lg px-3 py-2 font-medium text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
+                                    className="block rounded-lg px-3 py-2 font-medium text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:text-blue-700"
                                   >
                                     {subItem.title}
                                   </DesktopNavigationLink>
@@ -706,7 +706,7 @@ export default function Header({
                                     navigate={navigateFromDesktop}
                                     key={subItem.link}
                                     href={subItem.link}
-                                    className="block rounded-lg px-3 py-2 font-medium text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
+                                    className="block rounded-lg px-3 py-2 font-medium text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:text-blue-700"
                                   >
                                     {subItem.title}
                                   </DesktopNavigationLink>
@@ -1238,27 +1238,36 @@ export default function Header({
                           >
                             For Enterprise
                           </Link>
-                          <div className="border-t border-gray-200 pt-2">
-                            {item.subItems
-                              .slice(1, 6)
-                              .flatMap((subItem, index) => [
-                                subItem,
-                                ...item.subItems.slice(index + 6, index + 7),
-                              ])
-                              .concat(item.subItems.slice(11))
-                              .map((subItem) => (
-                                <Link
-                                  key={subItem.link}
-                                  href={subItem.link}
-                                  className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 block px-3 py-2 rounded-md text-sm"
-                                  onClick={() => setIsMenuOpen(false)}
-                                >
-                                  {subItem.title.replace(
-                                    / (Rostering|Scheduling)$/,
-                                    "",
-                                  )}
-                                </Link>
-                              ))}
+                          <div className="space-y-3 border-t border-gray-200 pt-3">
+                            {[
+                              {
+                                title: "Care Areas",
+                                links: item.subItems.slice(1, 6),
+                              },
+                              {
+                                title: "Staff Groups",
+                                links: item.subItems.slice(6),
+                              },
+                            ].map(({ title, links }) => (
+                              <div
+                                key={title}
+                                className="border-b border-gray-200 pb-3 last:border-b-0 last:pb-0"
+                              >
+                                <h3 className="mb-1 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                                  {title}
+                                </h3>
+                                {links.map((subItem) => (
+                                  <Link
+                                    key={subItem.link}
+                                    href={subItem.link}
+                                    className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm leading-snug text-neutral-600 hover:bg-neutral-50 hover:text-blue-600 focus-visible:text-blue-600"
+                                    onClick={() => setIsMenuOpen(false)}
+                                  >
+                                    {subItem.title}
+                                  </Link>
+                                ))}
+                              </div>
+                            ))}
                           </div>
                           <div className="mt-3 border-t border-gray-200 pt-2">
                             <Link
@@ -1267,7 +1276,7 @@ export default function Header({
                                   ? "/us/industries/healthcare-scheduling"
                                   : "/industries/healthcare"
                               }
-                              className="flex w-fit items-center px-3 py-2 text-sm font-medium text-blue-600 hover:text-blue-700"
+                              className="flex min-h-11 items-center px-3 py-2 text-sm font-medium text-blue-600 hover:text-blue-700"
                               onClick={() => setIsMenuOpen(false)}
                             >
                               View all healthcare solutions
@@ -1286,12 +1295,12 @@ export default function Header({
                                 />
                               </svg>
                             </Link>
-                            <div className="mt-1 px-3">
+                            <div className="border-t border-gray-200">
                               <Link
                                 href={
                                   isUSVersion ? "/us/industries" : "/industries"
                                 }
-                                className="text-sm font-medium text-slate-700 transition-colors hover:text-blue-700 focus-visible:text-blue-700"
+                                className="flex min-h-11 items-center px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:text-blue-700 focus-visible:text-blue-700"
                                 onClick={() => setIsMenuOpen(false)}
                               >
                                 View all industries →
