@@ -196,6 +196,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: "/good-shift-energy",
+        destination: "/good-shift-energy/index.html",
+      },
+    ];
+  },
   async redirects() {
     return [
       {
