@@ -687,7 +687,7 @@ export default function Header({
                                     navigate={navigateFromDesktop}
                                     key={subItem.link}
                                     href={subItem.link}
-                                    className="block rounded-lg px-3 py-2 font-medium text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-blue-600 focus-visible:text-blue-600"
+                                    className="block rounded-lg px-3 py-2 font-medium text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:text-blue-700"
                                   >
                                     {subItem.title}
                                   </DesktopNavigationLink>
@@ -706,7 +706,7 @@ export default function Header({
                                     navigate={navigateFromDesktop}
                                     key={subItem.link}
                                     href={subItem.link}
-                                    className="block rounded-lg px-3 py-2 font-medium text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-blue-600 focus-visible:text-blue-600"
+                                    className="block rounded-lg px-3 py-2 font-medium text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:text-blue-700"
                                   >
                                     {subItem.title}
                                   </DesktopNavigationLink>
