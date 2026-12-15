@@ -101,7 +101,10 @@ const CAPABILITIES: {
       label: "Explore AI scheduling",
       href: "/us/solutions/ai-staff-schedule-maker",
     },
-    image: null,
+    image: {
+      src: "/images/industries/senior-doctor-clinical-responsibilities.webp",
+      alt: "Gastroenterology schedule showing specialist assignments and a flagged weekly work hours limit",
+    },
   },
   {
     title: "Respect how your doctors prefer to work",
@@ -111,7 +114,10 @@ const CAPABILITIES: {
       label: "Explore the staff mobile app",
       href: "/us/solutions/staff-scheduling-mobile-app",
     },
-    image: null,
+    image: {
+      src: "/images/industries/senior-doctor-work-preferences.webp",
+      alt: "Gastroenterology schedule beside the mobile app showing a doctor’s shift preferences",
+    },
   },
 ];
 
@@ -466,7 +472,7 @@ export default function AttendingPhysicianSchedulingPage() {
                       alt={c.image.alt}
                       fill
                       sizes="(min-width: 1152px) 690px, (min-width: 768px) 60vw, 100vw"
-                      className="object-contain p-4 sm:p-6"
+                      className="object-cover"
                     />
                   )}
                 </Reveal>
