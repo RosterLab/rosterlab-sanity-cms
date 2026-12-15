@@ -64,7 +64,7 @@ export const usNavItems = [
         link: "/us/industries/healthcare/general-medicine-scheduling",
       },
       {
-        title: "Senior Care Scheduling",
+        title: "Senior Care",
         link: "/us/industries/healthcare/senior-care-scheduling",
       },
       {
