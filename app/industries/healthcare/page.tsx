@@ -640,6 +640,12 @@ export default async function HealthcarePage() {
               Purpose-built rostering for the unique needs of each healthcare
               specialty.
             </p>
+            <Link
+              href="/industries/healthcare/general-medicine-rostering"
+              className="mt-4 inline-block font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900"
+            >
+              Explore General Medicine rostering
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
