@@ -207,11 +207,10 @@ export default function AgedCarePage() {
         imageBelowCtasOnMobile
         descriptionClassName="lg:max-w-[30rem]"
         title={
-          <>
-            Simplify rostering for
-            <br />
-            aged care providers
-          </>
+          <span className="block text-balance">
+            Simplify rostering for{" "}
+            <span className="whitespace-nowrap">aged care</span> providers
+          </span>
         }
         description="Rostering software for residential aged care that helps you balance residents' care needs, staff wellbeing and employment requirements."
         analyticsLocation={LOCATION}
@@ -289,11 +288,13 @@ export default function AgedCarePage() {
               className="h-auto w-full rounded-[1.25rem] md:rounded-[1.75rem]"
             />
 
-            <div className="relative overflow-hidden rounded-[1.25rem] bg-[#1F2A5C] p-6 text-white sm:p-9 md:rounded-[1.75rem] md:p-12">
+            <div className="relative overflow-hidden rounded-[1.25rem] bg-[#1F2A5C] p-6 text-white sm:p-9 md:rounded-[1.75rem] md:p-12 lg:p-8 xl:p-12">
               <RosterPattern className="pointer-events-none absolute right-0 top-1/2 h-[115%] w-auto translate-x-[69%] -translate-y-1/2 text-[#2A3F8F]/70" />
-              <div className="relative lg:pr-16">
-                <h2 className="text-3xl md:text-4xl font-semibold leading-tight tracking-tight">
-                  See an aged care roster come together in minutes
+              <div className="relative xl:pr-8">
+                <h2 className="text-balance text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
+                  See an <span className="whitespace-nowrap">aged care</span>{" "}
+                  roster come together{" "}
+                  <span className="whitespace-nowrap">in minutes</span>
                 </h2>
                 <p className="mt-5 max-w-2xl text-white/85 leading-relaxed md:text-lg">
                   See how RosterLab&apos;s AI brings your staffing requirements,
