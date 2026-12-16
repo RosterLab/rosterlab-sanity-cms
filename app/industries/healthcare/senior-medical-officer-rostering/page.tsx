@@ -244,8 +244,10 @@ export default function SeniorMedicalOfficerRosteringPage() {
               delay={0.12}
               className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-gray-600"
             >
-              RosterLab creates flexible, personalised schedules that support a
-              better work-life balance for your senior doctors.
+              RosterLab plans around your doctors’ clinical, professional and
+              personal commitments, while giving your department control over
+              staffing requirements, on-call allocation and final roster
+              approval.
             </Reveal>
           </div>
 

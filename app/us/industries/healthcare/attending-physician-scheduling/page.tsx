@@ -247,9 +247,10 @@ export default function AttendingPhysicianSchedulingPage() {
               delay={0.12}
               className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-gray-600"
             >
-              RosterLab helps hospital departments and physician groups build
-              flexible schedules that support work-life balance for attending
-              physicians.
+              RosterLab plans around your physicians’ clinical, professional,
+              and personal commitments, while giving your department control
+              over staffing requirements, on-call assignments, and final
+              schedule approval.
             </Reveal>
           </div>
 
