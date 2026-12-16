@@ -196,16 +196,13 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  async rewrites() {
-    return [
-      {
-        source: "/good-shift-energy",
-        destination: "/good-shift-energy/index.html",
-      },
-    ];
-  },
   async redirects() {
     return [
+      {
+        source: "/good-shift-energy/index.html",
+        destination: "/good-shift-energy",
+        permanent: true,
+      },
       {
         source: "/us/industries/healthcare/allied-health-rostering",
         destination: "/us/industries/healthcare/allied-health-scheduling",

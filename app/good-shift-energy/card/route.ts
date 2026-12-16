@@ -1,5 +1,4 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { readCampaignHtml } from "../campaign-html";
 
 export const dynamic = "force-static";
 
@@ -18,10 +17,7 @@ const recipientPreview = `<meta name="description" content="Someone sent you a l
 <meta name="twitter:card" content="summary_large_image">`;
 
 export async function GET() {
-  const campaign = await readFile(
-    path.join(process.cwd(), "public/good-shift-energy/index.html"),
-    "utf8",
-  );
+  const campaign = await readCampaignHtml();
   const html = campaign.replace(
     /<!-- social-preview:start -->[\s\S]*?<!-- social-preview:end -->/,
     recipientPreview,
