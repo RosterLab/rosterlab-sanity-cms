@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useId, useState } from "react";
 import { PiArrowRightBold, PiCaretDownBold } from "react-icons/pi";
 import Button from "@/components/ui/Button";
-import InlineCtaLink from "@/components/ui/InlineCtaLink";
 import { cn } from "@/lib/utils";
 
 export interface Feature {
@@ -12,9 +11,8 @@ export interface Feature {
   /** Leading words of the title drawn in brand blue while it is open. */
   highlight: string;
   description: string;
-  link?: { label: string; href: string };
   // Stand-in product images until dedicated enterprise screenshots exist.
-  image?: {
+  image: {
     src: string;
     alt: string;
     width: number;
@@ -45,16 +43,8 @@ const DWELL_SECONDS = 7;
 export default function EnterpriseFeatures({
   features,
   cta,
-  analyticsLocation = "Enterprise Features",
-  headingClassName,
-  className,
-  placeholderClassName,
 }: {
   features: Feature[];
-  analyticsLocation?: string;
-  headingClassName?: string;
-  className?: string;
-  placeholderClassName?: string;
   /**
    * Call to action under the list, in the left column. Passed as data rather
    * than JSX: elements built in the server page and rendered in here trip
@@ -78,11 +68,10 @@ export default function EnterpriseFeatures({
     <div
       className={cn(
         "relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#9CE4FF]",
-        !f.image && placeholderClassName,
         className,
       )}
     >
-      {!f.image ? null : f.image.fill ? (
+      {f.image.fill ? (
         <Image
           src={f.image.src}
           alt={f.image.alt}
@@ -116,7 +105,7 @@ export default function EnterpriseFeatures({
   );
 
   return (
-    <div className={cn("grid grid-cols-1 items-center gap-10 rounded-3xl border border-gray-200 bg-white p-6 sm:p-8 lg:grid-cols-2 lg:gap-14 lg:p-10", className)}>
+    <div className="grid grid-cols-1 items-center gap-10 rounded-3xl border border-gray-200 bg-white p-6 sm:p-8 lg:grid-cols-2 lg:gap-14 lg:p-10">
       {/* The list, with the call to action under it. */}
       <div>
         {/* A rule over the first item too, so its bar has a line to run
@@ -138,7 +127,7 @@ export default function EnterpriseFeatures({
                   onClick={() => setOpen(i)}
                   className="flex w-full items-center justify-between gap-6 py-5 text-left"
                 >
-                  <h3 className={cn("text-lg md:text-xl font-semibold leading-snug text-[#1F2A5C]", headingClassName)}>
+                  <h3 className="text-lg md:text-xl font-semibold leading-snug text-[#1F2A5C]">
                     {isOpen ? (
                       <>
                         <span className="text-[#3B7FE8]">{f.highlight}</span>
@@ -160,19 +149,6 @@ export default function EnterpriseFeatures({
                   <p className="-mt-1 pb-6 max-w-lg text-base text-gray-600 leading-relaxed">
                     {f.description}
                   </p>
-                  {f.link && (
-                    <InlineCtaLink
-                      href={f.link.href}
-                      label={f.link.label}
-                      className="mb-6 text-[#2B68C4] hover:text-[#1F2A5C]"
-                      analyticsLocation={analyticsLocation}
-                      analyticsProperties={{
-                        cta_type: "learn_more",
-                        page_name: analyticsLocation,
-                        section: f.title,
-                      }}
-                    />
-                  )}
                   {isOpen && panel(f, "mb-6 lg:hidden")}
                 </div>
                 {/* The progress bar, laid along the open item's top rule. */}
