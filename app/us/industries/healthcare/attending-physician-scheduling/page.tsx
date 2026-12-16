@@ -88,7 +88,7 @@ const CAPABILITIES: {
   title: string;
   description: string;
   link: { label: string; href: string };
-  image: { src: string; alt: string } | null;
+  image: { src: string; alt: string; caption?: React.ReactNode } | null;
 }[] = [
   {
     title: "Coordinate attending physicians’ clinical responsibilities",
@@ -99,8 +99,18 @@ const CAPABILITIES: {
       href: "/us/solutions/ai-staff-schedule-maker",
     },
     image: {
-      src: "/images/industries/allied-health/us-specialist-cover-v1.webp",
-      alt: "RosterLab schedule generation with medical imaging staffing and shift rules",
+      src: "/images/industries/senior-doctor-clinical-responsibilities.webp",
+      alt: "Gastroenterology attendings assigned to clinics, endoscopy lists, ward call and gastroenterology call",
+      caption: (
+        <>
+          <strong className="text-[clamp(14px,4cqw,24px)]">
+            Gastroenterology attendings
+          </strong>
+          <span className="text-[clamp(12px,3.2cqw,18px)] text-blue-50">
+            Draft flagged at 51 hours (48-hour limit)
+          </span>
+        </>
+      ),
     },
   },
   {
@@ -462,18 +472,27 @@ export default function AttendingPhysicianSchedulingPage() {
                 </Reveal>
                 <Reveal
                   delay={0.12}
-                  className={`relative aspect-[4/3] overflow-hidden rounded-2xl shadow-sm ring-1 ring-[#1F2A5C]/5 bg-[#F4F6FB] ${
+                  as="figure"
+                  className={`relative flex aspect-[4/3] flex-col overflow-hidden [container-type:inline-size] rounded-2xl shadow-sm ring-1 ring-[#1F2A5C]/5 bg-[#F4F6FB] ${
                     i % 2 === 1 ? "md:order-first" : ""
                   }`}
                 >
+                  {c.image?.caption && (
+                    // Replace the non-US toolbar with a readable example.
+                    <figcaption className="flex h-[24%] shrink-0 flex-col justify-center gap-[1cqw] bg-[#19366F] px-[4cqw] leading-tight text-white">
+                      {c.image.caption}
+                    </figcaption>
+                  )}
                   {c.image && (
-                    <Image
-                      src={c.image.src}
-                      alt={c.image.alt}
-                      fill
-                      sizes="(min-width: 1152px) 690px, (min-width: 768px) 60vw, 100vw"
-                      className="object-cover"
-                    />
+                    <div className="relative flex-1">
+                      <Image
+                        src={c.image.src}
+                        alt={c.image.alt}
+                        fill
+                        sizes="(min-width: 1152px) 690px, (min-width: 768px) 60vw, 100vw"
+                        className="object-cover object-bottom"
+                      />
+                    </div>
                   )}
                 </Reveal>
               </div>
