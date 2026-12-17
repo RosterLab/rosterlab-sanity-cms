@@ -246,6 +246,59 @@ if (!location.hash.startsWith("#card=")) {
   let view;
   let revealTimer;
 
+  // Never load autocapture or replay here. Even the URL fragment contains private text.
+  const config = /* campaign-config */ null;
+  const entry = new URLSearchParams(location.search).get("utm_content");
+  const channel = ["banner", "carousel"].includes(entry) ? entry : "direct / other";
+  let browserId;
+  let received = "";
+  let started = false;
+  let firstPick;
+  let preview = false;
+
+  function track(event, properties = {}) {
+    try {
+      if (!config || location.hostname !== "rosterlab.com" ||
+          navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+      if (!browserId) {
+        browserId = crypto.randomUUID();
+        try {
+          const saved = localStorage.getItem("gse.browser");
+          if (/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(saved)) browserId = saved;
+          else localStorage.setItem("gse.browser", browserId);
+        } catch { /* Keep the in-memory ID when storage is unavailable. */ }
+      }
+      const endpoint = new URL(config.host.replace(/\/$/, "") + "/i/v0/e/", location.origin);
+      fetch(endpoint, {
+        method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify({
+          api_key: config.token, event,
+          properties: {
+            distinct_id: browserId, $process_person_profile: false, $geoip_disable: true,
+            channel: received || hasLinkedCard ? "shared link" : channel,
+            received_card: received, ...properties
+          }
+        })
+      }).catch(() => {});
+    } catch { /* Analytics must never block a card. */ }
+  }
+
+  function cardStats(data) {
+    return {
+      card_title: cards[data.card][0],
+      first_card: cards[firstPick ?? data.card][0],
+      personalised: Boolean(data.to || data.from || data.note),
+      has_to: Boolean(data.to), has_from: Boolean(data.from), has_note: Boolean(data.note)
+    };
+  }
+
+  function choose(index) {
+    firstPick ??= index;
+    selectCard(index);
+    track("gse_selected", { card_title: cards[index][0] });
+  }
+
   function draft() {
     return { card: selected, ...Object.fromEntries(fields.map(key => [key, inputs[key].value.trim()])) };
   }
@@ -401,6 +454,11 @@ if (!location.hash.startsWith("#card=")) {
   }
 
   function go(step, focus = true) {
+    if (step === "pick" && !started) {
+      started = true;
+      track("gse_started");
+    }
+    if (step === "send") track("gse_ready", cardStats(draft()));
     clearTimeout(revealTimer);
     get(".reveal").classList.remove("opening");
     get('[data-action="open"]').disabled = false;
@@ -430,6 +488,7 @@ if (!location.hash.startsWith("#card=")) {
   }
 
   function recipient(data, test) {
+    preview = test;
     incoming = data;
     go("recipient");
     loadArtwork(data.card);
@@ -474,9 +533,10 @@ if (!location.hash.startsWith("#card=")) {
     }
   }
 
-  async function copy(value, success) {
+  async function copy(value, success, stats = cardStats(draft())) {
     try {
       await navigator.clipboard.writeText(value);
+      track("gse_link_copied", stats);
       feedback.textContent = success;
       manual.hidden = true;
     } catch {
@@ -490,7 +550,9 @@ if (!location.hash.startsWith("#card=")) {
   }
 
   async function shareLink() {
-    const url = cardLink(draft());
+    const data = draft();
+    const stats = cardStats(data);
+    const url = cardLink(data);
     if (navigator.share) {
       try {
         await navigator.share({
@@ -498,28 +560,31 @@ if (!location.hash.startsWith("#card=")) {
           text: "I made you a little shout-out. Open your card!",
           url
         });
+        track("gse_share_handoff", { ...stats, method: "link" });
         feedback.textContent = "Interactive card link handed off to your sharing app.";
         return;
       } catch (error) {
         if (error.name === "AbortError") return;
       }
     }
-    await copy(url, "Interactive card link copied.");
+    await copy(url, "Interactive card link copied.", stats);
   }
 
-  function downloadPng(dataUrl = canvas.toDataURL("image/png")) {
+  function downloadPng(dataUrl = canvas.toDataURL("image/png"), stats = cardStats(draft())) {
     const download = document.createElement("a");
     download.href = dataUrl;
     download.download = "good-shift-energy.png";
     root.append(download);
     download.click();
     download.remove();
+    track("gse_download", stats);
     feedback.textContent = standalone
       ? "Card PNG ready to save."
       : "If the download is blocked here, use your browser’s image controls to save the PNG.";
   }
 
   async function sharePng() {
+    const stats = cardStats(draft());
     const dataUrl = canvas.toDataURL("image/png");
     try {
       const bytes = Uint8Array.from(atob(dataUrl.split(",")[1]), char => char.charCodeAt(0));
@@ -527,13 +592,14 @@ if (!location.hash.startsWith("#card=")) {
       const payload = { files: [file] };
       if (navigator.share && navigator.canShare?.(payload)) {
         await navigator.share(payload);
+        track("gse_share_handoff", { ...stats, method: "image" });
         feedback.textContent = "PNG handed off to your sharing app.";
         return;
       }
     } catch (error) {
       if (error.name === "AbortError") return;
     }
-    downloadPng(dataUrl);
+    downloadPng(dataUrl, stats);
     feedback.textContent = "Image sharing is unavailable here. Use Download image if the file didn’t save.";
   }
 
@@ -570,6 +636,10 @@ if (!location.hash.startsWith("#card=")) {
         loadArtwork(card.card).then(finish);
       };
       const revealCard = () => {
+        if (!preview) {
+          received = cards[card.card][0];
+          track("gse_opened", { card_title: received });
+        }
         draw(output, card);
         get(".received").replaceChildren(output);
         get(".received").hidden = false;
@@ -593,6 +663,8 @@ if (!location.hash.startsWith("#card=")) {
         hasLinkedCard = false;
       }
       fields.forEach(key => inputs[key].value = "");
+      firstPick = undefined;
+      started = false;
       selectCard(featuredCard);
       go("pick");
     }
@@ -603,7 +675,7 @@ if (!location.hash.startsWith("#card=")) {
     const button = document.createElement("button");
     button.textContent = title;
     button.style.setProperty("--swatch", color);
-    button.addEventListener("click", () => selectCard(index));
+    button.addEventListener("click", () => choose(index));
     get(".choices").append(button);
   });
   root.addEventListener("click", event => {
@@ -624,7 +696,7 @@ if (!location.hash.startsWith("#card=")) {
     if (Math.abs(delta) > 45 && Math.abs(delta) > Math.abs(clientY - touchStart[1])) {
       const position = pickerOrder.indexOf(selected);
       const nextPosition = (position + (delta < 0 ? 1 : -1) + pickerOrder.length) % pickerOrder.length;
-      selectCard(pickerOrder[nextPosition]);
+      choose(pickerOrder[nextPosition]);
     }
     touchStart = null;
   }, { passive: true });
@@ -636,10 +708,14 @@ if (!location.hash.startsWith("#card=")) {
   function followCardLink() {
     const linkedCard = readCard();
     if (linkedCard) {
+      received = "";
       hasLinkedCard = true;
+      track("gse_visit");
       recipient(linkedCard, false);
     } else if (hasLinkedCard || !view) {
       hasLinkedCard = false;
+      received = "";
+      track("gse_visit");
       go("home");
     }
   }
