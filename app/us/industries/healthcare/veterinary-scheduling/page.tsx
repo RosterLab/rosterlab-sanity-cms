@@ -14,9 +14,9 @@ import RosterComparison, {
 } from "@/app/industries/healthcare/nurse-rostering/RosterComparison";
 import { PiArrowRightBold } from "react-icons/pi";
 
-const TITLE = "Veterinary Scheduling Software | RosterLab";
+const TITLE = "Veterinary Staff Scheduling Software | RosterLab";
 const DESCRIPTION =
-  "Build veterinary staff schedules around appointments, surgery and after-hours coverage. Match veterinarians and technicians to shifts and manage changes with RosterLab.";
+  "Schedule veterinarians, technicians and front desk staff for surgery, consults and after-hours coverage. Manage shift changes with RosterLab.";
 const PATH = "/us/industries/healthcare/veterinary-scheduling";
 const OG_IMAGE = "/images/us-images/iStock-1397394446.jpg";
 
@@ -61,7 +61,7 @@ const BENEFITS = [
   {
     title: "Manage on-call and after-hours fairly",
     description:
-      "Spread on-call and overnight shifts across the team and find someone qualified to step in when a shift opens up.",
+      "Share on-call, weekend and after-hours duties fairly across the team, and find qualified staff to fill in when someone is unexpectedly absent.",
   },
   {
     title: "Make every staffing hour count",
@@ -77,11 +77,11 @@ const BENEFITS = [
 
 const CAPABILITIES = [
   {
-    title: "Plan coverage by role and skill",
+    title: "Bring the right clinical team together",
     description:
-      "Set staffing requirements for appointments, surgery, inpatient care and the front desk, including staffing ratios and essential skills such as surgical experience or emergency training. RosterLab’s AI builds your schedule around these requirements, identifying gaps in coverage or skill mix before you publish.",
+      "Surgery requires a different skill mix than routine appointments. Set staffing requirements for each area of your practice, including clinical competencies, staffing ratios and minimum coverage. RosterLab considers these requirements alongside individual availability and preferences when generating your schedule.",
     link: {
-      label: "Explore scheduling rules",
+      label: "Explore AI scheduling",
       href: "/us/feature/rules-engine",
     },
   },
@@ -98,23 +98,22 @@ const CAPABILITIES = [
 
 const COMPARISON: ComparisonRow[] = [
   {
-    task: "Coordinating clinical teams",
+    task: "Covering surgery and consultations",
     manual:
-      "Gaps in skill mix can leave shifts without the right clinical expertise",
+      "Moving an experienced nurse into surgery can leave another area short",
     rosterlab:
-      "Allocations coordinated around staffing ratios, skill mix and supervision requirements",
+      "Staffing and skill requirements are considered together across the schedule",
   },
   {
-    task: "Managing staffing levels",
-    manual:
-      "Some staff may work overtime while others are scheduled for fewer than their usual hours",
-    rosterlab:
-      "Regular staff hours and staffing needs balanced across the schedule",
+    task: "Managing overnight emergencies",
+    manual: "Recovery time must be checked against upcoming shifts",
+    rosterlab: "Rest requirements are considered when allocating shifts",
   },
   {
-    task: "Finding coverage",
-    manual: "Hours spent chasing staff and manually reshuffling shifts",
-    rosterlab: "Affected shifts rescheduled to maintain coverage",
+    task: "Managing unexpected absences",
+    manual: "Managers check availability and contact staff individually",
+    rosterlab:
+      "Rescheduling helps identify qualified replacements while limiting disruption",
   },
 ];
 
@@ -143,21 +142,22 @@ const FAQ_ITEMS = [
       "Yes. Set regular hours and working days for full-time and part-time staff, and schedule per diem staff based on their availability. RosterLab considers these arrangements together when assigning shifts.",
   },
   {
-    question: "What happens when a veterinarian or technician calls out sick?",
+    question:
+      "What happens when a veterinarian or veterinary technician calls out sick?",
     answer:
-      'RosterLab\'s <a class="underline" href="/us/feature/staff-rescheduling">rescheduling</a> feature helps you find a qualified replacement based on staff availability, skills and working-hour limits, while minimizing changes to the rest of the schedule. You can also offer vacant shifts to eligible staff through the mobile app.',
+      'RosterLab\'s <a class="font-medium text-blue-700 underline underline-offset-4" href="/us/feature/staff-rescheduling">rescheduling</a> feature helps you find suitable relief staff based on their availability, skills and working hours, while minimizing changes to the rest of the schedule. You can also offer vacant shifts to eligible staff through the mobile app.',
   },
   {
     question:
       "Can we manage staff schedules across multiple veterinary practices?",
     answer:
-      "Yes. Managers can access the schedules for the practices they oversee, while staff working across multiple locations can view their published shifts in a single personal schedule.",
+      "Yes. RosterLab lets you manage schedules across multiple practice locations, with staffing levels and clinical skill requirements configured for each site. Staff working across locations can see all their published shifts in one personal schedule, without having to switch between individual schedules.",
   },
   {
     question:
       "Can RosterLab work alongside our existing practice management and payroll systems?",
     answer:
-      'RosterLab manages staff scheduling rather than patient appointments or clinical records. Our team can review your existing systems and confirm the supported integrations, export options and setup your practice needs. <a class="underline" href="/us/book-a-demo">Discuss your systems with our team</a>.',
+      'RosterLab manages staff scheduling rather than patient appointments or clinical records. Our team can review your existing systems and confirm the supported integrations, export options and setup your practice needs. <a class="font-medium text-blue-700 underline underline-offset-4" href="/us/book-a-demo">Discuss your systems with our team</a>.',
   },
 ];
 
@@ -186,20 +186,29 @@ export default function VeterinarySchedulingPage() {
     <SiteLayout>
       <IndustryHero
         imageBelowCtasOnMobile
-        descriptionClassName="lg:max-w-[30rem]"
+        descriptionClassName="max-w-[30rem] text-pretty lg:max-w-[30rem] lg:text-balance xl:max-w-[32rem]"
         title={
           <>
-            Smarter staff scheduling <br className="hidden xl:block" />
-            for veterinary teams
+            AI scheduling for veterinary <br className="hidden xl:block" />
+            practices and hospitals
           </>
         }
-        description="Schedule veterinarians, veterinary technicians and front desk staff together, balancing clinical coverage, skill mix and individual preferences."
+        description="Automatically generate schedules for veterinarians, veterinary technicians and support staff that account for coverage needs and individual working arrangements."
         analyticsLocation={LOCATION}
         primaryCta={{
           href: "/us/book-a-demo",
           label: "Book a demo",
           analyticsProperties: {
             cta_type: "demo",
+            page_name: PAGE_NAME,
+            section: "hero",
+          },
+        }}
+        secondaryCta={{
+          href: "/us/product-tour",
+          label: "See how it works",
+          analyticsProperties: {
+            cta_type: "learn_more",
             page_name: PAGE_NAME,
             section: "hero",
           },
@@ -212,6 +221,7 @@ export default function VeterinarySchedulingPage() {
       />
 
       <TrustedByDualRow
+        priorityLogos={["Peticare", "Veterinary Services Hawke's Bay"]}
         singleRow
         centerHeadingOnMobile
         headingClassName="text-xl md:text-2xl text-[#1F2A5C]"
@@ -223,15 +233,16 @@ export default function VeterinarySchedulingPage() {
         <Container>
           <div className="mx-auto max-w-4xl text-center">
             <Reveal as="h2" className={H2}>
-              Better working days in veterinary care
+              Keep every part of your practice covered
             </Reveal>
             <Reveal
               as="p"
               delay={0.12}
-              className="mt-6 text-lg text-gray-600 leading-relaxed"
+              className="mx-auto mt-6 max-w-3xl text-lg text-gray-600 leading-relaxed"
             >
-              RosterLab helps you create schedules that support the well-being
-              of your team and the needs of your veterinary practice.
+              From routine consultations to overnight emergencies, RosterLab
+              helps you balance different clinical skills, staff availability
+              and recovery needs in one schedule.
             </Reveal>
           </div>
 
@@ -411,7 +422,7 @@ export default function VeterinarySchedulingPage() {
       <section className="relative overflow-hidden bg-white pt-16 pb-32 md:pt-24 md:pb-40">
         <Container>
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
-            <h2 className={H2}>Saving time from your very first roster</h2>
+            <h2 className={H2}>Saving time from your very first schedule</h2>
             <div>
               <p className="text-lg text-gray-600 leading-relaxed">
                 Our specialists set up your veterinary practice’s rules, train
@@ -480,10 +491,10 @@ export default function VeterinarySchedulingPage() {
               <h2 className="text-balance text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight">
                 See how RosterLab could work for your team
               </h2>
-              <p className="mx-auto mt-5 max-w-2xl text-lg md:text-xl text-[#053B3D]/90">
+              <p className="mt-5 text-pretty text-lg md:text-balance md:text-xl text-[#053B3D]/90">
                 Show us a typical week or a shift you struggle to cover.
                 We&apos;ll walk through how RosterLab would build a schedule
-                around your practice’s needs.
+                around your practice’s&nbsp;needs.
               </p>
               <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
                 <Button
@@ -523,7 +534,7 @@ export default function VeterinarySchedulingPage() {
         items={[
           { name: "Home", url: "/us" },
           { name: "Industries", url: "/us/industries" },
-          { name: "Healthcare", url: "/us/industries/healthcare" },
+          { name: "Healthcare", url: "/us/industries/healthcare-scheduling" },
           { name: "Veterinary Scheduling" },
         ]}
       />

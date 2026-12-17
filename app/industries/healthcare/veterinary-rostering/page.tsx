@@ -14,7 +14,7 @@ import RosterComparison, {
 } from "@/app/industries/healthcare/nurse-rostering/RosterComparison";
 import { PiArrowRightBold } from "react-icons/pi";
 
-const TITLE = "Veterinary Rostering Software | RosterLab";
+const TITLE = "Veterinary Staff Rostering Software | RosterLab";
 const DESCRIPTION =
   "Build veterinary rosters around consults, surgery and after-hours cover. Match vets and vet nurses to each shift and manage changes with RosterLab.";
 const PATH = "/industries/healthcare/veterinary-rostering";
@@ -61,12 +61,12 @@ const BENEFITS = [
   {
     title: "Manage on-call and after-hours fairly",
     description:
-      "Schedule on-call and after-hours cover fairly across the team, and find suitable cover when unexpected absences arise.",
+      "Share on-call, weekend and after-hours duties fairly across the team, and find suitable cover when unexpected absences arise.",
   },
   {
     title: "Make every staffing hour count",
     description:
-      "Balance contracted hours against your practice's staffing needs, helping reduce unnecessary overtime and reliance on locum cover.",
+      "Balance contracted hours with your practice's staffing needs to help reduce unnecessary overtime and reliance on locum cover.",
   },
   {
     title: "A better vet–life balance",
@@ -77,11 +77,11 @@ const BENEFITS = [
 
 const CAPABILITIES = [
   {
-    title: "Plan coverage by role and skill",
+    title: "Bring the right clinical team together",
     description:
-      "Set staffing requirements for consultations, surgery, inpatient care and reception, including staffing ratios and essential skills such as theatre experience or emergency training. RosterLab’s AI builds your roster around these requirements, identifying gaps in coverage or skill mix before you publish.",
+      "A surgical list requires a different skill mix from a routine consultation clinic. Set staffing requirements for each area of your practice, including clinical competencies, staffing ratios and minimum coverage. RosterLab considers these requirements alongside individual availability and preferences when generating your roster.",
     link: {
-      label: "Explore rostering rules",
+      label: "Explore AI rostering",
       href: "/feature/rules-engine",
     },
   },
@@ -98,22 +98,22 @@ const CAPABILITIES = [
 
 const COMPARISON: ComparisonRow[] = [
   {
-    task: "Coordinating clinical teams",
+    task: "Covering surgery and consultations",
     manual:
-      "Gaps in skill mix can leave shifts without the right clinical expertise",
+      "Moving an experienced nurse into surgery can leave another area short",
     rosterlab:
-      "Allocations coordinated around staffing ratios, skill mix and supervision requirements",
+      "Staffing and skill requirements are considered together across the roster",
   },
   {
-    task: "Managing staffing levels",
-    manual:
-      "Some staff may work overtime while others fall short of their contracted hours",
-    rosterlab: "Contracted hours and staffing needs balanced across the roster",
+    task: "Managing overnight emergencies",
+    manual: "Recovery time must be checked against upcoming shifts",
+    rosterlab: "Rest requirements are considered when allocating shifts",
   },
   {
-    task: "Finding cover",
-    manual: "Hours spent chasing staff and manually reshuffling shifts",
-    rosterlab: "Affected shifts re-rostered to maintain coverage",
+    task: "Managing unexpected absences",
+    manual: "Managers check availability and contact staff individually",
+    rosterlab:
+      "Re-rostering helps identify suitable cover while limiting disruption",
   },
 ];
 
@@ -126,7 +126,7 @@ const FAQ_ITEMS = [
   {
     question: "Can RosterLab manage emergency, overnight and on-call rotas?",
     answer:
-      "Yes. RosterLab supports both 24-hour veterinary hospitals and practices providing after-hours cover. You can roster on-call duties alongside regular shifts, with rules to ensure adequate recovery time and a fair allocation of unsocial hours.",
+      "Yes. RosterLab supports both 24-hour veterinary hospitals and practices providing after-hours cover. Roster on-call duties alongside regular shifts and set rules for rest between shifts and how nights and weekends are shared.",
   },
   {
     question:
@@ -143,19 +143,19 @@ const FAQ_ITEMS = [
   {
     question: "What happens when a vet or nurse calls in sick?",
     answer:
-      'RosterLab\'s <a class="underline" href="/feature/re-rostering">re-rostering</a> feature helps you find suitable cover based on staff availability, skills and working-hour limits, while minimising changes to the rest of the roster. You can also offer vacant shifts to eligible staff through the mobile app.',
+      'RosterLab\'s <a class="font-medium text-blue-700 underline underline-offset-4" href="/feature/re-rostering">re-rostering</a> feature helps you find suitable relief staff based on their availability, skills and working hours, while minimising changes to the rest of the roster. You can also offer vacant shifts to eligible staff through the mobile app.',
   },
   {
     question:
       "Can we manage staff rosters across multiple veterinary practices?",
     answer:
-      "Yes. Managers can access the rosters for the practices they oversee, while staff working across multiple locations can view their published shifts in a single personal schedule.",
+      "Yes. RosterLab lets you manage rosters across multiple practice locations, with staffing levels and clinical skill requirements configured for each site. Staff working across locations can see all their published shifts in one personal schedule, without having to switch between individual rosters.",
   },
   {
     question:
       "Can RosterLab work alongside our existing practice management and payroll systems?",
     answer:
-      'RosterLab manages staff rostering rather than patient appointments or clinical records. Our team can review your existing systems and confirm the supported integrations, export options and setup your practice needs. <a class="underline" href="/book-a-demo">Discuss your systems with our team</a>.',
+      'RosterLab manages staff rostering rather than patient appointments or clinical records. Our team can review your existing systems and confirm the supported integrations, export options and setup your practice needs. <a class="font-medium text-blue-700 underline underline-offset-4" href="/book-a-demo">Discuss your systems with our team</a>.',
   },
 ];
 
@@ -184,15 +184,24 @@ export default function VeterinaryRosteringPage() {
     <SiteLayout>
       <IndustryHero
         imageBelowCtasOnMobile
-        descriptionClassName="lg:max-w-[30rem]"
-        title="Smarter staff rostering for veterinary teams"
-        description="Roster vets, nurses and reception staff together, balancing clinical coverage, skill mix and individual preferences."
+        descriptionClassName="max-w-[30rem] text-pretty lg:max-w-[30rem]"
+        title="AI rostering for veterinary practices and hospitals"
+        description="Automatically generate rosters for vets, vet nurses and support staff that account for coverage needs and individual working arrangements."
         analyticsLocation={LOCATION}
         primaryCta={{
           href: "/book-a-demo",
           label: "Book a demo",
           analyticsProperties: {
             cta_type: "demo",
+            page_name: PAGE_NAME,
+            section: "hero",
+          },
+        }}
+        secondaryCta={{
+          href: "/staff-rostering-interactive-demo",
+          label: "See how it works",
+          analyticsProperties: {
+            cta_type: "learn_more",
             page_name: PAGE_NAME,
             section: "hero",
           },
@@ -205,6 +214,7 @@ export default function VeterinaryRosteringPage() {
       />
 
       <TrustedByDualRow
+        priorityLogos={["Peticare", "Veterinary Services Hawke's Bay"]}
         singleRow
         centerHeadingOnMobile
         headingClassName="text-xl md:text-2xl text-[#1F2A5C]"
@@ -216,15 +226,16 @@ export default function VeterinaryRosteringPage() {
         <Container>
           <div className="mx-auto max-w-4xl text-center">
             <Reveal as="h2" className={H2}>
-              Better working days in veterinary care
+              Keep every part of your practice covered
             </Reveal>
             <Reveal
               as="p"
               delay={0.12}
-              className="mt-6 text-lg text-gray-600 leading-relaxed"
+              className="mx-auto mt-6 max-w-3xl text-lg text-gray-600 leading-relaxed"
             >
-              RosterLab helps you create rosters that support the wellbeing of
-              your team and the needs of your veterinary practice.
+              From routine consultations to overnight emergencies, RosterLab
+              helps you balance different clinical skills, staff availability
+              and recovery needs in one roster.
             </Reveal>
           </div>
 
@@ -403,7 +414,7 @@ export default function VeterinaryRosteringPage() {
       <section className="relative overflow-hidden bg-white pt-16 pb-32 md:pt-24 md:pb-40">
         <Container>
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
-            <h2 className={H2}>Set up your first roster with our team</h2>
+            <h2 className={H2}>Saving time from your very first roster</h2>
             <div>
               <p className="text-lg text-gray-600 leading-relaxed">
                 Our specialists set up your vet practice’s rules, train your
@@ -472,10 +483,10 @@ export default function VeterinaryRosteringPage() {
               <h2 className="text-balance text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight">
                 See how RosterLab could work for your team
               </h2>
-              <p className="mx-auto mt-5 max-w-2xl text-lg md:text-xl text-[#053B3D]/90">
+              <p className="mt-5 text-pretty text-lg md:text-balance md:text-xl text-[#053B3D]/90">
                 Show us a typical week or a shift you struggle to cover.
                 We&apos;ll walk through how RosterLab would build a roster
-                around your practice’s needs.
+                around your practice’s&nbsp;needs.
               </p>
               <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
                 <Button
