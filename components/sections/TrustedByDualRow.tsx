@@ -227,6 +227,8 @@ interface TrustedByDualRowProps {
   heading?: string;
   /** Limit the wall to human healthcare organisations. */
   healthcareOnly?: boolean;
+  /** Display these logo names first, in the supplied order. */
+  priorityLogos?: readonly string[];
   /**
    * Renders the wall for a dark background: white heading, logos inverted to
    * white silhouettes, and no vertical padding of its own — whatever it is
@@ -251,6 +253,7 @@ interface TrustedByDualRowProps {
 export default function TrustedByDualRow({
   heading = "Join hundreds of healthcare teams already optimising their rosters",
   healthcareOnly = false,
+  priorityLogos = [],
   onDark = false,
   singleRow = false,
   centerHeadingOnMobile = false,
@@ -261,9 +264,15 @@ export default function TrustedByDualRow({
   sectionClassName,
   logoColor,
 }: TrustedByDualRowProps = {}) {
-  const logos = healthcareOnly
+  const eligibleLogos = healthcareOnly
     ? trustedLogos.filter((logo) => logo.healthcare)
     : trustedLogos;
+  const logos = [
+    ...priorityLogos.flatMap((name) =>
+      eligibleLogos.filter((logo) => logo.alt === name),
+    ),
+    ...eligibleLogos.filter((logo) => !priorityLogos.includes(logo.alt)),
+  ];
   // Split roughly in half so the two rows don't share the same logos.
   const halfway = Math.ceil(logos.length / 2);
   const topRow = logos.slice(0, halfway);
