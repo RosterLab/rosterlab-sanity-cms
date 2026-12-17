@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import DemoLinkStatus from "../aged-care/DemoLinkStatus";
 import Container from "@/components/ui/Container";
@@ -78,6 +79,10 @@ const BENEFITS = [
 const CAPABILITIES = [
   {
     title: "Bring the right clinical team together",
+    image: {
+      src: "/images/industries/veterinary-clinical-team.webp",
+      alt: "Veterinary roster with staffing requirements for surgery, equine clinic and hospital shifts",
+    },
     description:
       "A surgical list requires a different skill mix from a routine consultation clinic. Set staffing requirements for each area of your practice, including clinical competencies, staffing ratios and minimum coverage. RosterLab considers these requirements alongside individual availability and preferences when generating your roster.",
     link: {
@@ -87,6 +92,10 @@ const CAPABILITIES = [
   },
   {
     title: "Give your team a say in their roster",
+    image: {
+      src: "/images/industries/veterinary-staff-preferences.webp",
+      alt: "Veterinary roster alongside the mobile app showing a staff member’s shift preferences",
+    },
     description:
       "Staff can submit their availability, shift preferences and leave requests directly through the mobile app for RosterLab to consider when generating the roster. Manage leave approvals, shift swaps and open shifts in one place, without the back-and-forth over email.",
     link: {
@@ -263,10 +272,15 @@ export default function VeterinaryRosteringPage() {
       <section className="py-16 md:py-24">
         <Container>
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 lg:grid-cols-2">
-            <div
-              aria-hidden="true"
-              className="rounded-[1.25rem] bg-[#F4F6FB] after:block after:aspect-video after:content-[''] md:rounded-[1.75rem] lg:after:aspect-[4/3]"
-            />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-[#F4F6FB] md:rounded-[1.75rem]">
+              <Image
+                src="/images/industries/veterinary-roster-generation.webp"
+                alt="RosterLab generating a veterinary roster for surgery, consultations, equine care and hospital shifts"
+                fill
+                sizes="(min-width: 1152px) 568px, (min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
 
             <div className="relative flex items-center overflow-hidden rounded-[1.25rem] bg-[#1F2A5C] p-6 text-white sm:p-9 md:rounded-[1.75rem] xl:p-12">
               <RosterPattern className="pointer-events-none absolute right-0 top-1/2 h-[115%] w-auto translate-x-[69%] -translate-y-1/2 text-[#2A3F8F]/70" />
@@ -355,11 +369,17 @@ export default function VeterinaryRosteringPage() {
                 </Reveal>
                 <Reveal
                   delay={0.12}
-                  className={`aspect-[4/3] rounded-2xl bg-[#F4F6FB] shadow-sm ring-1 ring-[#1F2A5C]/5 ${
+                  className={`relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#F4F6FB] shadow-sm ring-1 ring-[#1F2A5C]/5 ${
                     i % 2 === 1 ? "md:order-first" : ""
                   }`}
                 >
-                  <div aria-hidden="true" />
+                  <Image
+                    src={c.image.src}
+                    alt={c.image.alt}
+                    fill
+                    sizes="(min-width: 1152px) 690px, (min-width: 768px) 60vw, 100vw"
+                    className="object-cover"
+                  />
                 </Reveal>
               </div>
             ))}
