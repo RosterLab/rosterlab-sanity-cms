@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ScheduleLabels from "./ScheduleLabels";
 import Link from "next/link";
 import DemoLinkStatus from "@/app/industries/healthcare/aged-care/DemoLinkStatus";
 import Container from "@/components/ui/Container";
@@ -15,32 +16,38 @@ import RosterComparison, {
 } from "@/app/industries/healthcare/nurse-rostering/RosterComparison";
 import { PiArrowRightBold } from "react-icons/pi";
 
-const TITLE = "Veterinary Staff Scheduling Software | RosterLab";
-const DESCRIPTION =
-  "Schedule veterinarians, technicians and front desk staff for surgery, consults and after-hours coverage. Manage shift changes with RosterLab.";
-const PATH = "/us/industries/healthcare/veterinary-scheduling";
-const OG_IMAGE = "/images/us-images/iStock-1397394446.jpg";
-
 export const metadata = withHreflang(
   {
-    title: TITLE,
-    description: DESCRIPTION,
-    alternates: { canonical: `https://rosterlab.com${PATH}` },
+    title: "Veterinary Staff Scheduling Software | RosterLab",
+    description:
+      "Schedule veterinarians, technicians and front desk staff for surgery, consults and after-hours coverage. Manage shift changes with RosterLab.",
+    alternates: {
+      canonical:
+        "https://rosterlab.com/us/industries/healthcare/veterinary-scheduling",
+    },
     openGraph: {
-      title: TITLE,
-      description: DESCRIPTION,
+      title: "Veterinary Staff Scheduling Software | RosterLab",
+      description:
+        "Schedule veterinarians, technicians and front desk staff for surgery, consults and after-hours coverage. Manage shift changes with RosterLab.",
       type: "website",
-      url: `https://rosterlab.com${PATH}`,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630 }],
+      url: "https://rosterlab.com/us/industries/healthcare/veterinary-scheduling",
+      images: [
+        {
+          url: "/images/us-images/iStock-1397394446.jpg",
+          width: 1200,
+          height: 630,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: TITLE,
-      description: DESCRIPTION,
-      images: [OG_IMAGE],
+      title: "Veterinary Staff Scheduling Software | RosterLab",
+      description:
+        "Schedule veterinarians, technicians and front desk staff for surgery, consults and after-hours coverage. Manage shift changes with RosterLab.",
+      images: ["/images/us-images/iStock-1397394446.jpg"],
     },
   },
-  PATH,
+  "/us/industries/healthcare/veterinary-scheduling",
 );
 
 const LOCATION = "US Industry Page Veterinary Scheduling";
@@ -55,9 +62,9 @@ const PRACTICE_SETTINGS = [
 
 const BENEFITS = [
   {
-    title: "Take the admin out of scheduling",
+    title: "Spend less time rebuilding schedules",
     description:
-      "Spend less time creating schedules, checking availability and juggling staff requests, so you can focus on your team and the animals in your care.",
+      "When a shift changes, find qualified cover while keeping the rest of the team’s schedule as stable as possible.",
   },
   {
     title: "Manage on-call and after-hours fairly",
@@ -65,9 +72,10 @@ const BENEFITS = [
       "Share on-call, weekend and after-hours duties fairly across the team, and find qualified staff to fill in when someone is unexpectedly absent.",
   },
   {
-    title: "Make every staffing hour count",
+    title: "Reduce overtime and reliance on relief veterinarians",
     description:
-      "Balance regular staff hours with your practice's staffing needs to help reduce unnecessary overtime and reliance on relief veterinarians.",
+      "Compare scheduled hours with the coverage you need for consultations, surgery and overnight care before bringing in extra staff.",
+    savingsHref: "/us/tools/savings-calculator",
   },
   {
     title: "A better vet–life balance",
@@ -81,6 +89,7 @@ const CAPABILITIES = [
     title: "Bring the right clinical team together",
     image: {
       src: "/images/industries/veterinary-clinical-team.webp",
+      panel: "clinical" as const,
       alt: "Veterinary schedule with staffing requirements for surgery, equine clinic and hospital shifts",
     },
     description:
@@ -94,6 +103,7 @@ const CAPABILITIES = [
     title: "Give your team a say in their schedule",
     image: {
       src: "/images/industries/veterinary-staff-preferences.webp",
+      panel: "preferences" as const,
       alt: "Veterinary schedule alongside the mobile app showing a staff member’s shift preferences",
     },
     description:
@@ -109,7 +119,7 @@ const COMPARISON: ComparisonRow[] = [
   {
     task: "Covering surgery and consultations",
     manual:
-      "Moving an experienced nurse into surgery can leave another area short",
+      "Moving an experienced veterinary technician into surgery can leave another area short",
     rosterlab:
       "Staffing and skill requirements are considered together across the schedule",
   },
@@ -214,10 +224,10 @@ export default function VeterinarySchedulingPage() {
           },
         }}
         secondaryCta={{
-          href: "/us/product-tour",
-          label: "See how it works",
+          href: "/start-free",
+          label: "Sign up for free",
           analyticsProperties: {
-            cta_type: "learn_more",
+            cta_type: "signup",
             page_name: PAGE_NAME,
             section: "hero",
           },
@@ -287,6 +297,7 @@ export default function VeterinarySchedulingPage() {
                 sizes="(min-width: 1152px) 568px, (min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
+              <ScheduleLabels panel="generation" />
             </div>
 
             <div className="relative flex items-center overflow-hidden rounded-[1.25rem] bg-[#1F2A5C] p-6 text-white sm:p-9 md:rounded-[1.75rem] xl:p-12">
@@ -319,7 +330,7 @@ export default function VeterinarySchedulingPage() {
       <section className="bg-[#F4F6FB] py-16 md:py-24">
         <Container>
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2 md:gap-y-14">
-            {BENEFITS.map(({ title, description }, i) => (
+            {BENEFITS.map(({ title, description, savingsHref }, i) => (
               <Reveal key={title} delay={(i % 2) * 0.12}>
                 <h3 className="text-xl md:text-2xl font-semibold text-[#1F2A5C] leading-snug tracking-tight">
                   {title}
@@ -327,6 +338,15 @@ export default function VeterinarySchedulingPage() {
                 <p className="mt-3 text-base text-gray-600 leading-relaxed">
                   {description}
                 </p>
+                {savingsHref && (
+                  <Link
+                    href={savingsHref}
+                    className="mt-4 inline-flex items-center gap-2 font-semibold text-blue-700 hover:underline"
+                  >
+                    See how much your practice could save
+                    <PiArrowRightBold aria-hidden="true" className="shrink-0" />
+                  </Link>
+                )}
               </Reveal>
             ))}
           </div>
@@ -387,6 +407,7 @@ export default function VeterinarySchedulingPage() {
                     sizes="(min-width: 1152px) 690px, (min-width: 768px) 60vw, 100vw"
                     className="object-cover"
                   />
+                  <ScheduleLabels panel={c.image.panel} />
                 </Reveal>
               </div>
             ))}
@@ -442,7 +463,9 @@ export default function VeterinarySchedulingPage() {
       <section className="relative overflow-hidden bg-white pt-16 pb-32 md:pt-24 md:pb-40">
         <Container>
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
-            <h2 className={H2}>Saving time from your very first schedule</h2>
+            <h2 className={H2}>
+              Get your first veterinary schedule up and running
+            </h2>
             <div>
               <p className="text-lg text-gray-600 leading-relaxed">
                 Our specialists set up your veterinary practice’s rules, train

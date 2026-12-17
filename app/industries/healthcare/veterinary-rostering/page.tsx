@@ -55,9 +55,9 @@ const PRACTICE_SETTINGS = [
 
 const BENEFITS = [
   {
-    title: "Take roster admin off your hands",
+    title: "Spend less time rebuilding rosters",
     description:
-      "Spend less time creating rosters, checking availability and juggling staff requests, so you can focus on your team and the animals in your care.",
+      "When a shift changes, find suitable cover while keeping the rest of the team’s roster as stable as possible.",
   },
   {
     title: "Manage on-call and after-hours fairly",
@@ -65,9 +65,10 @@ const BENEFITS = [
       "Share on-call, weekend and after-hours duties fairly across the team, and find suitable cover when unexpected absences arise.",
   },
   {
-    title: "Make every staffing hour count",
+    title: "Reduce overtime and reliance on locums",
     description:
-      "Balance contracted hours with your practice's staffing needs to help reduce unnecessary overtime and reliance on locum cover.",
+      "Compare rostered hours with the coverage you need for consultations, surgery and overnight care before bringing in extra staff.",
+    savingsHref: "/tools/roi-calculator",
   },
   {
     title: "A better vet–life balance",
@@ -207,10 +208,10 @@ export default function VeterinaryRosteringPage() {
           },
         }}
         secondaryCta={{
-          href: "/staff-rostering-interactive-demo",
-          label: "See how it works",
+          href: "/start-free",
+          label: "Sign up for free",
           analyticsProperties: {
-            cta_type: "learn_more",
+            cta_type: "signup",
             page_name: PAGE_NAME,
             section: "hero",
           },
@@ -312,7 +313,7 @@ export default function VeterinaryRosteringPage() {
       <section className="bg-[#F4F6FB] py-16 md:py-24">
         <Container>
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2 md:gap-y-14">
-            {BENEFITS.map(({ title, description }, i) => (
+            {BENEFITS.map(({ title, description, savingsHref }, i) => (
               <Reveal key={title} delay={(i % 2) * 0.12}>
                 <h3 className="text-xl md:text-2xl font-semibold text-[#1F2A5C] leading-snug tracking-tight">
                   {title}
@@ -320,6 +321,15 @@ export default function VeterinaryRosteringPage() {
                 <p className="mt-3 text-base text-gray-600 leading-relaxed">
                   {description}
                 </p>
+                {savingsHref && (
+                  <Link
+                    href={savingsHref}
+                    className="mt-4 inline-flex items-center gap-2 font-semibold text-blue-700 hover:underline"
+                  >
+                    See how much your practice could save
+                    <PiArrowRightBold aria-hidden="true" className="shrink-0" />
+                  </Link>
+                )}
               </Reveal>
             ))}
           </div>
@@ -434,7 +444,9 @@ export default function VeterinaryRosteringPage() {
       <section className="relative overflow-hidden bg-white pt-16 pb-32 md:pt-24 md:pb-40">
         <Container>
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
-            <h2 className={H2}>Saving time from your very first roster</h2>
+            <h2 className={H2}>
+              Get your first veterinary roster up and running
+            </h2>
             <div>
               <p className="text-lg text-gray-600 leading-relaxed">
                 Our specialists set up your vet practice’s rules, train your
