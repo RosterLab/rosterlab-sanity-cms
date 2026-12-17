@@ -474,9 +474,21 @@ if (!location.hash.startsWith("#card=")) {
     }
   }
 
+  const campaignSource = new URLSearchParams(location.search).get("utm_source");
+  function trackUsage(action) {
+    void fetch("/api/good-shift-energy/usage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action, source: campaignSource === "intercom" ? "intercom" : "other" }),
+      keepalive: true,
+      credentials: "omit"
+    }).catch(() => {});
+  }
+
   async function copy(value, success) {
     try {
       await navigator.clipboard.writeText(value);
+      trackUsage("link_copied");
       feedback.textContent = success;
       manual.hidden = true;
     } catch {
@@ -498,6 +510,7 @@ if (!location.hash.startsWith("#card=")) {
           text: "I made you a little shout-out. Open your card!",
           url
         });
+        trackUsage("link_shared");
         feedback.textContent = "Interactive card link handed off to your sharing app.";
         return;
       } catch (error) {
@@ -513,6 +526,7 @@ if (!location.hash.startsWith("#card=")) {
     download.download = "good-shift-energy.png";
     root.append(download);
     download.click();
+    trackUsage("image_download_requested");
     download.remove();
     feedback.textContent = standalone
       ? "Card PNG ready to save."
@@ -527,6 +541,7 @@ if (!location.hash.startsWith("#card=")) {
       const payload = { files: [file] };
       if (navigator.share && navigator.canShare?.(payload)) {
         await navigator.share(payload);
+        trackUsage("image_shared");
         feedback.textContent = "PNG handed off to your sharing app.";
         return;
       }
@@ -573,6 +588,7 @@ if (!location.hash.startsWith("#card=")) {
         draw(output, card);
         get(".received").replaceChildren(output);
         get(".received").hidden = false;
+        if (hasLinkedCard) trackUsage("card_opened");
         button.hidden = true;
         get(".reveal").classList.remove("opening");
         get('[data-action="pass"]').hidden = false;

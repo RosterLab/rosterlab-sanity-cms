@@ -49,3 +49,22 @@ export async function captureServerException(
     console.error("[PostHog] Server error reporting failed", monitoringError);
   }
 }
+
+export async function captureGoodShiftEnergyUsage(
+  action: string,
+  fromIntercom: boolean,
+): Promise<void> {
+  const posthog = getClient();
+  if (!posthog) return;
+
+  await posthog.captureImmediate({
+    distinctId: crypto.randomUUID(),
+    event: "good_shift_energy_usage",
+    properties: {
+      action,
+      campaign_source: fromIntercom ? "intercom" : "other",
+      environment: process.env.CONTEXT || process.env.NODE_ENV || "development",
+      $process_person_profile: false,
+    },
+  });
+}
