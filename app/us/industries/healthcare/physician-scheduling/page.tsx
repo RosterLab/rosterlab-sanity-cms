@@ -173,10 +173,9 @@ export default function PhysicianSchedulingPage() {
     <SiteLayout>
       <IndustryHero
         imageBelowCtasOnMobile
-        fluidContainer
-        descriptionClassName="w-full text-balance lg:max-w-full"
+        descriptionClassName="text-balance lg:max-w-[30.5rem] xl:text-pretty"
         title={
-          <span className="block lg:max-w-[32rem] text-balance lg:max-xl:text-4xl">
+          <span className="block text-balance lg:max-xl:text-4xl xl:max-w-[34rem]">
             Simplify resident and fellow scheduling every rotation
           </span>
         }
