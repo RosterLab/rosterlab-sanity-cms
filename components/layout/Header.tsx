@@ -344,6 +344,10 @@ export default function Header({
           link: "/industries/healthcare/emergency-department-rostering",
         },
         { title: "Radiology", link: "/industries/healthcare/radiology" },
+        {
+          title: "Medicine",
+          link: "/industries/healthcare/general-medicine-rostering",
+        },
         { title: "Aged Care", link: "/industries/healthcare/aged-care" },
         {
           title: "Veterinary",
