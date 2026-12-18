@@ -1,3 +1,5 @@
+import DemoLinkStatus from "../aged-care/DemoLinkStatus";
+import DoctorGroupSelector from "./DoctorGroupSelector";
 import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
@@ -14,9 +16,9 @@ import RosterComparison, {
 } from "@/app/industries/healthcare/nurse-rostering/RosterComparison";
 import { PiArrowRightBold, PiQuotesFill } from "react-icons/pi";
 
-const TITLE = "Junior Doctor Rostering Software";
+const TITLE = "Junior Doctor & Registrar Rostering Software";
 const DESCRIPTION =
-  "Build junior doctor rosters around clinical cover, supervision, teaching and rest requirements.";
+  "Build rosters for residents and registrars around rotation changes, clinical coverage, training needs, and duty-hour requirements with RosterLab.";
 const PATH = "/industries/healthcare/junior-medical-officer-rostering";
 const OG_IMAGE = "/images/us-images/iStock-2232242180.jpg";
 
@@ -49,58 +51,54 @@ const INTERACTIVE_DEMO = "/staff-rostering-interactive-demo";
 const CASE_STUDY =
   "/newsroom/westernaustralia-oldest-tertiary-hospital-expands-partnership-with-rosterlab";
 
-const ROSTER_ROLES = [
-  "Interns",
-  "House officers",
-  "Residents & hospital medical officers",
-  "Registrars",
-];
 const BENEFITS = [
   {
-    title: "Draft the entire roster in minutes",
+    title: "Spend less time rostering each rotation",
     description:
-      "Take the manual work out of each term’s roster. RosterLab generates a complete draft in minutes, ready for your team to review.",
+      "Generate a complete roster for each incoming cohort in minutes. Carry forward your established rostering rules rather than rebuilding them every time doctors rotate.",
   },
   {
     title: "Support safer working patterns",
     description:
-      "Automatically apply working-hours limits and rest requirements, including recovery after nights, to help manage fatigue and comply with employment agreements.",
+      "Automatically account for working-hours limits, consecutive shifts and post-night recovery. Apply the relevant rest requirements and employment agreements for each group of doctors.",
   },
   {
-    title: "Make room for life outside work",
+    title: "Share demanding duties fairly",
     description:
-      "Distribute nights, weekends and public holidays fairly across the team, accounting for each doctor’s contracted hours and approved leave.",
+      "Balance nights, weekends, long days and on-call duties among eligible doctors, accounting for each doctor’s contracted hours and approved leave.",
   },
   {
-    title: "Protect time for training and exams",
+    title: "Make room for clinical development",
     description:
-      "Schedule teaching sessions, study leave and exam dates alongside junior doctors’ clinical duties while maintaining clinical coverage.",
+      "Plan for specialty rotations, theatre and clinic exposure, protected teaching and professional-development leave alongside the clinical duties your department needs to cover.",
   },
 ];
+
 const CAPABILITIES = [
   {
-    title: "Balance skill mix and supervision across shifts",
+    title: "Match clinical duties to the right doctors",
     description:
-      "RosterLab generates rosters around your staffing requirements, ensuring junior doctors have appropriate supervision and each shift has the right mix of skills and experience.",
+      "Interns, residents and registrars have different levels of clinical responsibility, from routine ward care to managing acute admissions and providing on-call cover.",
     detail:
-      "Your rostering rules carry forward from one rotation to the next, making it easier to plan for each new cohort.",
+      "Define which doctors are eligible for each duty, along with the clinical experience and senior cover required across day and night shifts. RosterLab’s AI applies these requirements when generating your department’s roster.",
     link: {
       label: "Explore AI rostering",
       href: "/solutions/ai-roster-generator",
     },
   },
   {
-    title: "Manage staff requests in one place",
+    title: "Manage staff requests and changes in one place",
     description:
-      "Junior doctors can submit shift preferences and leave requests directly through the mobile app. RosterLab weighs these requests against coverage needs and agreement rules.",
+      "Junior doctors can submit individual preferences and leave requests directly through the mobile app, which RosterLab considers when generating the roster.",
     detail:
-      "Manage leave approvals, shift swaps and open shifts in one place—without the email back-and-forth.",
+      "Once published, doctors can view their rosters, request shift swaps and pick up eligible open shifts, and get notified of schedule changes.",
     link: {
       label: "Explore the staff mobile app",
       href: "/solutions/staff-roster-mobile-app",
     },
   },
 ];
+
 const COMPARISON: ComparisonRow[] = [
   {
     task: "Working-hours and rest checks",
@@ -109,55 +107,63 @@ const COMPARISON: ComparisonRow[] = [
   },
   {
     task: "Balancing training and clinical duties",
-    manual: "Making time for training can leave gaps in clinical cover",
+    manual: "Fitting in training can leave gaps in clinical cover",
     rosterlab:
-      "Training and coverage requirements built into the roster from the outset",
+      "Training and clinical coverage considered together during roster generation",
   },
   {
-    task: "Handling absences",
-    manual: "Covering one absence can disrupt several other allocations",
-    rosterlab: "Affected shifts re-optimised with minimal disruption",
+    task: "Managing leave and absences",
+    manual:
+      "Finding suitable cover can require changes to several other allocations",
+    rosterlab:
+      "Affected duties re-rostered with minimal disruption to the wider roster",
   },
 ];
 
 const FAQ_ITEMS = [
   {
-    question: "How do we set up rosters for each new rotation?",
+    question:
+      "How does RosterLab manage rostering for new junior doctor rotations?",
     answer:
-      "You can set roster periods to match your department’s rotation dates. RosterLab automatically applies the relevant rules to incoming doctors based on their role and contracted hours, so you don’t have to configure them individually each term.",
-  },
-  {
-    question: "Can we roster junior doctors across multiple departments?",
-    answer:
-      'Absolutely. RosterLab supports hospital-wide junior doctor rostering and caters to the different shift patterns and staffing requirements of each specialty. Medical workforce managers have visibility across departments, while each department retains control of its own roster.<p class="mt-3"><a class="font-medium text-blue-700 underline underline-offset-4" href="/enterprise">Explore enterprise rostering →</a></p>',
-  },
-  {
-    question: "How can we plan around training and exams?",
-    answer:
-      "Junior doctors can request time off for training sessions and exams through the mobile app. RosterLab can accommodate consecutive days off around exam dates and balances the rest of the roster to ensure educational requirements are met while maintaining departmental coverage.",
+      "Set roster periods to align with your junior doctors’ rotation dates. As new cohorts rotate through departments, RosterLab carries forward your existing rostering rules, so you can generate each term’s roster around incoming doctors, their contracted hours and availability – without having to rebuild your setup.",
   },
   {
     question:
-      "Can we apply our employment agreements and safe working hours guidelines?",
+      "Can RosterLab manage separate rosters for interns, residents and registrars?",
     answer:
-      "Yes. RosterLab can apply rostering rules based on enterprise bargaining agreements (EBAs), collective employment agreements and guidelines such as the AMA's safe working hours guidance. Our implementation team works with you to set up the rules relevant to your organisation.",
+      "Yes. Each group can have its own roster, shift patterns and rostering rules. For example, intern and resident rosters may focus on ward coverage and leave relief, while registrar rosters account for specialty-specific duties, on-call commitments and training requirements.",
   },
   {
-    question: "What happens when a junior doctor calls in sick?",
+    question:
+      "Can RosterLab roster junior doctors across multiple departments and specialties?",
     answer:
-      'If a doctor calls in sick or their availability changes, RosterLab can <a class="font-medium text-blue-700 underline underline-offset-4" href="/feature/re-rostering">re-roster</a> the affected part of the roster while keeping other allocations in place. Your team can review the proposed changes, make any necessary adjustments and republish the roster.',
+      'Yes. RosterLab supports hospital-wide junior doctor rostering, accommodating the different shift patterns, working arrangements and staffing requirements of each department. Medical workforce managers have visibility across departments, while departmental teams retain control of their own rosters.<p class="mt-3"><a class="font-medium text-blue-700 underline underline-offset-4" href="/enterprise">Explore enterprise rostering →</a></p>',
   },
   {
-    question: "Can RosterLab integrate with our payroll and HR systems?",
+    question:
+      "Can RosterLab help maintain continuity of care when rostering junior doctors?",
     answer:
-      "RosterLab offers enterprise integrations and API access. Our team reviews your existing payroll, HR and workforce management systems to determine the appropriate integration and export options for your organisation.",
+      "Yes. RosterLab can build rosters that keep junior doctors with the same wards and clinical teams throughout their rotation. It can also accommodate blocks of specialist duties and related clinical activities, such as take and post-take ward rounds, to support continuity of patient care.",
   },
   {
-    question: "How can rostering help us retain junior doctors?",
+    question: "How does RosterLab manage night shift coverage?",
     answer:
-      "Fair and predictable rosters can make a meaningful difference to junior doctors’ wellbeing and job satisfaction. With RosterLab, hospitals can better accommodate part-time work and personal commitments while planning for clinical cover. This helps create a working environment where junior doctors want to stay.",
+      "RosterLab distributes night shifts fairly, taking into account each doctor’s eligibility, contracted hours, leave and recovery requirements. You can also set rules to pair junior medical officers with senior registrars where overnight supervision is required.",
+  },
+  {
+    question:
+      "Can RosterLab accommodate different medical employment agreements?",
+    answer:
+      "Yes. RosterLab can apply rostering rules based on enterprise bargaining agreements (EBAs), collective employment agreements and guidelines such as the AMA's safe working hours guidance. Our implementation team works with you to configure the rules relevant to your organisation.",
+  },
+  {
+    question:
+      "How does RosterLab accommodate junior doctor training requirements?",
+    answer:
+      "RosterLab can protect time for teaching sessions, orientation, simulation, study leave and exams when generating the roster. Departments can also set clinical exposure targets for activities such as theatre sessions and specialist duties to support junior doctors’ training and development.",
   },
 ];
+
 const H2 =
   "text-balance text-3xl md:text-[2.75rem] font-semibold text-[#1F2A5C] leading-tight tracking-tight";
 
@@ -166,13 +172,14 @@ export default function JuniorMedicalOfficerRosteringPage() {
     <SiteLayout>
       <IndustryHero
         imageBelowCtasOnMobile
-        descriptionClassName="lg:max-w-[30rem]"
+        fluidContainer
+        descriptionClassName="text-pretty lg:max-w-full"
         title={
-          <span className="block text-balance">
-            Stress-free JMO rosters every term
+          <span className="block text-balance sm:max-lg:text-[min(3.94vw,2.25rem)]">
+            Junior doctor rostering made easier every term
           </span>
         }
-        description="Simplify Junior Medical Officer (JMO) rostering with AI that handles complex shift patterns, clinical cover and employment agreements."
+        description="Generate junior medical officer (JMO) rosters with AI that balances clinical coverage, complex shift patterns and training requirements."
         analyticsLocation={LOCATION}
         primaryCta={{
           href: "/book-a-demo",
@@ -218,28 +225,11 @@ export default function JuniorMedicalOfficerRosteringPage() {
               className="mx-auto mt-6 max-w-xl text-balance text-lg leading-relaxed text-gray-600"
             >
               RosterLab creates fairer, safer rosters that support the wellbeing
-              and training needs of your junior doctors.
+              and training needs of your interns, residents and registrars.
             </Reveal>
           </div>
 
-          <Reveal
-            delay={0.24}
-            className="mx-auto mt-10 max-w-4xl rounded-2xl bg-white px-5 py-6 text-center sm:px-8"
-          >
-            <p className="font-medium text-[#1F2A5C]">
-              Designed for rostering:
-            </p>
-            <ul className="mt-4 flex flex-wrap justify-center gap-2">
-              {ROSTER_ROLES.map((role) => (
-                <li
-                  key={role}
-                  className="rounded-lg bg-[#F4F6FB] px-3.5 py-2 text-[15px] text-[#1F2A5C]"
-                >
-                  {role}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          <DoctorGroupSelector />
           <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-2 text-center">
             <p className="text-lg leading-relaxed text-gray-600">
               Whatever your specialty, we’ve got your junior doctors covered.
@@ -303,28 +293,15 @@ export default function JuniorMedicalOfficerRosteringPage() {
               </svg>
               <div className="relative">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80 md:text-xs">
-                  <span className="block sm:inline sm:whitespace-nowrap">
-                    Acute Medical Unit
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="mx-3 hidden text-white/50 sm:inline"
-                  >
-                    |
-                  </span>
-                  <span className="sr-only"> | </span>
-                  <span className="mt-1 block sm:mt-0 sm:inline sm:whitespace-nowrap">
-                    Western Australian Tertiary Hospital
-                  </span>
+                  Tertiary Hospital, Western Australia
                 </p>
                 <h3 className="mt-4 text-balance text-3xl md:text-4xl font-semibold leading-tight tracking-tight">
-                  Supporting junior doctor wellbeing and training
+                  A better rostering experience for doctors in training
                 </h3>
                 <p className="mt-5 text-white/85 leading-relaxed md:text-lg">
-                  Western Australia&apos;s oldest tertiary hospital introduced
-                  RosterLab to automate rostering for registrars in its Acute
-                  Medical Unit, later expanding its use to eight more
-                  departments.
+                  Western Australia&apos;s oldest tertiary hospital uses
+                  RosterLab across ten departments to simplify term rostering
+                  and give junior doctors more input into their rosters.
                 </p>
                 <figure className="mt-7 flex gap-2 sm:gap-4">
                   <PiQuotesFill
@@ -370,7 +347,7 @@ export default function JuniorMedicalOfficerRosteringPage() {
                 <h3 className="text-xl md:text-2xl font-semibold text-[#1F2A5C] leading-snug tracking-tight">
                   {title}
                 </h3>
-                <p className="mt-3 max-w-[31rem] text-base text-gray-600 leading-relaxed">
+                <p className="mt-3 text-base text-gray-600 leading-relaxed">
                   {description}
                 </p>
               </Reveal>
@@ -382,7 +359,7 @@ export default function JuniorMedicalOfficerRosteringPage() {
       <section className="bg-white py-16 md:py-28">
         <Container>
           <Reveal as="h2" className={`mx-auto max-w-4xl text-center ${H2}`}>
-            Built for the complexity of JMO rostering
+            Built for the complexity of junior doctor rostering
           </Reveal>
 
           <div className="mx-auto mt-12 max-w-6xl space-y-16 md:mt-20 md:space-y-28">
@@ -489,12 +466,26 @@ export default function JuniorMedicalOfficerRosteringPage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
             <h2 className={H2}>Saving time from your first roster</h2>
-            <p className="text-lg text-gray-600 leading-relaxed">
-              Our implementation specialists help turn your existing rules and
-              working arrangements into a roster setup for your team. We train
-              your roster writers, review the first generated roster with you
-              and discuss how RosterLab fits your current systems.
-            </p>
+            <div>
+              <p className="text-lg text-gray-600 leading-relaxed">
+                Our implementation specialists help turn your existing rules and
+                working arrangements into a roster setup for your team. We train
+                your roster writers, review the first generated roster with you
+                and discuss how RosterLab fits your current systems.
+              </p>
+              <Link
+                href="/book-a-demo"
+                prefetch
+                className="group mt-6 inline-flex items-center gap-2 text-base font-semibold text-[#2563EB] transition hover:text-[#1F2A5C]"
+              >
+                Discuss your rostering setup
+                <PiArrowRightBold
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                />
+                <DemoLinkStatus />
+              </Link>
+            </div>
           </div>
         </Container>
         <svg
@@ -513,7 +504,7 @@ export default function JuniorMedicalOfficerRosteringPage() {
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
             <div>
-              <h2 className={H2}>Frequently Asked Questions</h2>
+              <h2 className={H2}>Frequently asked questions</h2>
               <p className="mt-4 max-w-sm text-lg text-gray-600 leading-relaxed">
                 Common questions about junior doctor rostering
               </p>
@@ -568,7 +559,7 @@ export default function JuniorMedicalOfficerRosteringPage() {
                   analyticsLabel="See how it works"
                   analyticsLocation={LOCATION}
                   analyticsProperties={{
-                    cta_type: "how_it_works",
+                    cta_type: "learn_more",
                     page_name: PAGE_NAME,
                     section: "final_cta",
                   }}

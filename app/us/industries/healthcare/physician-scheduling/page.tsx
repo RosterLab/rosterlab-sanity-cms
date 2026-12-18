@@ -1,3 +1,5 @@
+import DemoLinkStatus from "@/app/industries/healthcare/aged-care/DemoLinkStatus";
+import DoctorGroupSelector from "@/app/industries/healthcare/junior-medical-officer-rostering/DoctorGroupSelector";
 import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
@@ -18,7 +20,7 @@ export const metadata = withHreflang(
   {
     title: "Resident Physician Scheduling Software",
     description:
-      "Build resident and fellow schedules around clinical coverage, supervision, teaching, and duty-hour requirements.",
+      "Build schedules for residents and fellows around rotation changes, clinical coverage, training needs, and duty-hour requirements with RosterLab.",
     alternates: {
       canonical:
         "https://rosterlab.com/us/industries/healthcare/physician-scheduling",
@@ -26,7 +28,7 @@ export const metadata = withHreflang(
     openGraph: {
       title: "Resident Physician Scheduling Software | RosterLab",
       description:
-        "Build resident and fellow schedules around clinical coverage, supervision, teaching, and duty-hour requirements.",
+        "Build schedules for residents and fellows around rotation changes, clinical coverage, training needs, and duty-hour requirements with RosterLab.",
       type: "website",
       url: "https://rosterlab.com/us/industries/healthcare/physician-scheduling",
       images: [
@@ -41,7 +43,7 @@ export const metadata = withHreflang(
       card: "summary_large_image",
       title: "Resident Physician Scheduling Software | RosterLab",
       description:
-        "Build resident and fellow schedules around clinical coverage, supervision, teaching, and duty-hour requirements.",
+        "Build schedules for residents and fellows around rotation changes, clinical coverage, training needs, and duty-hour requirements with RosterLab.",
       images: ["/images/us-images/iStock-1172429075.jpg"],
     },
   },
@@ -55,53 +57,54 @@ const INTERACTIVE_DEMO = "/us/product-tour";
 const CASE_STUDY =
   "/us/newsroom/westernaustralia-oldest-tertiary-hospital-expands-partnership-with-rosterlab";
 
-const ROLES = ["Interns", "Residents", "Chief residents", "Fellows"];
 const BENEFITS = [
   {
-    title: "Draft the entire schedule in minutes",
+    title: "Spend less time scheduling each rotation",
     description:
-      "Spend less time building schedules for each rotation. RosterLab generates a complete draft in minutes, ready for your team to review.",
+      "Generate a complete schedule for each incoming group in minutes. Carry your scheduling rules forward as residents and fellows rotate.",
   },
   {
-    title: "Support safer working patterns",
+    title: "Support safer work patterns",
     description:
-      "Automatically apply duty-hour limits and rest requirements, including recovery after night shifts, to help manage fatigue and meet program requirements.",
+      "Apply each program’s duty-hour limits and rules for consecutive shifts. Schedule recovery time after night shifts to help manage fatigue.",
   },
   {
-    title: "Make room for life outside work",
+    title: "Share demanding duties fairly",
     description:
-      "Distribute nights, weekends, and holidays fairly across the team, accounting for each physician’s contracted hours and approved leave.",
+      "Balance nights, weekends, long shifts, and call among eligible physicians, accounting for contracted hours and approved leave.",
   },
   {
-    title: "Protect time for training and exams",
+    title: "Make room for clinical development",
     description:
-      "Schedule teaching sessions, study time, and exam dates for residents and fellows while maintaining clinical coverage across shifts.",
+      "Plan specialty rotations, operating room and clinic time, teaching sessions, and study leave while maintaining clinical coverage.",
   },
 ];
+
 const CAPABILITIES = [
   {
-    title: "Balance skill mix and supervision across shifts",
+    title: "Match clinical duties to the right physicians",
     description:
-      "RosterLab generates schedules around your staffing requirements, ensuring residents and fellows have appropriate supervision and each shift has the right mix of skills and experience.",
+      "Interns, residents, and fellows have different responsibilities, from routine inpatient care to managing admissions and taking call.",
     detail:
-      "Your scheduling rules carry forward from one rotation to the next, making it easier to plan for each new cohort.",
+      "Specify who can cover each duty and what experience and supervision each shift requires. RosterLab’s AI applies these rules when building your department’s schedule.",
     link: {
       label: "Explore AI scheduling",
       href: "/us/solutions/ai-staff-schedule-maker",
     },
   },
   {
-    title: "Manage staff requests in one place",
+    title: "Manage staff requests and changes in one place",
     description:
-      "Residents and fellows can submit shift preferences and leave requests directly through the mobile app. RosterLab weighs these requests against coverage needs and program requirements.",
+      "Residents and fellows can submit shift preferences and time-off requests through the mobile app. RosterLab considers these requests when building the schedule.",
     detail:
-      "Manage leave approvals, shift swaps, and open shifts in one place—without the email back-and-forth.",
+      "Once you publish the schedule, physicians can view their shifts, request swaps, pick up eligible open shifts, and get notified of changes.",
     link: {
       label: "Explore the staff mobile app",
       href: "/us/solutions/staff-scheduling-mobile-app",
     },
   },
 ];
+
 const COMPARISON: ComparisonRow[] = [
   {
     task: "Duty-hour and rest checks",
@@ -110,33 +113,45 @@ const COMPARISON: ComparisonRow[] = [
   },
   {
     task: "Balancing training and clinical duties",
-    manual: "Making time for training can leave gaps in clinical coverage",
+    manual: "Fitting in training can leave gaps in clinical coverage",
     rosterlab:
-      "Training and coverage requirements built into the schedule from the outset",
+      "Training and clinical coverage considered together when building the schedule",
   },
   {
-    task: "Handling absences",
-    manual: "Covering one absence can disrupt several other assignments",
-    rosterlab: "Affected shifts reoptimized with minimal disruption",
+    task: "Managing leave and absences",
+    manual: "Finding coverage can require changes to several other assignments",
+    rosterlab:
+      "Affected duties rescheduled with minimal disruption to the rest of the team",
   },
 ];
 
 const FAQ_ITEMS = [
   {
-    question: "How do we set up schedules for each new rotation?",
+    question: "How does RosterLab handle new rotations?",
     answer:
-      "You can set scheduling periods to match your department’s rotation dates. RosterLab automatically applies the relevant rules to incoming residents and fellows based on their role and contracted hours, so you don’t have to configure them individually each rotation.",
+      "Set scheduling periods to match your program’s rotation dates. As each new group arrives, RosterLab carries forward your scheduling rules and applies them to incoming physicians based on their roles, hours, and availability.",
   },
   {
     question:
-      "Can we schedule residents and fellows across multiple departments?",
+      "Can we create separate schedules for interns, residents, and fellows?",
     answer:
-      'Yes. RosterLab accounts for each specialty’s shift patterns and staffing requirements. Workforce managers can view schedules across the hospital while each department manages its own schedule.<p class="mt-3"><a class="font-medium text-blue-700 underline underline-offset-4" href="/us/enterprise">Explore enterprise scheduling →</a></p>',
+      "Yes. Each group can have its own schedule, shift patterns, and rules. For example, you can plan inpatient coverage for interns and residents while accounting for subspecialty clinics, call, and protected training time for fellows.",
   },
   {
-    question: "How can we plan around training and exams?",
+    question:
+      "Can we schedule residents and fellows across departments and specialties?",
     answer:
-      "Residents and fellows can request time off for training sessions and exams through the mobile app. RosterLab can accommodate consecutive days off around exam dates and balances the rest of the schedule to ensure educational requirements are met while maintaining departmental coverage.",
+      'Yes. RosterLab accounts for each department’s staffing needs, shift patterns, and work arrangements. Workforce managers can view schedules across the hospital while each department manages its own schedule.<p class="mt-3"><a class="font-medium text-blue-700 underline underline-offset-4" href="/us/enterprise">Explore enterprise scheduling →</a></p>',
+  },
+  {
+    question: "Can RosterLab help maintain continuity of care?",
+    answer:
+      "Yes. RosterLab can keep residents and fellows with the same clinical teams throughout a rotation. You can also group related duties, such as admitting patients and joining follow-up rounds, into blocks.",
+  },
+  {
+    question: "How does RosterLab manage night shift coverage?",
+    answer:
+      "RosterLab distributes night shifts based on each physician’s eligibility, hours, time off, and recovery requirements. You can also set rules to pair interns with senior residents when overnight supervision is required.",
   },
   {
     question: "Can we apply ACGME duty-hour requirements?",
@@ -144,21 +159,12 @@ const FAQ_ITEMS = [
       "Yes. Our implementation team helps you set up scheduling rules for your program’s duty-hour limits, required rest periods, and supervision needs, including applicable ACGME requirements.",
   },
   {
-    question: "What happens when a resident or fellow calls in sick?",
+    question: "How does RosterLab account for training requirements?",
     answer:
-      'If a physician calls in sick or their availability changes, RosterLab can <a class="font-medium text-blue-700 underline underline-offset-4" href="/us/feature/staff-rescheduling">reschedule</a> the affected part of the schedule while keeping other assignments in place. Your team can review the proposed changes, make any necessary adjustments and republish the schedule.',
-  },
-  {
-    question: "Can RosterLab integrate with our payroll and HR systems?",
-    answer:
-      "RosterLab offers enterprise integrations and API access. Our team reviews your existing payroll, HR, and workforce management systems to determine the appropriate integration and export options for your organization.",
-  },
-  {
-    question: "How can scheduling help us retain residents and fellows?",
-    answer:
-      "Fair and predictable schedules can make a meaningful difference to physicians’ well-being and job satisfaction. With RosterLab, hospitals can better accommodate part-time work and personal commitments while planning for clinical coverage. This helps create a working environment where residents and fellows want to stay.",
+      "RosterLab can protect time for orientation, teaching sessions, simulation training, study leave, and exams. Programs can also set targets for clinical experience, such as time in the operating room or specialty clinics.",
   },
 ];
+
 const H2 =
   "text-balance text-3xl md:text-[2.75rem] font-semibold text-[#1F2A5C] leading-tight tracking-tight";
 
@@ -167,13 +173,14 @@ export default function PhysicianSchedulingPage() {
     <SiteLayout>
       <IndustryHero
         imageBelowCtasOnMobile
-        descriptionClassName="w-full text-pretty lg:max-w-full lg:text-balance"
+        fluidContainer
+        descriptionClassName="w-full text-balance lg:max-w-full"
         title={
-          <span className="block text-balance lg:max-xl:text-4xl">
-            Stress-free scheduling for residents and fellows
+          <span className="block lg:max-w-[32rem] text-balance lg:max-xl:text-4xl">
+            Simplify resident and fellow scheduling every rotation
           </span>
         }
-        description="Simplify physician scheduling with AI that handles complex shift patterns, clinical coverage, and duty-hour limits."
+        description="Generate physician schedules with AI that balances clinical coverage, complex shift patterns, training&nbsp;needs, and duty-hour limits."
         analyticsLocation={LOCATION}
         primaryCta={{
           href: "/us/book-a-demo",
@@ -211,36 +218,20 @@ export default function PhysicianSchedulingPage() {
         <Container>
           <div className="mx-auto max-w-2xl text-center">
             <Reveal as="h2" className={H2}>
-              Build schedules that help physicians thrive
+              Build schedules that help residents and fellows thrive
             </Reveal>
             <Reveal
               as="p"
               delay={0.12}
-              className="mx-auto mt-6 max-w-[33rem] text-pretty text-lg leading-relaxed text-gray-600 sm:text-balance"
+              className="mt-6 text-balance text-lg leading-relaxed text-gray-600"
             >
               RosterLab creates fairer, safer schedules that support the
-              well-being and training needs of your physicians.
+              well-being and training needs of your interns, residents, and
+              fellows.
             </Reveal>
           </div>
 
-          <Reveal
-            delay={0.24}
-            className="mx-auto mt-10 max-w-4xl rounded-2xl bg-white px-5 py-6 text-center sm:px-8"
-          >
-            <p className="font-medium text-[#1F2A5C]">
-              Designed for scheduling:
-            </p>
-            <ul className="mt-4 flex flex-wrap justify-center gap-2">
-              {ROLES.map((role) => (
-                <li
-                  key={role}
-                  className="rounded-lg bg-[#F4F6FB] px-3.5 py-2 text-[15px] text-[#1F2A5C]"
-                >
-                  {role}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          <DoctorGroupSelector isUS />
           <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-2 text-center">
             <p className="text-lg leading-relaxed text-gray-600">
               Whatever your specialty, we’ve got your team covered.
@@ -304,28 +295,16 @@ export default function PhysicianSchedulingPage() {
               </svg>
               <div className="relative">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80 md:text-xs">
-                  <span className="block sm:inline sm:whitespace-nowrap">
-                    Acute Medical Unit
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="mx-3 hidden text-white/50 sm:inline"
-                  >
-                    |
-                  </span>
-                  <span className="sr-only"> | </span>
-                  <span className="mt-1 block sm:mt-0 sm:inline sm:whitespace-nowrap">
-                    Western Australian Tertiary Hospital
-                  </span>
+                  Tertiary Hospital, Western Australia
                 </p>
                 <h3 className="mt-4 text-balance text-3xl md:text-4xl font-semibold leading-tight tracking-tight">
-                  Supporting junior doctor well-being and training
+                  A better scheduling experience for physicians in training
                 </h3>
                 <p className="mt-5 text-white/85 leading-relaxed md:text-lg">
-                  Western Australia&apos;s oldest tertiary hospital introduced
-                  RosterLab to automate scheduling for physicians in training in
-                  its Acute Medical Unit, later expanding its use to eight more
-                  departments.
+                  Western Australia&apos;s oldest tertiary hospital uses
+                  RosterLab across ten departments to simplify rotation
+                  scheduling and give physicians in training more input into
+                  their schedules.
                 </p>
                 <figure className="mt-7 flex gap-2 sm:gap-4">
                   <PiQuotesFill
@@ -371,7 +350,7 @@ export default function PhysicianSchedulingPage() {
                 <h3 className="text-xl md:text-2xl font-semibold text-[#1F2A5C] leading-snug tracking-tight">
                   {title}
                 </h3>
-                <p className="mt-3 max-w-[31rem] text-base text-gray-600 leading-relaxed">
+                <p className="mt-3 text-base text-gray-600 leading-relaxed">
                   {description}
                 </p>
               </Reveal>
@@ -490,12 +469,26 @@ export default function PhysicianSchedulingPage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
             <h2 className={H2}>Saving time from your first schedule</h2>
-            <p className="text-lg text-gray-600 leading-relaxed">
-              Our implementation specialists help turn your existing rules and
-              working arrangements into a scheduling setup for your team. We
-              train your schedulers, review the first generated schedule with
-              you and discuss how RosterLab fits your current systems.
-            </p>
+            <div>
+              <p className="text-lg text-gray-600 leading-relaxed">
+                Our implementation specialists help turn your existing rules and
+                working arrangements into a scheduling setup for your team. We
+                train your schedulers, review the first generated schedule with
+                you and discuss how RosterLab fits your current systems.
+              </p>
+              <Link
+                href="/us/book-a-demo"
+                prefetch
+                className="group mt-6 inline-flex items-center gap-2 text-base font-semibold text-[#2563EB] transition hover:text-[#1F2A5C]"
+              >
+                Discuss your scheduling setup
+                <PiArrowRightBold
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                />
+                <DemoLinkStatus />
+              </Link>
+            </div>
           </div>
         </Container>
         <svg
@@ -514,7 +507,7 @@ export default function PhysicianSchedulingPage() {
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
             <div>
-              <h2 className={H2}>Frequently Asked Questions</h2>
+              <h2 className={H2}>Frequently asked questions</h2>
               <p className="mt-4 max-w-sm text-lg text-gray-600 leading-relaxed">
                 Common questions about scheduling residents and fellows
               </p>
@@ -569,7 +562,7 @@ export default function PhysicianSchedulingPage() {
                   analyticsLabel="See how it works"
                   analyticsLocation={LOCATION}
                   analyticsProperties={{
-                    cta_type: "how_it_works",
+                    cta_type: "learn_more",
                     page_name: PAGE_NAME,
                     section: "final_cta",
                   }}
