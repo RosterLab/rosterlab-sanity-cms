@@ -93,7 +93,8 @@ async function generateSitemap() {
 
   // Dynamically find all pages
   const appDir = join(process.cwd(), "app");
-  const staticRoutes = findPages(appDir);
+  // Good Shift Energy serves HTML through a route handler.
+  const staticRoutes = [...findPages(appDir), "/good-shift-energy"];
   const publicUSRoutes = new Set(findPages(join(appDir, "us"), "/us"));
 
   // Sort routes for consistency

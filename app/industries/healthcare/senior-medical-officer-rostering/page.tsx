@@ -30,7 +30,7 @@ export const metadata = withHreflang(
       description: DESCRIPTION,
       type: "website",
       url: `https://rosterlab.com${PATH}`,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630 }],
+      images: [{ url: OG_IMAGE, width: 724, height: 483 }],
     },
     twitter: {
       card: "summary_large_image",
@@ -81,16 +81,13 @@ const BENEFITS = [
 const CAPABILITIES: {
   title: string;
   description: string;
-  draftReview?: string;
   link: { label: string; href: string };
   image: { src: string; alt: string } | null;
 }[] = [
   {
     title: "Coordinate consultants’ clinical responsibilities",
     description:
-      "Plan ward cover and on-call duties around consultants’ clinics and theatre lists. RosterLab assigns consultants based on the expertise and senior cover each shift needs.",
-    draftReview:
-      "Any breaches of your working hours or rest rules are automatically flagged in the draft roster, ready for your rostering lead to review before publishing.",
+      "Plan ward cover and on-call duties around consultants’ regular clinics and procedure lists. RosterLab accounts for the specialist expertise needed for each assignment, as well as recovery requirements following overnight call.",
     link: {
       label: "Explore AI rostering",
       href: "/solutions/ai-roster-generator",
@@ -103,10 +100,10 @@ const CAPABILITIES: {
   {
     title: "Respect how your doctors prefer to work",
     description:
-      "Senior doctors have a say in how their working week is structured. Using RosterLab’s mobile app, they can easily share their availability, indicate preferred shifts and request time off, with as many requests accommodated wherever coverage and fairness rules allow.",
+      "Senior doctors can submit their availability, preferred working days and leave requests directly through the RosterLab app. Our AI works within their recorded availability, accommodating as many preferences as staffing and fairness rules allow. Your roster lead always retains final approval.",
     link: {
       label: "Explore the staff mobile app",
-      href: "/solutions/staff-roster-mobile-app?utm_source=chatgpt.com",
+      href: "/solutions/staff-roster-mobile-app",
     },
     image: {
       src: "/images/industries/senior-doctor-work-preferences.webp",
@@ -140,38 +137,44 @@ const FAQ_ITEMS = [
     question:
       "How does RosterLab handle SMOs working across public and private sectors?",
     answer:
-      "A consultant might work three days a week at a public hospital and run a private clinic on another day. Save their regular working days and recurring unavailability once, and those patterns carry over to the next roster cycle. RosterLab uses them alongside the consultant’s contracted hours and shift preferences when allocating duties. You only need to update the pattern when their regular commitments change.",
+      "A consultant might work three days at a public hospital and run a private clinic on another. RosterLab can accommodate these recurring working patterns, with the AI allocating duties according to each doctor's contracted hours, availability and shift preferences.",
   },
   {
     question:
       "How can we ensure duties are distributed fairly across our senior doctors?",
-    answer:
-      "Fairness can mean different numbers of evenings, weekends or on-call shifts for doctors with different contracted hours. RosterLab lets you distribute duties in proportion to each doctor’s full-time equivalent (FTE) and review individual allocations to see how the workload has been shared.",
+    answer: `<p>Fairness doesn't necessarily mean everyone works the same number of on-call shifts, weekends or public holidays. RosterLab lets you distribute duties in proportion to each doctor's FTE and review individual shift counts, making it easier to assess how the workload has been shared.</p>
+      <p class="mt-3"><a class="font-medium text-blue-700 underline underline-offset-4" href="/case-studies/auckland-tertiary-hospital-improves-fairness-for-on-call-roster">See how an Auckland tertiary hospital improved fairness across its on-call roster →</a></p>`,
+  },
+  {
+    question: "Can we roster on-call duties alongside clinics and ward work?",
+    answer: `<p>Yes. On-call duties can be rostered alongside regular clinical shifts or scheduled separately on weekends and days off. You can create different on-call duties with specific skill requirements and set rules for on-call frequency, spacing between duties and required rest periods afterwards.</p>
+      <p class="mt-3">Learn more about <a class="font-medium text-blue-700 underline underline-offset-4" href="/type/on-call-roster">on-call rostering with RosterLab</a>.</p>`,
   },
   {
     question:
       "Can RosterLab account for subspecialty skills and consultant supervision requirements?",
     answer:
-      "Different clinical sessions may require particular areas of expertise, while some services need a consultant available to supervise junior doctors. You can define these requirements so the AI considers both specialist expertise and senior cover when generating the roster.",
+      "Yes. Whether a procedure list requires a consultant with paediatric anaesthesia experience or a clinical team needs senior medical cover for its trainees, these requirements can be built into the roster. Allocations take into account each doctor's configured skills and the supervision required.",
   },
   {
-    question: "Can we roster on-call duties alongside clinics and ward work?",
-    answer: `<p>Yes. On-call duties can be paired with regular clinical shifts or rostered separately on weekends and days off. You can set rules for how frequently consultants are on call, the spacing between on-call duties and how much time they have to rest afterwards.</p>
-      <p class="mt-3">Learn more about <a class="font-medium text-blue-700 underline underline-offset-4" href="/type/on-call-roster">on-call rostering with RosterLab</a>.</p>`,
+    question: "Can RosterLab accommodate our employment agreement rules?",
+    answer:
+      "Yes. RosterLab allows you to configure rules around contracted hours, rest periods and limits on consecutive duties to reflect your department's employment agreements. Potential breaches are flagged in the draft roster for your roster lead to review before publishing.",
   },
   {
     question: "Can we view consultant and junior doctor rosters together?",
     answer:
-      "Yes. Consultants and junior doctors can have their own rosters, each with its own staffing requirements and rules. RosterLab’s Department View brings these rosters together, making it easier to see who is working across the department and where senior cover is in place.",
+      "Yes. Consultants and junior doctors can have their own rosters, each with its own staffing requirements and rules. RosterLab's Department View brings these rosters together, making it easier to see who is working across the department and where senior cover is in place.",
   },
   {
     question:
-      "What happens if we don’t have enough doctors to meet our coverage requirements?",
-    answer: `RosterLab highlights gaps in clinical cover, helping you identify where additional staffing or adjustments to your roster may be needed. You can also use <a class="font-medium text-blue-700 underline underline-offset-4" href="/feature/ai-staff-rostering-assistant">Otto, our AI rostering assistant</a>, to explore different staffing scenarios before finalising your roster.`,
+      "How does RosterLab handle leave requests and changes to a consultant’s roster?",
+    answer: `Senior doctors can request leave and shift swaps through the RosterLab app, with roster leads able to track requests and manage leave approvals in one place. If a consultant calls in sick or becomes unavailable, RosterLab’s <a class="font-medium text-blue-700 underline underline-offset-4" href="/feature/re-rostering">re-rostering</a> functionality helps find suitable cover while minimising disruption to other doctors’ schedules.`,
   },
   {
-    question: "How does RosterLab handle changes to a consultant’s roster?",
-    answer: `If a consultant calls in sick or their leave arrangements change, RosterLab’s <a class="font-medium text-blue-700 underline underline-offset-4" href="/feature/re-rostering">re-rostering</a> feature helps you find suitable cover while minimising changes to other doctors’ schedules. You can review and adjust the proposed allocations before publishing.`,
+    question:
+      "What happens if we don't have enough doctors to meet our coverage requirements?",
+    answer: `RosterLab highlights gaps in clinical cover, helping you identify where additional staffing or adjustments to your roster may be needed. You can also use <a class="font-medium text-blue-700 underline underline-offset-4" href="/feature/ai-staff-rostering-assistant">Otto, our AI rostering assistant</a>, to explore different staffing scenarios before finalising your roster.`,
   },
 ];
 
@@ -223,6 +226,7 @@ export default function SeniorMedicalOfficerRosteringPage() {
 
       <TrustedByDualRow
         singleRow
+        healthcareOnly
         centerHeadingOnMobile
         headingClassName="text-xl md:text-2xl text-[#1F2A5C]"
         logoColor="#1F2A5C"
@@ -240,8 +244,10 @@ export default function SeniorMedicalOfficerRosteringPage() {
               delay={0.12}
               className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-gray-600"
             >
-              RosterLab creates flexible, personalised schedules that support a
-              better work-life balance for your senior doctors.
+              RosterLab plans around your doctors’ clinical, professional and
+              personal commitments, while giving your department control over
+              staffing requirements, on-call allocation and final roster
+              approval.
             </Reveal>
           </div>
 
@@ -356,10 +362,11 @@ export default function SeniorMedicalOfficerRosteringPage() {
                     <blockquote className="text-lg italic text-white/90 leading-relaxed">
                       “It’s not just about saving hours. It&apos;s about
                       confidence in the roster, about fairness, and about giving
-                      senior clinicians time back for patient care.”
+                      senior clinicians time back for patient care - not
+                      spreadsheets.”
                     </blockquote>
                     <figcaption className="mt-3 text-[11px] font-medium uppercase tracking-[0.16em] text-white/60 md:text-xs">
-                      — Emergency physician
+                      — Emergency physician, Sydney, Australia
                     </figcaption>
                   </div>
                 </figure>
@@ -431,11 +438,6 @@ export default function SeniorMedicalOfficerRosteringPage() {
                   <p className="mt-4 text-lg text-gray-600 leading-relaxed">
                     {c.description}
                   </p>
-                  {c.draftReview && (
-                    <p className="mt-4 text-lg leading-relaxed text-gray-600">
-                      {c.draftReview}
-                    </p>
-                  )}
                   <Button
                     href={c.link.href}
                     className="group mt-6 gap-2 bg-transparent px-0 py-0 text-base font-semibold text-[#1F2A5C] hover:bg-transparent hover:text-[#3B7FE8]"
