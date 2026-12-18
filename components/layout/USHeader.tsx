@@ -72,7 +72,7 @@ export const usNavItems = [
         link: "/us/industries/healthcare/nurse-scheduling",
       },
       {
-        title: "Resident Physician",
+        title: "Residents & Fellows",
         link: "/us/industries/healthcare/physician-scheduling",
       },
       {

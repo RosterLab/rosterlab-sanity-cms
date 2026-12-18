@@ -354,7 +354,7 @@ export default function Header({
           link: "/industries/healthcare/nurse-rostering",
         },
         {
-          title: "Junior Doctors",
+          title: "Junior Doctor",
           link: "/industries/healthcare/junior-medical-officer-rostering",
         },
         {
