@@ -13,52 +13,51 @@ import RosterComparison, {
   type ComparisonRow,
 } from "@/app/industries/healthcare/nurse-rostering/RosterComparison";
 import { PiArrowRightBold } from "react-icons/pi";
+import MedicineSpecialties from "./MedicineSpecialties";
 
 const HOW_IT_WORKS = "how-it-works";
 const CASE_STUDY =
-  "/us/newsroom/hospital-in-perth-partners-with-rosterlab-for-smarter-schedules";
+  "/us/newsroom/westernaustralia-oldest-tertiary-hospital-expands-partnership-with-rosterlab?utm_source=chatgpt.com";
 
 /* ---------------------------------------------------------------- content */
 
-const SERVICES = [
-  "General Medical Wards",
-  "Acute Medical and Assessment Units",
-  "General Medicine Outpatient Clinics",
-];
-
 const getBenefits = (isUS: boolean) => [
   {
-    title: "Give clinicians time back",
+    title: isUS
+      ? "Less to juggle when building schedules"
+      : "Less to juggle when building rosters",
     description: isUS
-      ? "Preparing the schedule shouldn’t take hours away from clinical work. RosterLab automates schedule generation, reducing the administrative burden on your team."
-      : "Preparing the roster shouldn’t take hours away from clinical work. RosterLab automates roster generation, reducing the administrative burden on your team.",
+      ? "Generate complete medical schedules in minutes, with your department’s clinical requirements and scheduling rules applied automatically."
+      : "Generate complete medical rosters in minutes, with your department’s clinical requirements and rostering rules applied automatically.",
   },
   {
-    title: "Support continuity of care",
-    description:
-      "Keep doctors working in familiar medical teams so they can follow their patients’ progress and maintain continuity between handovers.",
+    title: "Balance workloads across the team",
+    description: isUS
+      ? "Share inpatient rotations and after-hours responsibilities fairly across physicians, with adequate recovery time between shifts to help manage fatigue."
+      : "Share ward rotations and after-hours responsibilities fairly across doctors, with adequate recovery time between shifts to help manage fatigue.",
   },
   {
     title: isUS
-      ? "The right clinical coverage, day and night"
-      : "The right clinical cover, day and night",
+      ? "Fewer conflicts, more reliable coverage"
+      : "Fewer conflicts, more reliable cover",
     description: isUS
-      ? "Plan for the right skill mix and level of senior supervision across inpatient rounds, admitting shifts and overnight coverage."
-      : "Plan for the right skill mix and level of senior supervision across ward rounds, admitting shifts and overnight cover.",
+      ? "Coordinate inpatient duties, outpatient clinics, and procedure sessions within the same schedule, minimizing scheduling conflicts and helping maintain coverage across your department."
+      : "Coordinate ward duties, outpatient clinics and procedure lists within the same roster, minimising scheduling conflicts and helping maintain cover across your department.",
   },
   {
-    title: "Fairer workloads across the team",
-    description:
-      "Distribute long days, nights, weekends and on-call shifts fairly, with adequate rest built into doctors’ working patterns.",
+    title: "Support continuity of care",
+    description: isUS
+      ? "Keep physicians assigned to consistent teams over consecutive days, giving them more opportunity to follow their patients’ progress from admission to discharge."
+      : "Keep doctors assigned to consistent teams over consecutive days, giving them more opportunity to follow their patients’ progress from admission to discharge.",
   },
 ];
 
 const getCapabilities = (isUS: boolean) => [
   {
-    title: "Generate rosters around your team structure",
+    title: "Match clinical duties to the right expertise",
     description: isUS
-      ? "Whether your doctors work in dedicated inpatient teams or rotate through admitting duties, RosterLab’s AI accounts for team allocations, physician roles, shift patterns and individual work arrangements when generating the schedule."
-      : "Whether your doctors work in dedicated ward teams or rotate through admitting duties, RosterLab’s AI accounts for team allocations, medical grades, shift patterns and individual working arrangements when generating the roster.",
+      ? "Build schedules that reflect the different clinical responsibilities within your department. Specify where subspecialty expertise or procedural competencies are needed and which shifts require senior coverage or supervision. RosterLab’s AI generates the schedule around these requirements and each physician’s established work arrangements."
+      : "Build rosters that reflect the different clinical responsibilities within your department. Specify where subspecialty expertise or procedural competencies are needed and which shifts require senior cover or supervision. RosterLab’s AI generates the roster around these requirements and each doctor’s established working arrangements.",
     link: {
       label: isUS ? "Explore AI scheduling" : "Explore AI rostering",
       href: "/solutions/ai-roster-generator",
@@ -69,8 +68,8 @@ const getCapabilities = (isUS: boolean) => [
       ? "Maintain coverage when plans change"
       : "Maintain cover when plans change",
     description: isUS
-      ? "When a doctor calls in sick or takes unexpected time off, RosterLab can reoptimize the affected part of the schedule, accounting for clinical coverage and rest requirements while keeping other assignments in place."
-      : "When a doctor calls in sick or takes unexpected leave, RosterLab can re-optimise the affected part of the roster, accounting for clinical cover and rest requirements while keeping other assignments in place.",
+      ? "When a physician calls in sick or takes unexpected time off, RosterLab can identify who is available and qualified to provide coverage. Reoptimize the affected part of the schedule within your existing staffing and rest rules, keeping changes to other assignments to a minimum."
+      : "When a doctor calls in sick or takes unexpected leave, RosterLab can identify who is available and qualified to provide cover. Re-optimise the affected part of the roster within your existing staffing and rest rules, keeping changes to other allocations to a minimum.",
     link: {
       label: isUS ? "Explore rescheduling" : "Explore re-rostering",
       href: "/feature/re-rostering",
@@ -80,21 +79,22 @@ const getCapabilities = (isUS: boolean) => [
 
 const getComparison = (isUS: boolean): ComparisonRow[] => [
   {
-    task: "Creating allocations",
-    manual: isUS
-      ? "Schedulers fill shifts one by one and check each rule by hand."
-      : "Roster writers fill shifts one by one and check each rule by hand.",
-    rosterlab:
-      "AI allocates shifts around staffing needs, rules and staff requests.",
+    task: isUS ? "Creating assignments" : "Creating allocations",
+    manual: "Assignments made one by one, with each rule checked by hand.",
+    rosterlab: isUS
+      ? "AI generates the entire schedule around clinical requirements and individual work arrangements."
+      : "AI generates the entire roster around clinical requirements and individual working arrangements.",
   },
   {
-    task: "Balancing competing requirements",
+    task: isUS
+      ? "Scheduling inpatient units and clinics"
+      : "Scheduling wards and clinics",
     manual: isUS
-      ? "Schedulers weigh competing requirements one decision at a time."
-      : "Roster writers weigh competing requirements one decision at a time.",
+      ? "Conflicts between inpatient duties, clinics, and procedure sessions need to be resolved manually."
+      : "Clashes between ward duties, clinics and procedure lists need to be resolved manually.",
     rosterlab: isUS
-      ? "Team continuity, clinical coverage and staff preferences are balanced across the entire schedule."
-      : "Team continuity, clinical cover and staff preferences are balanced across the entire roster.",
+      ? "Clinical assignments optimized together to minimize scheduling conflicts."
+      : "Clinical allocations optimised together to minimise scheduling conflicts.",
   },
   {
     task: isUS ? "Schedule compliance" : "Roster compliance",
@@ -102,60 +102,67 @@ const getComparison = (isUS: boolean): ComparisonRow[] => [
       ? "Rest requirements and work rules can be overlooked."
       : "Rest requirements and employment agreement rules can be overlooked.",
     rosterlab: isUS
-      ? "RosterLab applies configured rules automatically during schedule generation."
-      : "RosterLab applies configured rules automatically during roster generation.",
+      ? "Scheduling rules applied automatically during schedule generation."
+      : "Rostering rules applied automatically during roster generation.",
   },
 ];
 
-const getFaqItems = (demoPath: string, isUS: boolean) => [
+const getFaqItems = (
+  demoPath: string,
+  mobileAppPath: string,
+  isUS: boolean,
+) => [
   {
     question: isUS
-      ? "Can RosterLab accommodate attending physicians who work across General Medicine and other specialties?"
-      : "Can RosterLab accommodate consultants who work across General Medicine and other specialties?",
+      ? "Can RosterLab schedule physicians who work across multiple specialties or hospital sites?"
+      : "Can RosterLab roster doctors who work across multiple specialties or hospital sites?",
     answer: isUS
-      ? "RosterLab takes attending physicians’ availability, regular clinics and other fixed clinical commitments into account when generating the schedule. It can then allocate inpatient coverage and on-call duties around these commitments, helping prevent scheduling conflicts."
-      : "RosterLab takes consultants’ availability, regular clinics and other fixed clinical commitments into account when generating the roster. It can then allocate ward cover and on-call duties around these commitments, helping prevent scheduling conflicts.",
+      ? "Yes. RosterLab can generate a shared schedule for physicians who work across services or sites, helping prevent scheduling conflicts and meet work-hour and rest requirements. Departments can also maintain separate schedules, with physicians able to view their published shifts across locations in one schedule."
+      : "Yes. RosterLab can generate a shared roster for doctors who work across services or sites, helping prevent scheduling clashes and meet working-hour and rest requirements. Departments can also maintain separate rosters, with doctors able to view their published shifts across locations in one schedule.",
   },
   {
     question: isUS
-      ? "How does RosterLab handle scheduling for interns and residents?"
-      : "How does RosterLab handle rostering for interns, RMOs and registrars?",
+      ? "Can we set different staffing requirements for each inpatient unit or service?"
+      : "Can we set different staffing requirements for each ward or service?",
     answer: isUS
-      ? "Scheduling requirements can vary by role and level of training. RosterLab accounts for shift eligibility, senior supervision and duty-hour limits when generating the schedule and flags any requirements it can’t meet."
-      : "Rostering requirements can vary by role and level of training. RosterLab accounts for shift eligibility, senior supervision and working-hour limits when generating the roster and flags any requirements it can’t meet.",
+      ? "An inpatient unit may need attending and resident coverage, while an endoscopy session requires specific procedural expertise. You can define the staffing, skills, and supervision needed for each activity within the same schedule."
+      : "An inpatient ward may need consultant and registrar cover, while an endoscopy list requires specific procedural expertise. You can define the staffing, skills and supervision needed for each activity within the same roster.",
   },
   {
     question: isUS
-      ? "Can RosterLab schedule physicians in consistent medical teams?"
-      : "Can RosterLab roster doctors in consistent medical teams?",
+      ? "Can physicians submit time-off requests and work preferences?"
+      : "Can doctors submit leave requests and working preferences?",
     answer: isUS
-      ? "Yes. You can schedule physicians in dedicated inpatient teams or across defined blocks of consecutive days. This helps maintain continuity of care while accommodating time off and other clinical commitments."
-      : "Yes. You can roster doctors in dedicated ward teams or across defined blocks of consecutive days. This helps maintain continuity of care while accommodating days off, leave and other clinical commitments.",
+      ? `Yes. Staff submit shift preferences, time-off requests, and availability through the <a href="${mobileAppPath}" class="font-medium text-blue-700 underline">RosterLab app</a>. RosterLab balances requests across the team against coverage and work rules. Managers can review unmet requests before publishing.`
+      : `Yes. Staff submit shift preferences, time-off requests and availability through the <a href="${mobileAppPath}" class="font-medium text-blue-700 underline">RosterLab app</a>. RosterLab balances requests across the team against coverage and employment agreement rules. Managers can review unmet requests before publishing.`,
   },
   {
     question: isUS
-      ? "Can RosterLab account for time off and training requirements?"
-      : "Can RosterLab account for leave and training requirements?",
+      ? "How does RosterLab distribute inpatient rotations and on-call duties fairly?"
+      : "How does RosterLab distribute ward rotations and on-call duties fairly?",
     answer: isUS
-      ? "Yes. You can set approved time off and scheduled training or teaching sessions separately from staff preferences. RosterLab then accounts for these commitments when it generates the schedule."
-      : "Yes. You can set approved leave and scheduled training or teaching sessions separately from staff preferences. RosterLab then accounts for these commitments when it generates the roster.",
+      ? "You can set assignment targets that reflect each physician’s contracted hours and clinical responsibilities. RosterLab tracks how duties are distributed, making it easier to identify workload imbalances before publishing."
+      : "You can set allocation targets that reflect each doctor’s contracted hours and clinical responsibilities. RosterLab tracks how duties are distributed, making it easier to identify workload imbalances before publishing.",
   },
   {
-    question: "What if we don’t have enough staff to cover a shift?",
+    question: isUS
+      ? "Does RosterLab support our work-hour and rest rules?"
+      : "Does RosterLab support our employment agreement rules?",
     answer: isUS
-      ? "RosterLab highlights shifts where it can’t meet staffing or skill requirements, so you can see where you need additional coverage."
-      : "RosterLab highlights shifts where it can’t meet staffing or skill requirements, so you can see where you need additional cover.",
+      ? "Yes. RosterLab allows you to configure rules around contracted hours, rest periods, and limits on consecutive duties to reflect your department’s work requirements. Potential breaches are flagged in the draft schedule for your scheduler to review before publishing."
+      : "Yes. RosterLab allows you to configure rules around contracted hours, rest periods and limits on consecutive duties to reflect your department’s employment agreements. Potential breaches are flagged in the draft roster for your roster lead to review before publishing.",
   },
   {
     question: isUS
       ? "Can we make manual changes to an AI-generated schedule?"
       : "Can we make manual changes to an AI-generated roster?",
-    answer:
-      "Yes. Your team has the final say over every allocation. You can make manual adjustments and see where those changes conflict with your configured rules.",
+    answer: isUS
+      ? "Absolutely. You retain control over the final schedule and can adjust individual assignments as needed. RosterLab flags any resulting rule violations, such as insufficient rest between shifts, for your review."
+      : "Absolutely. You retain control over the final roster and can adjust individual assignments as needed. RosterLab flags any resulting rule violations, such as insufficient rest between shifts, for your review.",
   },
   {
-    question: "Can we keep our existing payroll and workforce systems?",
-    answer: `RosterLab offers enterprise integrations and API access. We’ll review your payroll, HR and reporting workflows with you to confirm the supported connections, export options and setup your team needs. <a href="${demoPath}" class="font-medium text-blue-700 underline">Discuss your systems with our team</a>.`,
+    question: "Does RosterLab integrate with our existing systems?",
+    answer: `RosterLab offers enterprise integrations and API access. We’ll review your existing HR, payroll and reporting workflows to confirm the supported connections, export options and setup your team needs. <a href="${demoPath}" class="font-medium text-blue-700 underline">Discuss your systems with our team →</a>`,
   },
 ];
 
@@ -179,12 +186,12 @@ export default function GeneralMedicinePage({
   const marketPath = (path: string) =>
     isUS ? (getUSPath(path) ?? path) : path;
   const demoPath = marketPath("/book-a-demo");
+  const tourPath = marketPath("/staff-rostering-interactive-demo");
+  const mobileAppPath = marketPath("/solutions/staff-roster-mobile-app");
   const location = isUS
-    ? "US Industry Page General Medicine Scheduling"
-    : "Industry Page General Medicine Rostering";
-  const pageName = isUS
-    ? "General Medicine Scheduling"
-    : "General Medicine Rostering";
+    ? "US Industry Page Medicine Scheduling"
+    : "Industry Page Medicine Rostering";
+  const pageName = isUS ? "Medicine Scheduling" : "Medicine Rostering";
 
   return (
     <SiteLayout>
@@ -193,15 +200,15 @@ export default function GeneralMedicinePage({
         descriptionClassName="text-pretty lg:max-w-[34rem]"
         title={
           <span className="block text-balance">
-            {isUS ? "Build schedules that keep" : "Build rosters that keep"}{" "}
-            <br className="hidden xl:block" />
-            your department covered
+            {isUS
+              ? "AI scheduling for general and internal medicine"
+              : "AI rostering for general and internal medicine"}
           </span>
         }
         description={
           isUS
-            ? "AI scheduling software for General Medicine departments. Coordinate inpatient and acute medical teams, distribute shifts fairly and spend less time building schedules."
-            : "AI rostering software for General Medicine departments. Coordinate inpatient and acute medical teams, distribute shifts fairly and reduce roster admin."
+            ? "Build medical schedules in minutes that balance inpatient coverage, clinical sessions, and on-call duties."
+            : "Build medical rosters in minutes that balance ward cover, clinical sessions and on-call duties."
         }
         analyticsLocation={location}
         primaryCta={{
@@ -214,8 +221,8 @@ export default function GeneralMedicinePage({
           },
         }}
         secondaryCta={{
-          href: marketPath("/staff-rostering-interactive-demo"),
-          label: "Take a tour",
+          href: tourPath,
+          label: "See how it works",
           analyticsProperties: {
             cta_type: "product_tour",
             page_name: pageName,
@@ -242,48 +249,37 @@ export default function GeneralMedicinePage({
         <Container>
           <div className="mx-auto max-w-4xl text-center">
             <Reveal as="h2" className={H2}>
-              Caring for today&apos;s patients.
-              <br />
-              Planning for tomorrow&apos;s admissions.
-            </Reveal>
-            <Reveal
-              as="p"
-              delay={0.12}
-              className="mt-6 text-lg text-gray-600 leading-relaxed"
-            >
               {isUS
-                ? "RosterLab helps you build General Medicine schedules that support continuity on inpatient units while maintaining coverage for acute admissions and after-hours care."
-                : "RosterLab helps you build general medicine rosters that support continuity on the wards while maintaining coverage for acute admissions and after-hours care."}
+                ? "Keep inpatient units covered and clinics running smoothly"
+                : "Keep wards covered and clinics running smoothly"}
             </Reveal>
           </div>
 
-          <Reveal
-            delay={0.24}
-            className="mx-auto mt-10 max-w-4xl rounded-2xl bg-white px-5 py-6 text-center sm:px-8"
-          >
-            <p className="font-medium text-[#1F2A5C]">
-              {isUS
-                ? "Designed for scheduling across:"
-                : "Designed for rostering across:"}
-            </p>
-            <ul className="mt-4 flex flex-wrap justify-center gap-2">
-              {SERVICES.map((s) => (
-                <li
-                  key={s}
-                  className="rounded-lg bg-[#F4F6FB] px-3.5 py-2 text-[15px] text-[#1F2A5C]"
-                >
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          <MedicineSpecialties isUS={isUS} />
         </Container>
       </section>
 
-      <section className="py-16 md:py-24">
+      <section className="bg-white py-16 md:py-24">
         <Container>
-          <article className="mx-auto grid max-w-6xl grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,5fr)]">
-            <div className="relative hidden overflow-hidden rounded-[1.25rem] bg-[#F4F6FB] md:rounded-[1.75rem] lg:block">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2 md:gap-y-14">
+            {getBenefits(isUS).map(({ title, description }, i) => (
+              <Reveal key={title} delay={(i % 2) * 0.12}>
+                <h3 className="text-xl md:text-2xl font-semibold text-[#1F2A5C] leading-snug tracking-tight">
+                  {title}
+                </h3>
+                <p className="mt-3 text-base text-gray-600 leading-relaxed">
+                  {description}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-[#F4F6FB] py-16 md:py-24">
+        <Container>
+          <article className="mx-auto grid max-w-6xl grid-cols-1 gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,2fr)]">
+            <div className="relative hidden overflow-hidden rounded-[1.25rem] bg-[#F4F6FB] md:rounded-[1.75rem] lg:order-last lg:block">
               <Image
                 src="/images/industries/general-medicine-case-study-clinician.webp"
                 alt="Clinician in navy scrubs walking along a hospital corridor"
@@ -313,19 +309,7 @@ export default function GeneralMedicinePage({
               </svg>
               <div className="relative lg:pr-16">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80 md:text-xs">
-                  <span className="block sm:inline sm:whitespace-nowrap">
-                    Acute Medical Unit
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="mx-3 hidden text-white/50 sm:inline"
-                  >
-                    |
-                  </span>
-                  <span className="sr-only"> | </span>
-                  <span className="mt-1 block sm:mt-0 sm:inline sm:whitespace-nowrap">
-                    Western Australian Tertiary Hospital
-                  </span>
+                  Western Australian Tertiary Hospital
                 </p>
                 <h3 className="mt-4 text-3xl md:text-4xl font-semibold leading-tight tracking-tight">
                   {isUS
@@ -335,8 +319,8 @@ export default function GeneralMedicinePage({
                 </h3>
                 <p className="mt-5 text-pretty text-white/85 leading-relaxed md:text-lg lg:-mr-12">
                   {isUS
-                    ? "Western Australia's oldest tertiary hospital introduced RosterLab to automate scheduling for its Acute Medical Unit, replacing hours of manual planning with AI that accommodates complex shift patterns and team hierarchies."
-                    : "Western Australia's oldest tertiary hospital introduced RosterLab to automate its Acute Medical Unit rosters, replacing hours of manual planning with AI that accommodates complex shift patterns and team hierarchies."}
+                    ? "The hospital’s Acute Medical Unit saves hours of manual schedule planning with RosterLab. Today, the platform supports AI-powered scheduling across 10 departments, including Cardiology and Gastroenterology."
+                    : "The hospital’s Acute Medical Unit saves hours of manual roster planning with RosterLab. Today, the platform supports AI-powered rostering across 10 departments, including Cardiology and Gastroenterology."}
                 </p>
                 <Link
                   href={CASE_STUDY}
@@ -354,29 +338,12 @@ export default function GeneralMedicinePage({
         </Container>
       </section>
 
-      <section className="bg-[#F4F6FB] py-16 md:py-24">
-        <Container>
-          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2 md:gap-y-14">
-            {getBenefits(isUS).map(({ title, description }, i) => (
-              <Reveal key={title} delay={(i % 2) * 0.12}>
-                <h3 className="text-xl md:text-2xl font-semibold text-[#1F2A5C] leading-snug tracking-tight">
-                  {title}
-                </h3>
-                <p className="mt-3 text-base text-gray-600 leading-relaxed">
-                  {description}
-                </p>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
       <section className="bg-white py-16 md:py-28">
         <Container>
           <Reveal as="h2" className={`mx-auto max-w-4xl text-center ${H2}`}>
             {isUS
-              ? "Built for the complexity of General Medicine scheduling"
-              : "Built for the complexity of General Medicine rostering"}
+              ? "Built for the complexity of medical scheduling"
+              : "Built for the complexity of medical rostering"}
           </Reveal>
 
           <div className="mx-auto mt-12 max-w-6xl space-y-16 md:mt-20 md:space-y-28">
@@ -416,7 +383,7 @@ export default function GeneralMedicinePage({
                 </Reveal>
                 <div
                   aria-hidden="true"
-                  className={`aspect-[4/3] rounded-2xl bg-[#F4F6FB] ring-1 ring-[#1F2A5C]/5 ${
+                  className={`aspect-[4/3] rounded-2xl bg-[#3B7FE8] ${
                     i % 2 === 1 ? "md:order-first" : ""
                   }`}
                 />
@@ -443,16 +410,14 @@ export default function GeneralMedicinePage({
               className="mt-6 text-lg text-gray-600 leading-relaxed"
             >
               {isUS
-                ? "Assigning a doctor to one shift can affect their contracted hours, rest requirements and other clinical commitments. RosterLab works through those dependencies across the entire schedule, making it easier to resolve competing requirements."
-                : "Assigning a doctor to one shift can affect their contracted hours, rest requirements and other clinical commitments. RosterLab works through those dependencies across the entire roster, making it easier to resolve competing requirements."}
+                ? "One shift change can affect someone’s rest, contracted hours, or availability the next day. RosterLab’s optimization works through these connected requirements across the schedule, helping you find a workable balance without checking every combination by hand."
+                : "One shift change can affect someone’s rest, contracted hours or availability tomorrow. RosterLab’s optimisation works through these connected requirements across the roster, helping you find a workable balance without checking every combination by hand."}
             </Reveal>
           </div>
 
           <div className="mx-auto mt-14 max-w-6xl">
             <h3 className="mb-6 text-center text-xl md:text-2xl font-semibold text-[#1F2A5C] leading-tight tracking-tight">
-              {isUS
-                ? "Manual scheduling and RosterLab compared"
-                : "Manual rostering and RosterLab compared"}
+              Manual planning and RosterLab compared
             </h3>
             <RosterComparison
               rows={getComparison(isUS)}
@@ -524,11 +489,11 @@ export default function GeneralMedicinePage({
               <h2 className={H2}>Frequently Asked Questions</h2>
               <p className="mt-4 max-w-sm text-lg text-gray-600 leading-relaxed">
                 {isUS
-                  ? "Common questions about scheduling for General Medicine departments"
-                  : "Common questions about rostering for General Medicine departments"}
+                  ? "Common questions about general and internal medicine scheduling"
+                  : "Common questions about general and internal medicine rostering"}
               </p>
             </div>
-            <EnterpriseFAQ items={getFaqItems(demoPath, isUS)} />
+            <EnterpriseFAQ items={getFaqItems(demoPath, mobileAppPath, isUS)} />
           </div>
         </Container>
       </section>
@@ -554,8 +519,8 @@ export default function GeneralMedicinePage({
               </h2>
               <p className="mx-auto mt-5 max-w-2xl text-lg md:text-xl text-[#053B3D]/90">
                 {isUS
-                  ? "Bring your existing schedule and the requirements that make it difficult to build. We'll show you how RosterLab can help you plan it."
-                  : "Bring your existing roster and the requirements that make it difficult to build. We'll show you how RosterLab can help you plan it."}
+                  ? "Bring your existing medical schedule and the requirements that make it difficult to build. We’ll show you how RosterLab can help."
+                  : "Bring your existing medical roster and the requirements that make it difficult to build. We’ll show you how RosterLab can help."}
               </p>
               <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
                 <Button
@@ -570,6 +535,20 @@ export default function GeneralMedicinePage({
                   }}
                 >
                   Book a demo
+                </Button>
+                <Button
+                  href={tourPath}
+                  variant="outline"
+                  className="rounded-md border-[#053B3D] px-7 py-3.5 text-base font-semibold text-[#053B3D] hover:bg-white/30"
+                  analyticsLabel="See how it works"
+                  analyticsLocation={location}
+                  analyticsProperties={{
+                    cta_type: "product_tour",
+                    page_name: pageName,
+                    section: "final_cta",
+                  }}
+                >
+                  See how it works
                 </Button>
               </div>
             </div>

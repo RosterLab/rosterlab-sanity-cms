@@ -1,18 +1,18 @@
 import { getUSPath, withHreflang } from "@/components/seo/HreflangTags";
 
-const TITLE = "General Medicine Rostering Software | RosterLab";
+const TITLE = "General and internal medicine rostering software | RosterLab";
 const DESCRIPTION =
-  "AI-powered General Medicine rostering software. Coordinate medical teams, maintain clinical cover and generate fair, compliant rosters with less admin.";
+  "Simplify rostering for general and internal medicine with RosterLab. Coordinate ward rotations, specialist clinics and on-call duties with fairer workloads.";
 const PATH = "/industries/healthcare/general-medicine-rostering";
 const OG_IMAGE = "/images/og-images/IndustryHealthcare.png";
 
 export function getMedicineMetadata(isUS = false) {
   const path = isUS ? getUSPath(PATH)! : PATH;
   const title = isUS
-    ? "General Medicine Scheduling Software | RosterLab"
+    ? "General & internal medicine scheduling software | RosterLab"
     : TITLE;
   const description = isUS
-    ? "AI-powered General Medicine scheduling software. Coordinate medical teams, maintain clinical coverage and generate fair, compliant schedules with less admin."
+    ? "Simplify scheduling for general and internal medicine with RosterLab. Plan inpatient rotations, specialty clinics and on-call duties with fairer workloads."
     : DESCRIPTION;
 
   return withHreflang(
