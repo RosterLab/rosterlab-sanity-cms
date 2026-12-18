@@ -32,8 +32,8 @@ export const metadata = withHreflang(
       images: [
         {
           url: "/images/us-images/smo-scheduling.jpg",
-          width: 1200,
-          height: 630,
+          width: 724,
+          height: 483,
         },
       ],
     },
@@ -75,7 +75,7 @@ const BENEFITS = [
   {
     title: "A fairer share of on-call duties",
     description:
-      "Share on-call, weekend, and holiday duties more equitably across your senior medical team. Review how those duties are distributed each schedule period.",
+      "Share on-call, weekend, and holiday duties more equitably across your senior medical team. Review how those duties are distributed each schedule cycle.",
   },
   {
     title: "Protect time for wider professional duties",
@@ -88,27 +88,43 @@ const CAPABILITIES: {
   title: string;
   description: string;
   link: { label: string; href: string };
-  image: { src: string; alt: string } | null;
+  image: { src: string; alt: string; caption?: React.ReactNode } | null;
 }[] = [
   {
     title: "Coordinate attending physicians’ clinical responsibilities",
     description:
-      "Plan inpatient coverage and on-call duties around physicians’ regular clinics and procedure schedules. RosterLab brings those assignments together in one schedule, matching physicians to the expertise and level of attending coverage your department needs.",
+      "Plan inpatient coverage and on-call duties around attending physicians’ regular clinics and procedure schedules. RosterLab accounts for the specialist expertise needed for each assignment, as well as recovery requirements following overnight call.",
     link: {
       label: "Explore AI scheduling",
       href: "/us/solutions/ai-staff-schedule-maker",
     },
-    image: null,
+    image: {
+      src: "/images/industries/senior-doctor-clinical-responsibilities.webp",
+      alt: "Gastroenterology attendings assigned to clinics, endoscopy lists, ward call and gastroenterology call",
+      caption: (
+        <>
+          <strong className="text-[clamp(14px,4cqw,24px)]">
+            Gastroenterology attendings
+          </strong>
+          <span className="text-[clamp(12px,3.2cqw,18px)] text-blue-50">
+            Draft flagged at 51 hours (48-hour limit)
+          </span>
+        </>
+      ),
+    },
   },
   {
     title: "Respect how your doctors prefer to work",
     description:
-      "Attending physicians have a say in how their workweek is structured. Using RosterLab’s mobile app, they can easily share their availability, indicate preferred shifts, and request time off, with as many requests accommodated wherever coverage and fairness rules allow.",
+      "Attending physicians can submit their availability, preferred workdays, and time-off requests directly through the RosterLab app. Our AI works within their recorded availability, accommodating as many preferences as staffing and fairness rules allow. Your scheduling lead always retains final approval.",
     link: {
       label: "Explore the staff mobile app",
       href: "/us/solutions/staff-scheduling-mobile-app",
     },
-    image: null,
+    image: {
+      src: "/images/industries/allied-health/us-staff-preferences-v1.webp",
+      alt: "RosterLab schedule preferences on desktop and shift requests in the mobile app",
+    },
   },
 ];
 
@@ -136,42 +152,47 @@ const COMPARISON: ComparisonRow[] = [
 const FAQ_ITEMS = [
   {
     question:
-      "How does RosterLab handle physicians working across multiple facilities?",
+      "How does RosterLab handle attending physicians working across multiple facilities?",
     answer:
-      "An attending physician might spend three days at a hospital and see patients in private practice on another. RosterLab can accommodate these recurring working patterns, with the AI allocating duties according to each physician’s contracted hours, availability and shift preferences.",
+      "An attending physician might work three days at a hospital and see patients in private practice on another. RosterLab can accommodate these recurring working patterns, with the AI allocating duties according to each physician's contracted hours, availability and shift preferences.",
   },
   {
     question:
       "How can we ensure duties are distributed fairly across our attending physicians?",
-    answer:
-      "Fairness can mean different numbers of evenings, weekends or on-call shifts for doctors with different contracted hours. RosterLab lets you distribute duties in proportion to each physician’s full-time equivalent (FTE) and review individual allocations to see how the workload has been shared.",
+    answer: `<p>Fairness doesn't necessarily mean everyone works the same number of on-call shifts, weekends, or holidays. RosterLab lets you distribute duties in proportion to each physician's FTE and review individual shift counts, making it easier to assess how the workload has been shared.</p>
+      <p class="mt-3"><a class="font-medium text-blue-700 underline underline-offset-4" href="/us/case-studies/auckland-tertiary-hospital-improves-fairness-for-on-call-schedule">See how an Auckland tertiary hospital improved fairness across its on-call schedule →</a></p>`,
+  },
+  {
+    question:
+      "Can we schedule on-call duties alongside clinics and inpatient work?",
+    answer: `<p>Yes. On-call duties can be scheduled alongside regular clinical shifts or scheduled separately on weekends and days off. You can create different on-call duties with specific skill requirements and set rules for on-call frequency, spacing between duties and required rest periods afterward.</p>
+      <p class="mt-3">Learn more about <a class="font-medium text-blue-700 underline underline-offset-4" href="/us/type/on-call-scheduling">on-call scheduling with RosterLab</a>.</p>`,
   },
   {
     question:
       "Can RosterLab account for subspecialty skills and attending supervision requirements?",
     answer:
-      "Different clinical sessions may require particular areas of expertise, while some services need an attending available to supervise residents. You can define these requirements so the AI considers both specialist expertise and attending coverage when generating the schedule.",
+      "Yes. Whether a procedure schedule requires an attending physician with pediatric anesthesia experience or a clinical team needs attending coverage for its residents, these requirements can be built into the schedule. Assignments take into account each physician's configured skills and the supervision required.",
   },
   {
-    question:
-      "Can we schedule on-call duties alongside clinics and inpatient work?",
-    answer: `<p>Yes. On-call duties can be paired with regular clinical shifts or rostered separately on weekends and days off. You can set rules for how frequently physicians are on call, the spacing between on-call duties and how much time they have to rest afterward.</p>
-      <p class="mt-3">Learn more about <a class="font-medium text-blue-700 underline underline-offset-4" href="/us/type/on-call-scheduling">on-call scheduling with RosterLab</a>.</p>`,
+    question: "Can RosterLab accommodate our employment agreement rules?",
+    answer:
+      "Yes. RosterLab allows you to configure rules around contracted hours, rest periods, and limits on consecutive duties to reflect your department's employment agreements. Potential breaches are flagged in the draft schedule for your scheduling lead to review before publishing.",
   },
   {
     question: "Can we view attending and resident schedules together?",
     answer:
-      "Yes. Attending physicians and residents can have their own schedules, each with its own staffing requirements and rules. RosterLab’s Department View brings these schedules together, making it easier to see who is working across the department and where attending coverage is in place.",
+      "Yes. Attending physicians and residents can have their own schedules, each with its own staffing requirements and rules. RosterLab's Department View brings these schedules together, making it easier to see who is working across the department and where attending coverage is in place.",
   },
   {
     question:
-      "What happens if we don’t have enough doctors to meet our coverage requirements?",
+      "How does RosterLab handle time-off requests and changes to an attending physician’s schedule?",
+    answer: `Attending physicians can request time off and shift trades through the RosterLab app, with scheduling leads able to track requests and manage time-off approvals in one place. If an attending physician calls in sick or becomes unavailable, RosterLab’s <a class="font-medium text-blue-700 underline underline-offset-4" href="/us/feature/staff-rescheduling">rescheduling</a> functionality helps find suitable coverage while minimizing disruption to other physicians’ schedules.`,
+  },
+  {
+    question:
+      "What happens if we don't have enough doctors to meet our coverage requirements?",
     answer: `RosterLab highlights gaps in clinical coverage, helping you identify where additional staffing or adjustments to your schedule may be needed. You can also use <a class="font-medium text-blue-700 underline underline-offset-4" href="/us/feature/ai-staff-scheduling-assistant">Otto, our AI scheduling assistant</a>, to explore different staffing scenarios before finalizing your schedule.`,
-  },
-  {
-    question:
-      "How does RosterLab handle changes to an attending physician’s schedule?",
-    answer: `If an attending physician calls in sick or their time-off plans change, RosterLab’s <a class="font-medium text-blue-700 underline underline-offset-4" href="/us/feature/staff-rescheduling">rescheduling</a> feature helps you find suitable coverage while minimizing changes to other physicians’ schedules. You can review and adjust the proposed assignments before publishing.`,
   },
 ];
 
@@ -218,6 +239,7 @@ export default function AttendingPhysicianSchedulingPage() {
 
       <TrustedByDualRow
         singleRow
+        healthcareOnly
         centerHeadingOnMobile
         headingClassName="text-xl md:text-2xl text-[#1F2A5C]"
         logoColor="#1F2A5C"
@@ -235,8 +257,10 @@ export default function AttendingPhysicianSchedulingPage() {
               delay={0.12}
               className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-gray-600"
             >
-              RosterLab creates flexible, personalized schedules that support a
-              better work-life balance for your attending physicians.
+              RosterLab plans around your physicians’ clinical, professional,
+              and personal commitments, while giving your department control
+              over staffing requirements, on-call assignments, and final
+              schedule approval.
             </Reveal>
           </div>
 
@@ -258,6 +282,22 @@ export default function AttendingPhysicianSchedulingPage() {
               ))}
             </ul>
           </Reveal>
+          <div className="mx-auto mt-6 flex max-w-3xl flex-col items-center gap-2 text-center">
+            <p className="text-lg leading-relaxed text-gray-600">
+              Whatever your specialty, we’ve got your attending physicians
+              covered.
+            </p>
+            <Link
+              href="/us/industries/healthcare-scheduling"
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800 focus-visible:text-blue-800"
+            >
+              Explore healthcare specialties
+              <PiArrowRightBold
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5"
+              />
+            </Link>
+          </div>
         </Container>
       </section>
 
@@ -323,10 +363,9 @@ export default function AttendingPhysicianSchedulingPage() {
                   <Mint>80 hours saved</Mint> on the first 13-week schedule
                 </h3>
                 <p className="mt-5 max-w-2xl text-white/85 leading-relaxed md:text-lg">
-                  A Sydney tertiary hospital cut schedule preparation time from
-                  120 to 40 hours, balancing part-time arrangements,
-                  cross-hospital commitments, and 24/7 attending coverage for
-                  over 60 physicians.
+                  A Sydney emergency department used RosterLab to plan 24/7
+                  coverage for more than 60 attending physicians, saving an
+                  estimated 320 hours a year across four schedule cycles.
                 </p>
                 <figure className="mt-7 flex gap-4">
                   <PiQuotesFill
@@ -337,23 +376,36 @@ export default function AttendingPhysicianSchedulingPage() {
                     <blockquote className="text-lg italic text-white/90 leading-relaxed">
                       “It’s not just about saving hours. It&apos;s about
                       confidence in the roster, about fairness, and about giving
-                      senior clinicians time back for patient care.”
+                      senior clinicians time back for patient care - not
+                      spreadsheets.”
                     </blockquote>
                     <figcaption className="mt-3 text-[11px] font-medium uppercase tracking-[0.16em] text-white/60 md:text-xs">
-                      — Emergency physician
+                      — Emergency physician, Sydney, Australia
                     </figcaption>
                   </div>
                 </figure>
-                <Link
-                  href={CASE_STUDY}
-                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1F2A5C] transition hover:bg-[#03F9BE] md:text-base"
-                >
-                  Read the story
-                  <PiArrowRightBold
-                    aria-hidden="true"
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                  />
-                </Link>
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                  <Link
+                    href={CASE_STUDY}
+                    className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1F2A5C] transition hover:bg-[#03F9BE] md:text-base"
+                  >
+                    Read the case study
+                    <PiArrowRightBold
+                      aria-hidden="true"
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                  <Link
+                    href="/us/tools/savings-calculator"
+                    className="group inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#03F9BE] focus-visible:text-[#03F9BE] md:text-base"
+                  >
+                    Estimate your savings
+                    <PiArrowRightBold
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                </div>
               </div>
             </div>
           </article>
@@ -420,18 +472,27 @@ export default function AttendingPhysicianSchedulingPage() {
                 </Reveal>
                 <Reveal
                   delay={0.12}
-                  className={`relative aspect-[4/3] overflow-hidden rounded-2xl shadow-sm ring-1 ring-[#1F2A5C]/5 bg-[#F4F6FB] ${
+                  as="figure"
+                  className={`relative flex aspect-[4/3] flex-col overflow-hidden [container-type:inline-size] rounded-2xl shadow-sm ring-1 ring-[#1F2A5C]/5 bg-[#F4F6FB] ${
                     i % 2 === 1 ? "md:order-first" : ""
                   }`}
                 >
+                  {c.image?.caption && (
+                    // Replace the non-US toolbar with a readable example.
+                    <figcaption className="flex h-[24%] shrink-0 flex-col justify-center gap-[1cqw] bg-[#19366F] px-[4cqw] leading-tight text-white">
+                      {c.image.caption}
+                    </figcaption>
+                  )}
                   {c.image && (
-                    <Image
-                      src={c.image.src}
-                      alt={c.image.alt}
-                      fill
-                      sizes="(min-width: 1152px) 690px, (min-width: 768px) 60vw, 100vw"
-                      className="object-contain p-4 sm:p-6"
-                    />
+                    <div className="relative flex-1">
+                      <Image
+                        src={c.image.src}
+                        alt={c.image.alt}
+                        fill
+                        sizes="(min-width: 1152px) 690px, (min-width: 768px) 60vw, 100vw"
+                        className="object-cover object-bottom"
+                      />
+                    </div>
                   )}
                 </Reveal>
               </div>
@@ -494,7 +555,7 @@ export default function AttendingPhysicianSchedulingPage() {
             <p className="text-lg text-gray-600 leading-relaxed">
               Our implementation specialists help turn your existing rules and
               working arrangements into a schedule setup for your team. We train
-              your schedule writers, review the first generated schedule with
+              your scheduling leads, review the first generated schedule with
               you, and discuss how RosterLab fits your current systems.
             </p>
           </div>
@@ -517,7 +578,7 @@ export default function AttendingPhysicianSchedulingPage() {
             <div>
               <h2 className={H2}>Frequently Asked Questions</h2>
               <p className="mt-4 max-w-sm text-lg text-gray-600 leading-relaxed">
-                Common questions about senior doctor scheduling
+                Common questions about attending physician scheduling
               </p>
             </div>
             <EnterpriseFAQ items={FAQ_ITEMS} />

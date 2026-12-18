@@ -11,6 +11,7 @@ import { draftMode } from "next/headers";
 import { validatedToken } from "@/sanity/lib/token";
 import { urlFor } from "@/sanity/lib/client";
 import HealthcareTestimonials from "@/components/sections/HealthcareTestimonials";
+import HealthcareSchedulingTypes from "@/components/sections/HealthcareSchedulingTypes";
 import { withHreflang } from "@/components/seo/HreflangTags";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
@@ -419,6 +420,8 @@ export default async function HealthcarePage() {
           </div>
         </Container>
       </section>
+
+      <HealthcareSchedulingTypes market="global" />
 
       <section
         id="hospital-rostering-workflow"

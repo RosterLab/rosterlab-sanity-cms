@@ -292,13 +292,11 @@ export default function EnterprisePage({ isUS = false }: { isUS?: boolean }) {
     title: t(item.title),
     highlight: t(item.highlight),
     description: t(item.description),
-    image: item.image
-      ? {
-          ...item.image,
-          src: (isUS && US_FEATURE_IMAGES[item.title]) || item.image.src,
-          alt: t(item.image.alt),
-        }
-      : undefined,
+    image: {
+      ...item.image,
+      src: (isUS && US_FEATURE_IMAGES[item.title]) || item.image.src,
+      alt: t(item.image.alt),
+    },
   }));
   const securityFeatures = SECURITY_FEATURES.map((item) => ({
     ...item,

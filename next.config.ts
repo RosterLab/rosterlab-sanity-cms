@@ -199,6 +199,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/good-shift-energy/index.html",
+        destination: "/good-shift-energy",
+        permanent: true,
+      },
+      {
         source: "/us/industries/healthcare/allied-health-rostering",
         destination: "/us/industries/healthcare/allied-health-scheduling",
         permanent: true,

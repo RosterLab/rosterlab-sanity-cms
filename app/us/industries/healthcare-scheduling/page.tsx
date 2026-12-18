@@ -11,6 +11,7 @@ import { groq } from "next-sanity";
 import { draftMode } from "next/headers";
 import { validatedToken } from "@/sanity/lib/token";
 import FAQAccordion from "@/components/ui/FAQAccordion";
+import HealthcareSchedulingTypes from "@/components/sections/HealthcareSchedulingTypes";
 import { withHreflang } from "@/components/seo/HreflangTags";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
@@ -284,6 +285,8 @@ export default async function HealthcarePage() {
           </div>
         </Container>
       </section>
+
+      <HealthcareSchedulingTypes market="us" />
 
       {/* Benefits Section */}
       <section className="py-20 bg-gradient-to-br from-blue-50 via-white to-green-50">
