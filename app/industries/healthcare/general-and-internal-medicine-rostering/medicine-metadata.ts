@@ -3,7 +3,7 @@ import { getUSPath, withHreflang } from "@/components/seo/HreflangTags";
 const TITLE = "General and internal medicine rostering software | RosterLab";
 const DESCRIPTION =
   "Simplify rostering for general and internal medicine with RosterLab. Coordinate ward rotations, specialist clinics and on-call duties with fairer workloads.";
-const PATH = "/industries/healthcare/general-medicine-rostering";
+const PATH = "/industries/healthcare/general-and-internal-medicine-rostering";
 const OG_IMAGE = "/images/og-images/IndustryHealthcare.png";
 
 export function getMedicineMetadata(isUS = false) {

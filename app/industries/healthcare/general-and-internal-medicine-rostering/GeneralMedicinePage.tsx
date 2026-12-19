@@ -16,8 +16,10 @@ import { PiArrowRightBold } from "react-icons/pi";
 import MedicineSpecialties from "./MedicineSpecialties";
 
 const HOW_IT_WORKS = "how-it-works";
-const CASE_STUDY =
-  "/us/newsroom/westernaustralia-oldest-tertiary-hospital-expands-partnership-with-rosterlab?utm_source=chatgpt.com";
+const ORIGINAL_ROLLOUT =
+  "/us/newsroom/hospital-in-perth-partners-with-rosterlab-for-smarter-schedules";
+const EXPANSION_STORY =
+  "/us/newsroom/westernaustralia-oldest-tertiary-hospital-expands-partnership-with-rosterlab";
 
 /* ---------------------------------------------------------------- content */
 
@@ -56,8 +58,15 @@ const getCapabilities = (isUS: boolean) => [
   {
     title: "Match clinical duties to the right expertise",
     description: isUS
-      ? "Build schedules that reflect the different clinical responsibilities within your department. Specify where subspecialty expertise or procedural competencies are needed and which shifts require senior coverage or supervision. RosterLab’s AI generates the schedule around these requirements and each physician’s established work arrangements."
-      : "Build rosters that reflect the different clinical responsibilities within your department. Specify where subspecialty expertise or procedural competencies are needed and which shifts require senior cover or supervision. RosterLab’s AI generates the roster around these requirements and each doctor’s established working arrangements.",
+      ? "Build schedules that reflect the different clinical responsibilities within your department. Specify where subspecialty expertise or procedural competencies are needed and which shifts require senior coverage or supervision."
+      : "Build rosters that reflect the different clinical responsibilities within your department. Specify where subspecialty expertise or procedural competencies are needed and which shifts require senior cover or supervision.",
+    secondParagraph: isUS
+      ? "RosterLab’s AI generates the schedule around these requirements and each physician’s established work arrangements."
+      : "RosterLab’s AI generates the roster around these requirements and each doctor’s established working arrangements.",
+    image: {
+      src: "/images/industries/medicine/cardiology-skills-and-demands.webp",
+      alt: "RosterLab cardiology roster with skill requirements for cath lab, electrophysiology and coronary care shifts",
+    },
     link: {
       label: isUS ? "Explore AI scheduling" : "Explore AI rostering",
       href: "/solutions/ai-roster-generator",
@@ -68,8 +77,12 @@ const getCapabilities = (isUS: boolean) => [
       ? "Maintain coverage when plans change"
       : "Maintain cover when plans change",
     description: isUS
-      ? "When a physician calls in sick or takes unexpected time off, RosterLab can identify who is available and qualified to provide coverage. Reoptimize the affected part of the schedule within your existing staffing and rest rules, keeping changes to other assignments to a minimum."
-      : "When a doctor calls in sick or takes unexpected leave, RosterLab can identify who is available and qualified to provide cover. Re-optimise the affected part of the roster within your existing staffing and rest rules, keeping changes to other allocations to a minimum.",
+      ? "When a physician calls in sick or takes unexpected time off, RosterLab helps you find someone who’s available and qualified to cover. Reoptimize the affected shifts while respecting your staffing and rest rules and keeping changes elsewhere in the schedule to a minimum."
+      : "When a doctor calls in sick or takes unexpected leave, RosterLab helps you find someone who’s available and qualified to cover. Re-optimise the affected shifts while respecting your staffing and rest rules and keeping changes elsewhere in the roster to a minimum.",
+    image: {
+      src: "/images/industries/medicine/roster-regeneration.webp",
+      alt: "RosterLab regeneration controls for selecting dates, shifts, skills and staff to reschedule",
+    },
     link: {
       label: isUS ? "Explore rescheduling" : "Explore re-rostering",
       href: "/feature/re-rostering",
@@ -161,6 +174,14 @@ const getFaqItems = (
       : "Absolutely. You retain control over the final roster and can adjust individual assignments as needed. RosterLab flags any resulting rule violations, such as insufficient rest between shifts, for your review.",
   },
   {
+    question: isUS
+      ? "What happens if there aren’t enough physicians to cover a shift?"
+      : "What happens if there aren’t enough doctors to cover a shift?",
+    answer: isUS
+      ? "RosterLab highlights unmet staffing or skill requirements for review. Your team can identify gaps in coverage and arrange additional coverage before publishing the schedule."
+      : "RosterLab highlights unmet staffing or skill requirements for review. Your team can identify gaps in cover and arrange additional cover before publishing the roster.",
+  },
+  {
     question: "Does RosterLab integrate with our existing systems?",
     answer: `RosterLab offers enterprise integrations and API access. We’ll review your existing HR, payroll and reporting workflows to confirm the supported connections, export options and setup your team needs. <a href="${demoPath}" class="font-medium text-blue-700 underline">Discuss your systems with our team →</a>`,
   },
@@ -199,16 +220,22 @@ export default function GeneralMedicinePage({
         imageBelowCtasOnMobile
         descriptionClassName="text-pretty lg:max-w-[34rem]"
         title={
-          <span className="block text-balance">
+          <span
+            className={
+              isUS
+                ? "block text-balance xl:max-w-[32rem] xl:pr-4"
+                : "block text-balance"
+            }
+          >
             {isUS
-              ? "AI scheduling for general and internal medicine"
-              : "AI rostering for general and internal medicine"}
+              ? "Staff scheduling for hospital medical departments"
+              : "Rostering for hospital medical departments"}
           </span>
         }
         description={
           isUS
-            ? "Build medical schedules in minutes that balance inpatient coverage, clinical sessions, and on-call duties."
-            : "Build medical rosters in minutes that balance ward cover, clinical sessions and on-call duties."
+            ? "Build AI-powered medical schedules in minutes that balance inpatient coverage, clinical sessions, and on-call duties."
+            : "Build AI-powered medical rosters in minutes that balance ward cover, clinical sessions and on-call duties."
         }
         analyticsLocation={location}
         primaryCta={{
@@ -230,9 +257,9 @@ export default function GeneralMedicinePage({
           },
         }}
         image={{
-          src: "/images/industries/general-medicine-hero.webp",
+          src: "/images/industries/medicine-hospital-consultation-hero.webp",
           alt: "A doctor speaking with a patient in a hospital bed",
-          extendLeft: true,
+          objectPosition: "84% center",
           priority: true,
         }}
       />
@@ -319,19 +346,34 @@ export default function GeneralMedicinePage({
                 </h3>
                 <p className="mt-5 text-pretty text-white/85 leading-relaxed md:text-lg lg:-mr-12">
                   {isUS
-                    ? "The hospital’s Acute Medical Unit saves hours of manual schedule planning with RosterLab. Today, the platform supports AI-powered scheduling across 10 departments, including Cardiology and Gastroenterology."
-                    : "The hospital’s Acute Medical Unit saves hours of manual roster planning with RosterLab. Today, the platform supports AI-powered rostering across 10 departments, including Cardiology and Gastroenterology."}
+                    ? "With RosterLab, the hospital’s Acute Medical Unit can build 13-week schedules in under 30 minutes, saving hours of manual planning."
+                    : "With RosterLab, the hospital’s Acute Medical Unit can build 13-week rosters in under 30 minutes, saving hours of manual planning."}{" "}
+                  {isUS
+                    ? "The platform now supports scheduling across 10 departments, including Cardiology and Gastroenterology."
+                    : "The platform now supports rostering across 10 departments, including Cardiology and Gastroenterology."}
                 </p>
-                <Link
-                  href={CASE_STUDY}
-                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1F2A5C] transition hover:bg-[#03F9BE] md:text-base"
-                >
-                  Read the story
-                  <PiArrowRightBold
-                    aria-hidden="true"
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                  />
-                </Link>
+                <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <Link
+                    href={ORIGINAL_ROLLOUT}
+                    className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1F2A5C] transition hover:bg-[#03F9BE] md:text-base"
+                  >
+                    Read the case study
+                    <PiArrowRightBold
+                      aria-hidden="true"
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                  <Link
+                    href={EXPANSION_STORY}
+                    className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline-offset-4 hover:text-[#03F9BE] hover:underline md:text-base"
+                  >
+                    Read the expansion story
+                    <PiArrowRightBold
+                      aria-hidden="true"
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                </div>
               </div>
             </div>
           </article>
@@ -363,6 +405,11 @@ export default function GeneralMedicinePage({
                   <p className="mt-4 text-lg text-gray-600 leading-relaxed">
                     {c.description}
                   </p>
+                  {c.secondParagraph && (
+                    <p className="mt-4 text-lg text-gray-600 leading-relaxed">
+                      {c.secondParagraph}
+                    </p>
+                  )}
                   <Button
                     href={marketPath(c.link.href)}
                     className="group mt-6 gap-2 bg-transparent px-0 py-0 text-base font-semibold text-[#1F2A5C] hover:bg-transparent hover:text-[#3B7FE8]"
@@ -382,11 +429,22 @@ export default function GeneralMedicinePage({
                   </Button>
                 </Reveal>
                 <div
-                  aria-hidden="true"
-                  className={`aspect-[4/3] rounded-2xl bg-[#3B7FE8] ${
+                  aria-hidden={c.image ? undefined : true}
+                  className={`relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#3B7FE8] ${
                     i % 2 === 1 ? "md:order-first" : ""
                   }`}
-                />
+                >
+                  {c.image && (
+                    <Image
+                      src={c.image.src}
+                      alt={c.image.alt}
+                      fill
+                      sizes="(min-width: 1280px) 653px, (min-width: 1024px) 538px, (min-width: 768px) 404px, calc(100vw - 32px)"
+                      quality={90}
+                      className="object-contain"
+                    />
+                  )}
+                </div>
               </div>
             ))}
           </div>

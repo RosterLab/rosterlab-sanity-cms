@@ -111,6 +111,7 @@ const useOverHero = (enabled: boolean) => {
 };
 
 interface SubMenuItem {
+  staffGroup?: boolean;
   title: string;
   link: string;
   description?: string;
@@ -346,7 +347,7 @@ export default function Header({
         { title: "Radiology", link: "/industries/healthcare/radiology" },
         {
           title: "Medicine",
-          link: "/industries/healthcare/general-medicine-rostering",
+          link: "/industries/healthcare/general-and-internal-medicine-rostering",
         },
         { title: "Aged Care", link: "/industries/healthcare/aged-care" },
         {
@@ -355,18 +356,22 @@ export default function Header({
         },
         {
           title: "Nursing & Midwifery",
+          staffGroup: true,
           link: "/industries/healthcare/nurse-rostering",
         },
         {
           title: "Junior Doctors",
+          staffGroup: true,
           link: "/industries/healthcare/junior-medical-officer-rostering",
         },
         {
           title: "Senior Doctors",
+          staffGroup: true,
           link: "/industries/healthcare/senior-medical-officer-rostering",
         },
         {
           title: "Allied Health",
+          staffGroup: true,
           link: "/industries/healthcare/allied-health-rostering",
         },
       ],
@@ -686,16 +691,19 @@ export default function Header({
                                 Care Areas
                               </h3>
                               <div className="space-y-1">
-                                {item.subItems.slice(1, 6).map((subItem) => (
-                                  <DesktopNavigationLink
-                                    navigate={navigateFromDesktop}
-                                    key={subItem.link}
-                                    href={subItem.link}
-                                    className="block rounded-lg px-3 py-2 font-medium text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:text-blue-700"
-                                  >
-                                    {subItem.title}
-                                  </DesktopNavigationLink>
-                                ))}
+                                {item.subItems
+                                  .slice(1)
+                                  .filter((link) => !link.staffGroup)
+                                  .map((subItem) => (
+                                    <DesktopNavigationLink
+                                      navigate={navigateFromDesktop}
+                                      key={subItem.link}
+                                      href={subItem.link}
+                                      className="block rounded-lg px-3 py-2 font-medium text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:text-blue-700"
+                                    >
+                                      {subItem.title}
+                                    </DesktopNavigationLink>
+                                  ))}
                               </div>
                             </div>
 
@@ -705,16 +713,18 @@ export default function Header({
                                 Staff Groups
                               </h3>
                               <div className="space-y-1">
-                                {item.subItems.slice(6).map((subItem) => (
-                                  <DesktopNavigationLink
-                                    navigate={navigateFromDesktop}
-                                    key={subItem.link}
-                                    href={subItem.link}
-                                    className="block rounded-lg px-3 py-2 font-medium text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:text-blue-700"
-                                  >
-                                    {subItem.title}
-                                  </DesktopNavigationLink>
-                                ))}
+                                {item.subItems
+                                  .filter((link) => link.staffGroup)
+                                  .map((subItem) => (
+                                    <DesktopNavigationLink
+                                      navigate={navigateFromDesktop}
+                                      key={subItem.link}
+                                      href={subItem.link}
+                                      className="block rounded-lg px-3 py-2 font-medium text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:text-blue-700"
+                                    >
+                                      {subItem.title}
+                                    </DesktopNavigationLink>
+                                  ))}
                               </div>
                             </div>
                           </div>
@@ -1246,11 +1256,15 @@ export default function Header({
                             {[
                               {
                                 title: "Care Areas",
-                                links: item.subItems.slice(1, 6),
+                                links: item.subItems
+                                  .slice(1)
+                                  .filter((link) => !link.staffGroup),
                               },
                               {
                                 title: "Staff Groups",
-                                links: item.subItems.slice(6),
+                                links: item.subItems.filter(
+                                  (link) => link.staffGroup,
+                                ),
                               },
                             ].map(({ title, links }) => (
                               <div

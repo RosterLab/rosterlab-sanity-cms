@@ -651,7 +651,7 @@ export default async function HealthcarePage() {
               specialty.
             </p>
             <Link
-              href="/us/industries/healthcare/general-medicine-scheduling"
+              href="/us/industries/healthcare/general-and-internal-medicine-scheduling"
               className="mt-4 inline-block font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900"
             >
               Explore medical scheduling

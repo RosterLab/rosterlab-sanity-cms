@@ -16,7 +16,7 @@ export interface Discipline {
   practitioners?: string;
   details: string[];
   link?: { label: string; href: string };
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; controlsBackground?: string };
 }
 
 export default function SpecialtySelector({
@@ -25,12 +25,14 @@ export default function SpecialtySelector({
   tabLabel,
   location,
   enterpriseHref,
+  imageSizes,
 }: {
   disciplines: Discipline[];
   heading: string;
   tabLabel: string;
   location: string;
   enterpriseHref: string;
+  imageSizes?: string;
 }) {
   const [active, setActive] = useState(0);
   const id = useId();
@@ -111,7 +113,9 @@ export default function SpecialtySelector({
                 src={activeImage.src}
                 alt={activeImage.alt}
                 fill
-                unoptimized
+                unoptimized={!imageSizes}
+                sizes={imageSizes}
+                quality={imageSizes ? 90 : undefined}
                 className="object-contain"
               />
             )}
@@ -119,6 +123,7 @@ export default function SpecialtySelector({
           <div
             className="flex items-center justify-center gap-0.5 px-3 pb-2 pt-1"
             aria-label="Discipline selection controls"
+            style={{ background: activeImage?.controlsBackground }}
           >
             {disciplines.map((discipline, index) => (
               <button

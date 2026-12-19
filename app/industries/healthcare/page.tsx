@@ -644,7 +644,7 @@ export default async function HealthcarePage() {
               specialty.
             </p>
             <Link
-              href="/industries/healthcare/general-medicine-rostering"
+              href="/industries/healthcare/general-and-internal-medicine-rostering"
               className="mt-4 inline-block font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900"
             >
               Explore medical rostering

@@ -7,14 +7,14 @@ export const metadata: Metadata = withHreflang(
   {
     title: "Product Tour - See AI Scheduling in Action",
     description:
-      "Explore RosterLab's product tour and see how AI instantly builds fair, compliant staff schedules. Create schedules for complex teams in minutes, not days.",
+      "Explore RosterLab’s product tour. See how AI builds fair staff schedules in minutes and highlights unmet staffing or skill requirements for review.",
     alternates: {
       canonical: "https://rosterlab.com/us/product-tour",
     },
     openGraph: {
       title: "Product Tour - RosterLab",
       description:
-        "Explore RosterLab's product tour and see how AI instantly builds fair, compliant staff schedules. Create schedules for complex teams in minutes, not days.",
+        "Explore RosterLab’s product tour. See how AI builds fair staff schedules in minutes and highlights unmet staffing or skill requirements for review.",
       type: "website",
       url: "https://rosterlab.com/us/product-tour",
       images: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = withHreflang(
       card: "summary_large_image",
       title: "Product Tour - RosterLab",
       description:
-        "Explore RosterLab's product tour and see how AI instantly builds fair, compliant staff schedules. Create schedules for complex teams in minutes, not days.",
+        "Explore RosterLab’s product tour. See how AI builds fair staff schedules in minutes and highlights unmet staffing or skill requirements for review.",
       images: ["/images/og-images/InteractiveDemo.png"],
     },
   },

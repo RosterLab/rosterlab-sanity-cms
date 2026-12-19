@@ -12,7 +12,7 @@ import {
 import { resourceMetadata } from "../us-resources";
 import { enterpriseMetadata } from "@/app/enterprise/enterprise-metadata";
 import { whyRosterLabMetadata } from "@/app/why-rosterlab/why-rosterlab-metadata";
-import { getMedicineMetadata } from "@/app/industries/healthcare/general-medicine-rostering/medicine-metadata";
+import { getMedicineMetadata } from "@/app/industries/healthcare/general-and-internal-medicine-rostering/medicine-metadata";
 import { ottoMetadata } from "@/app/feature/ai-staff-rostering-assistant/otto-metadata";
 
 // Reading a route's metadata means evaluating the object literal it exports,
