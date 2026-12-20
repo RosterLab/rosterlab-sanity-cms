@@ -77,6 +77,10 @@ const BENEFITS = [
 const CAPABILITIES = [
   {
     title: "Match clinical duties to the right doctors",
+    image: {
+      src: "/images/industries/junior-doctor/general-medicine-rmo-roster.webp",
+      alt: "RosterLab generating a General Medicine RMO roster with rules for registrar cover, acute admissions and intern supervision",
+    },
     description:
       "Interns, residents and registrars have different levels of clinical responsibility, from routine ward care to managing acute admissions and providing on-call cover.",
     detail:
@@ -88,6 +92,10 @@ const CAPABILITIES = [
   },
   {
     title: "Manage staff requests and changes in one place",
+    image: {
+      src: "/images/industries/nursing/staff-preferences-v2.webp",
+      alt: "Staff preferences in RosterLab on desktop, with a junior doctor requesting a shift and accepting an open shift in the mobile app",
+    },
     description:
       "Junior doctors can submit individual preferences and leave requests directly through the mobile app, which RosterLab considers when generating the roster.",
     detail:
@@ -101,22 +109,25 @@ const CAPABILITIES = [
 
 const COMPARISON: ComparisonRow[] = [
   {
-    task: "Working-hours and rest checks",
-    manual: "Time-consuming checks with the risk of missed breaches",
-    rosterlab: "Working-hours limits and rest rules applied automatically",
-  },
-  {
-    task: "Balancing training and clinical duties",
-    manual: "Fitting in training can leave gaps in clinical cover",
-    rosterlab:
-      "Training and clinical coverage considered together during roster generation",
-  },
-  {
-    task: "Managing leave and absences",
+    task: "Managing term changeovers",
     manual:
-      "Finding suitable cover can require changes to several other allocations",
+      "Rebuilding the roster for each new cohort is time-consuming",
     rosterlab:
-      "Affected duties re-rostered with minimal disruption to the wider roster",
+      "Reuses your rules to build the roster around incoming doctors’ hours and availability",
+  },
+  {
+    task: "Arranging night cover",
+    manual:
+      "Supervision requirements checked shift by shift",
+    rosterlab:
+      "Applies grade and supervision requirements automatically on every night shift",
+  },
+  {
+    task: "Protecting training time",
+    manual:
+      "Making room for teaching sessions can leave gaps in clinical cover",
+    rosterlab:
+      "Schedules teaching sessions and clinics alongside clinical duties to maintain cover",
   },
 ];
 
@@ -151,6 +162,11 @@ const FAQ_ITEMS = [
       "RosterLab distributes night shifts fairly, taking into account each doctor’s eligibility, contracted hours, leave and recovery requirements. You can also set rules to pair junior medical officers with senior registrars where overnight supervision is required.",
   },
   {
+    question: "How can I find cover when a junior doctor calls in sick?",
+    answer:
+      "RosterLab identifies doctors who can cover the shift based on their grade, skills and working hours. You can review the proposed changes before republishing the roster to keep disruption to other doctors’ shifts to a minimum.",
+  },
+  {
     question:
       "Can RosterLab accommodate different medical employment agreements?",
     answer:
@@ -179,7 +195,7 @@ export default function JuniorMedicalOfficerRosteringPage() {
             Junior doctor rostering made easier every term
           </span>
         }
-        description="Generate junior medical officer (JMO) rosters with AI that balances clinical coverage, complex shift patterns and training requirements."
+        description="Generate fair junior medical officer (JMO) rosters around changing cohorts, clinical supervision, training commitments and safe working hours."
         analyticsLocation={LOCATION}
         primaryCta={{
           href: "/book-a-demo",
@@ -406,7 +422,15 @@ export default function JuniorMedicalOfficerRosteringPage() {
                     i % 2 === 1 ? "md:order-first" : ""
                   }`}
                 >
-                  <div aria-hidden="true" />
+                  {c.image && (
+                    <Image
+                      src={c.image.src}
+                      alt={c.image.alt}
+                      fill
+                      sizes="(min-width: 1152px) 690px, (min-width: 768px) 60vw, 100vw"
+                      className="object-cover"
+                    />
+                  )}
                 </Reveal>
               </div>
             ))}

@@ -8,7 +8,7 @@ const globalGroups = [
     label: "Interns & residents",
     title: "Intern and resident rostering",
     description:
-      "Manage changing cohorts, workforce allocations and clinical coverage across every term.",
+      "Plan ward cover for each new cohort. Check who can work nights, where supervision is needed and which shifts need leave relief.",
     details: [
       "Term changeovers",
       "Leave and vacancy cover",
@@ -20,7 +20,7 @@ const globalGroups = [
     label: "Registrars",
     title: "Registrar rostering",
     description:
-      "Balance specialty training, clinical responsibilities and on-call commitments within your department.",
+      "Balance on-call and weekend duties around clinics, theatre lists and study leave. Give registrars fair access to training opportunities while maintaining team continuity.",
     details: [
       "Specialty-specific skills",
       "On-call and weekend duties",
@@ -35,7 +35,7 @@ const usGroups = [
     label: "Interns & Residents",
     title: "Intern and resident scheduling",
     description:
-      "Plan clinical coverage as interns and residents rotate between teams, services, and departments.",
+      "Plan inpatient coverage for each incoming cohort. Check who can work nights, where supervision is needed, and which shifts need coverage when someone takes leave.",
     details: [
       "Rotation changes",
       "Leave and vacancy coverage",
@@ -47,7 +47,7 @@ const usGroups = [
     label: "Fellows",
     title: "Fellow scheduling",
     description:
-      "Balance subspecialty training, clinical responsibilities, and call coverage within your department.",
+      "Balance call and weekend shifts around clinic schedules, operating room time, and study leave. Give fellows fair access to training opportunities while maintaining team continuity.",
     details: [
       "Subspecialty skills",
       "Call and weekend duties",

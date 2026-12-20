@@ -83,6 +83,10 @@ const BENEFITS = [
 const CAPABILITIES = [
   {
     title: "Match clinical duties to the right physicians",
+    image: {
+      src: "/images/industries/junior-doctor/resident-scheduling.webp",
+      alt: "RosterLab generating a resident schedule with rules for senior resident coverage, admissions, and intern supervision",
+    },
     description:
       "Interns, residents, and fellows have different responsibilities, from routine inpatient care to managing admissions and taking call.",
     detail:
@@ -94,6 +98,10 @@ const CAPABILITIES = [
   },
   {
     title: "Manage staff requests and changes in one place",
+    image: {
+      src: "/images/industries/nursing/staff-preferences-v2.webp",
+      alt: "Staff preferences in RosterLab on desktop and a resident requesting a shift and accepting an open shift in the mobile app",
+    },
     description:
       "Residents and fellows can submit shift preferences and time-off requests through the mobile app. RosterLab considers these requests when building the schedule.",
     detail:
@@ -107,21 +115,25 @@ const CAPABILITIES = [
 
 const COMPARISON: ComparisonRow[] = [
   {
-    task: "Duty-hour and rest checks",
-    manual: "Time-consuming checks with the risk of missed violations",
-    rosterlab: "Duty-hour limits and rest rules applied automatically",
+    task: "Managing rotation changes",
+    manual:
+      "Rebuilding the schedule for each rotation is time-consuming",
+    rosterlab:
+      "Reuses your rules to build each rotation’s schedule around updated hours and availability",
   },
   {
-    task: "Balancing training and clinical duties",
-    manual: "Fitting in training can leave gaps in clinical coverage",
+    task: "Arranging overnight coverage",
+    manual:
+      "Supervision requirements checked shift by shift",
     rosterlab:
-      "Training and clinical coverage considered together when building the schedule",
+      "Automatically checks each night shift against supervision requirements by training level",
   },
   {
-    task: "Managing leave and absences",
-    manual: "Finding coverage can require changes to several other assignments",
+    task: "Protecting training time",
+    manual:
+      "Making room for teaching sessions can leave gaps in clinical coverage",
     rosterlab:
-      "Affected duties rescheduled with minimal disruption to the rest of the team",
+      "Schedules teaching sessions and clinics alongside clinical duties to maintain coverage",
   },
 ];
 
@@ -154,6 +166,11 @@ const FAQ_ITEMS = [
       "RosterLab distributes night shifts based on each physician’s eligibility, hours, time off, and recovery requirements. You can also set rules to pair interns with senior residents when overnight supervision is required.",
   },
   {
+    question: "How can I find coverage when a resident or fellow calls in sick?",
+    answer:
+      "RosterLab identifies who can cover the shift based on training level, skills, and duty-hour limits. You can review the proposed changes before republishing the schedule to minimize disruption to other physicians’ shifts.",
+  },
+  {
     question: "Can we apply ACGME duty-hour requirements?",
     answer:
       "Yes. Our implementation team helps you set up scheduling rules for your program’s duty-hour limits, required rest periods, and supervision needs, including applicable ACGME requirements.",
@@ -179,7 +196,7 @@ export default function PhysicianSchedulingPage() {
             Simplify resident and fellow scheduling every rotation
           </span>
         }
-        description="Generate physician schedules with AI that balances clinical coverage, complex shift patterns, training&nbsp;needs, and duty-hour limits."
+        description="Generate fair schedules for residents and fellows that account for rotation changes, clinical supervision, training commitments, and duty-hour limits."
         analyticsLocation={LOCATION}
         primaryCta={{
           href: "/us/book-a-demo",
@@ -408,7 +425,13 @@ export default function PhysicianSchedulingPage() {
                     i % 2 === 1 ? "md:order-first" : ""
                   }`}
                 >
-                  <div aria-hidden="true" />
+                  <Image
+                    src={c.image.src}
+                    alt={c.image.alt}
+                    fill
+                    sizes="(min-width: 1152px) 690px, (min-width: 768px) 60vw, 100vw"
+                    className="object-cover"
+                  />
                 </Reveal>
               </div>
             ))}
