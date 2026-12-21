@@ -17,9 +17,9 @@ import MedicineSpecialties from "./MedicineSpecialties";
 
 const HOW_IT_WORKS = "how-it-works";
 const ORIGINAL_ROLLOUT =
-  "/us/newsroom/hospital-in-perth-partners-with-rosterlab-for-smarter-schedules";
+  "/newsroom/hospital-in-perth-partners-with-rosterlab-for-smarter-rosters";
 const EXPANSION_STORY =
-  "/us/newsroom/westernaustralia-oldest-tertiary-hospital-expands-partnership-with-rosterlab";
+  "/newsroom/westernaustralia-oldest-tertiary-hospital-expands-partnership-with-rosterlab";
 
 /* ---------------------------------------------------------------- content */
 
@@ -346,15 +346,15 @@ export default function GeneralMedicinePage({
                 </h3>
                 <p className="mt-5 text-pretty text-white/85 leading-relaxed md:text-lg lg:-mr-12">
                   {isUS
-                    ? "With RosterLab, the hospital’s Acute Medical Unit can build 13-week schedules in under 30 minutes, saving hours of manual planning."
-                    : "With RosterLab, the hospital’s Acute Medical Unit can build 13-week rosters in under 30 minutes, saving hours of manual planning."}{" "}
+                    ? "During the initial rollout in the Acute Medical Unit and Intensive Care Unit, RosterLab generated 13-week schedules in under 30 minutes."
+                    : "During the initial rollout in the Acute Medical Unit and Intensive Care Unit, RosterLab generated 13-week rosters in under 30 minutes."}{" "}
                   {isUS
                     ? "The platform now supports scheduling across 10 departments, including Cardiology and Gastroenterology."
                     : "The platform now supports rostering across 10 departments, including Cardiology and Gastroenterology."}
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <Link
-                    href={ORIGINAL_ROLLOUT}
+                    href={marketPath(ORIGINAL_ROLLOUT)}
                     className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1F2A5C] transition hover:bg-[#03F9BE] md:text-base"
                   >
                     Read the case study
@@ -364,7 +364,7 @@ export default function GeneralMedicinePage({
                     />
                   </Link>
                   <Link
-                    href={EXPANSION_STORY}
+                    href={marketPath(EXPANSION_STORY)}
                     className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline-offset-4 hover:text-[#03F9BE] hover:underline md:text-base"
                   >
                     Read the expansion story
