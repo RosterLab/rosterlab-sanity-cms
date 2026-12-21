@@ -447,11 +447,10 @@ export default function JuniorMedicalOfficerRosteringPage() {
               delay={0.12}
               className="mt-6 text-lg text-gray-600 leading-relaxed"
             >
-              Moving a registrar onto a night shift could leave a clinic
-              uncovered the following morning, interrupt a training session or
-              breach minimum rest requirements. RosterLab considers these
-              dependencies together to find a workable roster while balancing
-              coverage, fairness and individual preferences.
+              Moving a registrar onto a night shift could leave a morning clinic
+              uncovered or disrupt protected training time. RosterLab’s AI
+              considers the impact across the entire roster, balancing clinical
+              cover, rest requirements and fair workloads.
             </Reveal>
           </div>
 

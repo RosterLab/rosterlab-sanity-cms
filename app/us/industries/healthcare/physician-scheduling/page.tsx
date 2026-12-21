@@ -449,11 +449,10 @@ export default function PhysicianSchedulingPage() {
               delay={0.12}
               className="mt-6 text-lg text-gray-600 leading-relaxed"
             >
-              Assigning a resident to overnight call could leave a clinic
-              uncovered the next morning, interrupt a teaching session, or
-              violate duty-hour limits. RosterLab considers these constraints
-              together to build a schedule that balances coverage, fairness, and
-              individual preferences.
+              Assigning a resident to overnight call could leave a morning
+              clinic uncovered or disrupt protected teaching time. RosterLab’s
+              AI considers the impact across the entire schedule, balancing
+              clinical coverage, duty-hour limits, and fair workloads.
             </Reveal>
           </div>
 
