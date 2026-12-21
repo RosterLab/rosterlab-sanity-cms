@@ -20,10 +20,10 @@ const globalGroups = [
     label: "Registrars",
     title: "Registrar rostering",
     description:
-      "Balance on-call and weekend duties around clinics, theatre lists and study leave. Give registrars fair access to training opportunities while maintaining team continuity.",
+      "Balance clinical responsibilities, after-hours cover and specialty training. Account for each registrar’s experience and supervision requirements while sharing demanding shifts fairly.",
     details: [
       "Specialty-specific skills",
-      "On-call and weekend duties",
+      "Night, weekend and on-call duties",
       "Protected training time",
       "Team continuity",
     ],
