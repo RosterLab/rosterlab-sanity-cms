@@ -82,30 +82,30 @@ const BENEFITS = [
 
 const CAPABILITIES = [
   {
-    title: "Plan backup coverage and spot gaps",
+    title: "Match clinical duties to the right physicians",
     image: {
       src: "/images/industries/junior-doctor/resident-scheduling.webp",
       alt: "RosterLab generating a resident schedule with rules for senior resident coverage, admissions, and intern supervision",
     },
     description:
-      "See who’s on leave by week, team, or training level. Specify when backup residents are available and which shifts they can cover.",
+      "RosterLab’s AI builds schedules around each physician’s training level, skills, and supervision needs, from routine inpatient care to admissions and overnight call.",
     detail:
-      "If a resident can cover weekday inpatient shifts but can’t take overnight call, check which nights still need coverage and whether the right supervision is in place before publishing.",
+      "Account for approved time off and backup availability while identifying coverage gaps across departments before schedules are published.",
     link: {
       label: "Explore AI scheduling",
       href: "/us/solutions/ai-staff-schedule-maker",
     },
   },
   {
-    title: "Manage requests and last-minute changes",
+    title: "Give physicians more say in their schedules",
     image: {
       src: "/images/industries/nursing/staff-preferences-v2.webp",
       alt: "Staff preferences in RosterLab on desktop and a resident requesting a shift and accepting an open shift in the mobile app",
     },
     description:
-      "Before a rotation starts, residents and fellows can submit shift preferences and time-off requests through the mobile app.",
+      "Residents and fellows can submit shift preferences and time-off requests in the mobile app. RosterLab considers their preferences when planning clinical coverage around approved time off.",
     detail:
-      "Once the schedule is published, they can request swaps, pick up eligible open shifts, and receive updates on their phones.",
+      "Once the schedule is published, they can view their shifts, request swaps, pick up eligible open shifts, and receive updates on their phones.",
     link: {
       label: "Explore the staff mobile app",
       href: "/us/solutions/staff-scheduling-mobile-app",
@@ -158,6 +158,11 @@ const FAQ_ITEMS = [
     question: "How does RosterLab manage night shift coverage?",
     answer:
       "RosterLab distributes night shifts based on each physician’s eligibility, hours, time off, and recovery requirements. You can also set rules to pair interns with senior residents when overnight supervision is required.",
+  },
+  {
+    question: "How does RosterLab handle planned absences and open shifts?",
+    answer:
+      "RosterLab accounts for approved time off, backup availability, and each resident’s or fellow’s eligibility for specific duties when generating schedules. Program coordinators can review remaining coverage gaps and offer open shifts to eligible residents and fellows.",
   },
   {
     question:

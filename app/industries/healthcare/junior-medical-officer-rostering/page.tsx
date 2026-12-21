@@ -76,30 +76,30 @@ const BENEFITS = [
 
 const CAPABILITIES = [
   {
-    title: "Plan leave relief and spot vacancies",
+    title: "Match clinical duties to the right doctors",
     image: {
       src: "/images/industries/junior-doctor/general-medicine-rmo-roster.webp",
       alt: "RosterLab generating a General Medicine RMO roster with rules for registrar cover, acute admissions and intern supervision",
     },
     description:
-      "See who’s on leave by week, team or grade. Set when relief doctors are available and which duties they can cover.",
+      "RosterLab’s AI builds rosters around each doctor’s experience, skills and supervision requirements, from routine ward care to acute admissions and overnight cover.",
     detail:
-      "If a reliever can cover weekday ward shifts but can’t work nights, check which nights still need cover and whether the right supervision is in place before publishing.",
+      "Account for approved leave and relief doctor availability while identifying staffing gaps across departments before rosters are published.",
     link: {
       label: "Explore AI rostering",
       href: "/solutions/ai-roster-generator",
     },
   },
   {
-    title: "Manage requests and last-minute changes",
+    title: "Give junior doctors more say in their rosters",
     image: {
       src: "/images/industries/nursing/staff-preferences-v2.webp",
       alt: "Staff preferences in RosterLab on desktop, with a junior doctor requesting a shift and accepting an open shift in the mobile app",
     },
     description:
-      "Before the term starts, doctors can submit preferences and leave requests through the mobile app.",
+      "Junior doctors can submit shift preferences and leave requests in the mobile app. RosterLab considers their preferences when planning clinical cover around approved leave.",
     detail:
-      "Once the roster is published, they can request swaps, pick up eligible open shifts and receive updates on their phones.",
+      "Once the roster is published, doctors can view their shifts, request swaps, pick up eligible open shifts and receive updates on their phones.",
     link: {
       label: "Explore the staff mobile app",
       href: "/solutions/staff-roster-mobile-app",
@@ -153,6 +153,11 @@ const FAQ_ITEMS = [
     question: "How does RosterLab manage night shift coverage?",
     answer:
       "RosterLab distributes night shifts fairly, taking into account each doctor’s eligibility, contracted hours, leave and recovery requirements. You can also set rules to pair junior medical officers with senior registrars where overnight supervision is required.",
+  },
+  {
+    question: "How does RosterLab manage leave relief and vacancies?",
+    answer:
+      "RosterLab accounts for approved leave, relief doctor availability and duty eligibility when generating rosters. Workforce teams can identify outstanding gaps, review staffing requirements and offer unfilled shifts to eligible doctors.",
   },
   {
     question: "How can I find cover when a junior doctor calls in sick?",
