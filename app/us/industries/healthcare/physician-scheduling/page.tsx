@@ -115,24 +115,29 @@ const CAPABILITIES = [
 
 const COMPARISON: ComparisonRow[] = [
   {
-    task: "Filling coverage gaps",
+    task: "Managing rotation changes",
     manual:
-      "Check each affected shift against time-off requests and staff availability",
+      "Rebuild schedules for each group of incoming residents and fellows",
     rosterlab:
-      "Review understaffed shifts and offer open shifts to eligible residents and fellows",
+      "Reuses existing rules to build schedules around duty hours, availability, and approved time off",
   },
   {
     task: "Arranging overnight coverage",
-    manual: "Supervision requirements checked shift by shift",
+    manual: "Check supervision and training requirements shift by shift",
     rosterlab:
-      "Automatically checks each night shift against supervision requirements by training level",
+      "Automatically applies supervision rules by training level across overnight shifts",
+  },
+  {
+    task: "Covering planned time off",
+    manual: "Manually match available backup residents to uncovered shifts",
+    rosterlab:
+      "Accounts for backup residents’ availability and eligibility when generating schedules",
   },
   {
     task: "Protecting training time",
-    manual:
-      "Making room for teaching sessions can leave gaps in clinical coverage",
+    manual: "Rearrange shifts to accommodate teaching sessions and clinics",
     rosterlab:
-      "Schedules teaching sessions and clinics alongside clinical duties to maintain coverage",
+      "Optimizes clinical coverage and protected teaching time together",
   },
 ];
 
@@ -458,7 +463,7 @@ export default function PhysicianSchedulingPage() {
 
           <div className="mx-auto mt-14 max-w-6xl">
             <h3 className="mb-6 text-center text-xl md:text-2xl font-semibold text-[#1F2A5C] leading-tight tracking-tight">
-              Manual scheduling and RosterLab compared
+              How RosterLab simplifies resident and fellow scheduling
             </h3>
             <RosterComparison
               rows={COMPARISON}

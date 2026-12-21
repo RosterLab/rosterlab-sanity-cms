@@ -109,24 +109,27 @@ const CAPABILITIES = [
 
 const COMPARISON: ComparisonRow[] = [
   {
-    task: "Covering a vacant post",
-    manual:
-      "Check each affected shift against leave records and staff availability",
+    task: "Managing term changeovers",
+    manual: "Rebuild rosters around each incoming cohort",
     rosterlab:
-      "Review shifts still below required staffing levels and offer open shifts to eligible doctors",
+      "Reuses existing rules to generate rosters around new doctors’ hours, availability and leave",
   },
   {
     task: "Arranging night cover",
-    manual: "Supervision requirements checked shift by shift",
+    manual: "Check supervision and experience requirements shift by shift",
     rosterlab:
-      "Applies grade and supervision requirements automatically on every night shift",
+      "Automatically applies grade and supervision requirements across night shifts",
+  },
+  {
+    task: "Managing leave relief",
+    manual: "Manually match available relief doctors to uncovered shifts",
+    rosterlab:
+      "Accounts for relief doctor availability and eligibility when generating rosters",
   },
   {
     task: "Protecting training time",
-    manual:
-      "Making room for teaching sessions can leave gaps in clinical cover",
-    rosterlab:
-      "Schedules teaching sessions and clinics alongside clinical duties to maintain cover",
+    manual: "Rearrange shifts to accommodate teaching and clinics",
+    rosterlab: "Optimises clinical cover and protected training time together",
   },
 ];
 
@@ -456,7 +459,7 @@ export default function JuniorMedicalOfficerRosteringPage() {
 
           <div className="mx-auto mt-14 max-w-6xl">
             <h3 className="mb-6 text-center text-xl md:text-2xl font-semibold text-[#1F2A5C] leading-tight tracking-tight">
-              Manual rostering and RosterLab compared
+              How RosterLab simplifies junior doctor rostering
             </h3>
             <RosterComparison
               rows={COMPARISON}
