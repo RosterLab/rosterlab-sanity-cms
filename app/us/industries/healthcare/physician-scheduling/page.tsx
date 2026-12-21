@@ -59,9 +59,9 @@ const CASE_STUDY =
 
 const BENEFITS = [
   {
-    title: "Get ready for the next rotation block",
+    title: "Spend less time scheduling each rotation",
     description:
-      "Once rotation assignments are confirmed, update incoming residents’ and fellows’ hours, availability, and approved time off. RosterLab uses your program’s existing rules to generate the new schedule.",
+      "Generate a new schedule for each group of residents and fellows using your program’s existing rules. Account for each physician’s duty hours, availability, and approved time off without starting from scratch.",
   },
   {
     title: "Support safer work patterns",

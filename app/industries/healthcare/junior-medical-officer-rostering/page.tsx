@@ -53,9 +53,9 @@ const CASE_STUDY =
 
 const BENEFITS = [
   {
-    title: "Get ready for the next term",
+    title: "Spend less time rostering each term",
     description:
-      "Once rotations are confirmed, update the incoming doctors’ hours, availability and approved leave. RosterLab uses your department’s existing rules to generate the new roster.",
+      "Generate a new roster for every incoming cohort using your existing rostering rules. Account for each doctor’s working hours, availability and approved leave without starting from scratch.",
   },
   {
     title: "Support safer working patterns",
