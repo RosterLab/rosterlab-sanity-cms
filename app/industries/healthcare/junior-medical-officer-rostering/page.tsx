@@ -18,7 +18,7 @@ import { PiArrowRightBold, PiQuotesFill } from "react-icons/pi";
 
 const TITLE = "Junior Doctor & Registrar Rostering Software";
 const DESCRIPTION =
-  "Build rosters for residents and registrars around rotation changes, clinical coverage, training needs, and duty-hour requirements with RosterLab.";
+  "Build fair rosters for interns, residents and registrars around term changes, approved leave, night cover, supervision and protected training time.";
 const PATH = "/industries/healthcare/junior-medical-officer-rostering";
 const OG_IMAGE = "/images/us-images/iStock-2232242180.jpg";
 
@@ -452,11 +452,11 @@ export default function JuniorMedicalOfficerRosteringPage() {
               delay={0.12}
               className="mt-6 text-lg text-gray-600 leading-relaxed"
             >
-              One shift change can affect another doctor’s rest, contracted
-              hours or availability tomorrow. RosterLab’s optimisation works
-              through these connected requirements across the roster, helping
-              you find a workable balance without checking every combination by
-              hand.
+              Moving a registrar onto a night shift could leave a clinic
+              uncovered the following morning, interrupt a training session or
+              breach minimum rest requirements. RosterLab considers these
+              dependencies together to find a workable roster while balancing
+              coverage, fairness and individual preferences.
             </Reveal>
           </div>
 
