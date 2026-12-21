@@ -20,7 +20,7 @@ export const metadata = withHreflang(
   {
     title: "Resident Physician Scheduling Software",
     description:
-      "Build schedules for residents and fellows around rotation changes, clinical coverage, training needs, and duty-hour requirements with RosterLab.",
+      "Build fair schedules for residents and fellows around rotation changes, time off, overnight coverage, supervision, and protected teaching time.",
     alternates: {
       canonical:
         "https://rosterlab.com/us/industries/healthcare/physician-scheduling",
@@ -28,7 +28,7 @@ export const metadata = withHreflang(
     openGraph: {
       title: "Resident Physician Scheduling Software | RosterLab",
       description:
-        "Build schedules for residents and fellows around rotation changes, clinical coverage, training needs, and duty-hour requirements with RosterLab.",
+        "Build fair schedules for residents and fellows around rotation changes, time off, overnight coverage, supervision, and protected teaching time.",
       type: "website",
       url: "https://rosterlab.com/us/industries/healthcare/physician-scheduling",
       images: [
@@ -43,7 +43,7 @@ export const metadata = withHreflang(
       card: "summary_large_image",
       title: "Resident Physician Scheduling Software | RosterLab",
       description:
-        "Build schedules for residents and fellows around rotation changes, clinical coverage, training needs, and duty-hour requirements with RosterLab.",
+        "Build fair schedules for residents and fellows around rotation changes, time off, overnight coverage, supervision, and protected teaching time.",
       images: ["/images/us-images/iStock-1172429075.jpg"],
     },
   },
@@ -59,9 +59,9 @@ const CASE_STUDY =
 
 const BENEFITS = [
   {
-    title: "Spend less time scheduling each rotation",
+    title: "Get ready for the next rotation block",
     description:
-      "Generate a complete schedule for each incoming group in minutes. Carry your scheduling rules forward as residents and fellows rotate.",
+      "Once rotation assignments are confirmed, update incoming residents’ and fellows’ hours, availability, and approved time off. RosterLab uses your program’s existing rules to generate the new schedule.",
   },
   {
     title: "Support safer work patterns",
@@ -82,30 +82,30 @@ const BENEFITS = [
 
 const CAPABILITIES = [
   {
-    title: "Match clinical duties to the right physicians",
+    title: "Plan backup coverage and spot gaps",
     image: {
       src: "/images/industries/junior-doctor/resident-scheduling.webp",
       alt: "RosterLab generating a resident schedule with rules for senior resident coverage, admissions, and intern supervision",
     },
     description:
-      "Interns, residents, and fellows have different responsibilities, from routine inpatient care to managing admissions and taking call.",
+      "See who’s on leave by week, team, or training level. Specify when backup residents are available and which shifts they can cover.",
     detail:
-      "Specify who can cover each duty and what experience and supervision each shift requires. RosterLab’s AI applies these rules when building your department’s schedule.",
+      "If a resident can cover weekday inpatient shifts but can’t take overnight call, check which nights still need coverage and whether the right supervision is in place before publishing.",
     link: {
       label: "Explore AI scheduling",
       href: "/us/solutions/ai-staff-schedule-maker",
     },
   },
   {
-    title: "Manage staff requests and changes in one place",
+    title: "Manage requests and last-minute changes",
     image: {
       src: "/images/industries/nursing/staff-preferences-v2.webp",
       alt: "Staff preferences in RosterLab on desktop and a resident requesting a shift and accepting an open shift in the mobile app",
     },
     description:
-      "Residents and fellows can submit shift preferences and time-off requests through the mobile app. RosterLab considers these requests when building the schedule.",
+      "Before a rotation starts, residents and fellows can submit shift preferences and time-off requests through the mobile app.",
     detail:
-      "Once you publish the schedule, physicians can view their shifts, request swaps, pick up eligible open shifts, and get notified of changes.",
+      "Once the schedule is published, they can request swaps, pick up eligible open shifts, and receive updates on their phones.",
     link: {
       label: "Explore the staff mobile app",
       href: "/us/solutions/staff-scheduling-mobile-app",
@@ -115,16 +115,15 @@ const CAPABILITIES = [
 
 const COMPARISON: ComparisonRow[] = [
   {
-    task: "Managing rotation changes",
+    task: "Filling coverage gaps",
     manual:
-      "Rebuilding the schedule for each rotation is time-consuming",
+      "Check each affected shift against time-off requests and staff availability",
     rosterlab:
-      "Reuses your rules to build each rotation’s schedule around updated hours and availability",
+      "Review understaffed shifts and offer open shifts to eligible residents and fellows",
   },
   {
     task: "Arranging overnight coverage",
-    manual:
-      "Supervision requirements checked shift by shift",
+    manual: "Supervision requirements checked shift by shift",
     rosterlab:
       "Automatically checks each night shift against supervision requirements by training level",
   },
@@ -139,21 +138,16 @@ const COMPARISON: ComparisonRow[] = [
 
 const FAQ_ITEMS = [
   {
-    question: "How does RosterLab handle new rotations?",
+    question:
+      "Can RosterLab account for shifts worked at the end of the previous rotation?",
     answer:
-      "Set scheduling periods to match your program’s rotation dates. As each new group arrives, RosterLab carries forward your scheduling rules and applies them to incoming physicians based on their roles, hours, and availability.",
+      "Yes. When previous shifts are available in the schedule history, RosterLab counts them toward limits on consecutive workdays at the start of the new rotation.",
   },
   {
     question:
-      "Can we create separate schedules for interns, residents, and fellows?",
+      "Can programs manage separate schedules for interns, residents, and fellows?",
     answer:
-      "Yes. Each group can have its own schedule, shift patterns, and rules. For example, you can plan inpatient coverage for interns and residents while accounting for subspecialty clinics, call, and protected training time for fellows.",
-  },
-  {
-    question:
-      "Can we schedule residents and fellows across departments and specialties?",
-    answer:
-      'Yes. RosterLab accounts for each department’s staffing needs, shift patterns, and work arrangements. Workforce managers can view schedules across the hospital while each department manages its own schedule.<p class="mt-3"><a class="font-medium text-blue-700 underline underline-offset-4" href="/us/enterprise">Explore enterprise scheduling →</a></p>',
+      'Yes. Each group can have its own shift patterns and rules. Graduate medical education (GME) teams can review coverage across departments before schedules are published.<p class="mt-3"><a class="font-medium text-blue-700 underline underline-offset-4" href="/us/enterprise">Explore enterprise scheduling →</a></p>',
   },
   {
     question: "Can RosterLab help maintain continuity of care?",
@@ -166,9 +160,10 @@ const FAQ_ITEMS = [
       "RosterLab distributes night shifts based on each physician’s eligibility, hours, time off, and recovery requirements. You can also set rules to pair interns with senior residents when overnight supervision is required.",
   },
   {
-    question: "How can I find coverage when a resident or fellow calls in sick?",
+    question:
+      "How can I find coverage when a resident or fellow calls in sick?",
     answer:
-      "RosterLab identifies who can cover the shift based on training level, skills, and duty-hour limits. You can review the proposed changes before republishing the schedule to minimize disruption to other physicians’ shifts.",
+      'RosterLab identifies who can cover the shift based on training level, skills, and duty-hour limits. You can review the proposed changes before republishing the schedule to minimize disruption to other physicians’ shifts.<p class="mt-3"><a class="font-medium text-blue-700 underline underline-offset-4" href="/us/feature/staff-rescheduling">See how rescheduling works →</a></p>',
   },
   {
     question: "Can we apply ACGME duty-hour requirements?",
@@ -178,7 +173,7 @@ const FAQ_ITEMS = [
   {
     question: "How does RosterLab account for training requirements?",
     answer:
-      "RosterLab can protect time for orientation, teaching sessions, simulation training, study leave, and exams. Programs can also set targets for clinical experience, such as time in the operating room or specialty clinics.",
+      "RosterLab can protect time for orientation, teaching sessions, simulation training, study leave, and exams. Programs can schedule operating room time and specialty clinics alongside inpatient coverage and call.",
   },
 ];
 
@@ -196,7 +191,7 @@ export default function PhysicianSchedulingPage() {
             Simplify resident and fellow scheduling every rotation
           </span>
         }
-        description="Generate fair schedules for residents and fellows that account for rotation changes, clinical supervision, training commitments, and duty-hour limits."
+        description="Generate fair schedules for residents and fellows each rotation, taking approved time off, clinical supervision, training, and duty-hour limits into account."
         analyticsLocation={LOCATION}
         primaryCta={{
           href: "/us/book-a-demo",
@@ -234,24 +229,20 @@ export default function PhysicianSchedulingPage() {
         <Container>
           <div className="mx-auto max-w-2xl text-center">
             <Reveal as="h2" className={H2}>
-              Build schedules that help residents and fellows thrive
+              Build schedules around each team’s needs
             </Reveal>
             <Reveal
               as="p"
               delay={0.12}
               className="mt-6 text-balance text-lg leading-relaxed text-gray-600"
             >
-              RosterLab creates fairer, safer schedules that support the
-              well-being and training needs of your interns, residents, and
-              fellows.
+              Graduate medical education teams can review coverage across
+              departments while each program manages its own schedule.
             </Reveal>
           </div>
 
           <DoctorGroupSelector isUS />
           <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-2 text-center">
-            <p className="text-lg leading-relaxed text-gray-600">
-              Whatever your specialty, we’ve got your team covered.
-            </p>
             <Link
               href="/us/industries/healthcare-scheduling"
               className="group inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800 focus-visible:text-blue-800"
@@ -331,8 +322,8 @@ export default function PhysicianSchedulingPage() {
                     <blockquote className="text-lg italic text-white/90 leading-relaxed">
                       “By improving transparency, enabling preferences, and
                       simplifying processes such as shift swaps, we are
-                      supporting both junior doctor wellbeing and a more
-                      positive training experience.”
+                      supporting both wellbeing and a more positive training
+                      experience.”
                     </blockquote>
                     <figcaption className="mt-3 text-[11px] font-medium uppercase tracking-[0.16em] text-white/60 md:text-xs">
                       Natalie, Deputy Director of Medical Services, Western
@@ -453,11 +444,11 @@ export default function PhysicianSchedulingPage() {
               delay={0.12}
               className="mt-6 text-lg text-gray-600 leading-relaxed"
             >
-              One shift change can affect another physician’s rest, contracted
-              hours or availability tomorrow. RosterLab’s optimization works
-              through these connected requirements across the schedule, helping
-              you find a workable balance without checking every combination by
-              hand.
+              Assigning a resident to overnight call could leave a clinic
+              uncovered the next morning, interrupt a teaching session, or
+              violate duty-hour limits. RosterLab considers these constraints
+              together to build a schedule that balances coverage, fairness, and
+              individual preferences.
             </Reveal>
           </div>
 
