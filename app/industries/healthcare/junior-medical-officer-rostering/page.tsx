@@ -302,7 +302,7 @@ export default function JuniorMedicalOfficerRosteringPage() {
                   Tertiary Hospital, Western Australia
                 </p>
                 <h3 className="mt-4 text-balance text-3xl md:text-4xl font-semibold leading-tight tracking-tight">
-                  A better rostering experience for doctors in training
+                  A better rostering experience for the junior workforce
                 </h3>
                 <p className="mt-5 text-white/85 leading-relaxed md:text-lg">
                   Western Australia&apos;s oldest tertiary hospital uses
