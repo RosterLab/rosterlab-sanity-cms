@@ -151,6 +151,7 @@ interface HeaderProps {
    * ordinary white content and has to go back to being opaque white.
    */
   onHeroBackground?: boolean;
+  heroBackgroundClassName?: string;
   /**
    * Set on the home pages, whose `LandingHero` tucks up under the bar. The bar
    * is the hero blue with white text and logo, at full size, until the hero
@@ -212,6 +213,7 @@ export default function Header({
   navItems = [],
   demoHref,
   onHeroBackground = false,
+  heroBackgroundClassName = HERO_BLUE,
   blueOverHero = false,
 }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -408,7 +410,11 @@ export default function Header({
           ? cn(HERO_BLUE, "shadow-none")
           : cn(
               seamless
-                ? cn(HERO_BLUE, HERO_DOTS, "lg:bg-white lg:bg-none")
+                ? cn(
+                    heroBackgroundClassName,
+                    HERO_DOTS,
+                    "lg:bg-white lg:bg-none",
+                  )
                 : "bg-white",
               seamless
                 ? "shadow-none lg:shadow-sm"

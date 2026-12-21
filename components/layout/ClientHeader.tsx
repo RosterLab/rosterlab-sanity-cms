@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { HIGH_CONTRAST_HERO_BACKGROUND } from "@/components/sections/industry-hero-theme";
 import Header from "./Header";
 import { usNavItems } from "./USHeader";
 
@@ -38,6 +39,12 @@ export default function ClientHeader() {
     pathname.startsWith("/us/industries/") ||
     TYPE_PAGES_WITH_BLUE_HERO.includes(pathname);
 
+  const hasMedicineHero =
+    pathname ===
+      "/industries/healthcare/general-and-internal-medicine-rostering" ||
+    pathname ===
+      "/us/industries/healthcare/general-and-internal-medicine-scheduling";
+
   // The home pages open with `LandingHero`, which tucks up under the bar.
   const isHome = pathname === "/" || pathname === "/us";
 
@@ -46,6 +53,9 @@ export default function ClientHeader() {
     <Header
       navItems={isUSVersion ? usNavItems : []}
       onHeroBackground={hasBlueHero}
+      heroBackgroundClassName={
+        hasMedicineHero ? HIGH_CONTRAST_HERO_BACKGROUND : undefined
+      }
       blueOverHero={isHome}
     />
   );

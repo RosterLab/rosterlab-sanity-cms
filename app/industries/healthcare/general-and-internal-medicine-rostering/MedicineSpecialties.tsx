@@ -24,7 +24,7 @@ export default function MedicineSpecialties({ isUS }: { isUS: boolean }) {
     {
       name: "Cardiology",
       image: {
-        src: "/images/industries/medicine/cardiology.webp",
+        src: "/images/industries/medicine/cardiology-roster.webp",
         controlsBackground: "#2e7cee",
         alt: "Cardiology schedule showing cath lab, clinic, echo and coronary care assignments",
       },
