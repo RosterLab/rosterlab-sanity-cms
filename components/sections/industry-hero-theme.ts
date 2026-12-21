@@ -1,1 +1,0 @@
-export const HIGH_CONTRAST_HERO_BACKGROUND = "bg-[#1F55A5]";

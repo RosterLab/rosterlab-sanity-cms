@@ -51,8 +51,6 @@ interface IndustryHeroProps {
   title: React.ReactNode;
   description: string;
   descriptionClassName?: string;
-  /** Optional solid background utility for both hero panel layouts. */
-  panelBackgroundClassName?: string;
   /** Keep the description and CTAs above the photo below `lg`. */
   stackedContentFirst?: boolean;
   /**
@@ -100,7 +98,6 @@ export default function IndustryHero({
   title,
   description,
   descriptionClassName,
-  panelBackgroundClassName,
   stackedContentFirst = false,
   panelSize = "default",
   imageBelowCtasOnMobile = false,
@@ -145,7 +142,7 @@ export default function IndustryHero({
         <div
           className={cn(
             "relative flex flex-col px-6 pt-6 pb-12",
-            panelBackgroundClassName ?? PANEL_FILL,
+            PANEL_FILL,
             DOTS,
             "lg:block lg:px-0 lg:pt-0 lg:pb-12 lg:bg-transparent lg:bg-none",
           )}
@@ -159,7 +156,7 @@ export default function IndustryHero({
             between or after them without a second copy of it in the DOM.
             Inherited styling (the white text) still passes through.
 
-            At `lg` it becomes a real box again — the panel
+            At `lg` it becomes a real box again — the translucent panel
             sitting over the lower-left of the photo — and the `order-*` on
             its children is inert because the parent is no longer a flex
             container.
@@ -179,7 +176,7 @@ export default function IndustryHero({
                     // too little room for the two CTAs and they wrap to a stack.
                     "lg:w-[50%] xl:w-[46%]"
                   : "lg:w-[53%]",
-              panelBackgroundClassName ?? PANEL_FILL_LG,
+              PANEL_FILL_LG,
               DOTS_LG,
               panelSize === "mini"
                 ? "lg:px-9 lg:pt-8 lg:pb-8"

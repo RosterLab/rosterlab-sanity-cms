@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import IndustryHero from "@/components/sections/IndustryHero";
-import { HIGH_CONTRAST_HERO_BACKGROUND } from "@/components/sections/industry-hero-theme";
 import Button from "@/components/ui/Button";
 import SiteLayout from "@/components/layout/SiteLayout";
 import TrustedByDualRow from "@/components/sections/TrustedByDualRow";
@@ -218,7 +217,6 @@ export default function GeneralMedicinePage({
   return (
     <SiteLayout>
       <IndustryHero
-        panelBackgroundClassName={HIGH_CONTRAST_HERO_BACKGROUND}
         imageBelowCtasOnMobile
         descriptionClassName="text-pretty lg:max-w-[34rem]"
         title={
