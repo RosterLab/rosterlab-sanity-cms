@@ -7,14 +7,14 @@ export const metadata: Metadata = withHreflang(
   {
     title: "Interactive Demo - Try AI Rostering Free",
     description:
-      "Experience RosterLab's interactive demo and see how AI instantly builds fair, compliant staff rosters. Create rosters for complex teams in minutes, not days.",
+      "Explore RosterLab’s interactive demo. See how AI builds fair staff rosters in minutes and highlights unmet staffing or skill requirements for review.",
     alternates: {
       canonical: "https://rosterlab.com/staff-rostering-interactive-demo",
     },
     openGraph: {
       title: "Interactive Demo - RosterLab",
       description:
-        "Experience RosterLab's interactive demo and see how AI instantly builds fair, compliant staff rosters. Create rosters for complex teams in minutes, not days.",
+        "Explore RosterLab’s interactive demo. See how AI builds fair staff rosters in minutes and highlights unmet staffing or skill requirements for review.",
       type: "website",
       url: "https://rosterlab.com/staff-rostering-interactive-demo",
       images: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = withHreflang(
       card: "summary_large_image",
       title: "Interactive Demo - RosterLab",
       description:
-        "Experience RosterLab's interactive demo and see how AI instantly builds fair, compliant staff rosters. Create rosters for complex teams in minutes, not days.",
+        "Explore RosterLab’s interactive demo. See how AI builds fair staff rosters in minutes and highlights unmet staffing or skill requirements for review.",
       images: ["/images/og-images/InteractiveDemo.png"],
     },
   },

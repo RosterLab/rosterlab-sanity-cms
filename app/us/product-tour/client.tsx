@@ -19,8 +19,9 @@ export default function ProductTourClient() {
         description: "Generate schedules in minutes, not hours",
       },
       compliance: {
-        title: "100% Compliant",
-        description: "Guaranteed to meet union and contract obligations",
+        title: "Staffing and skill gaps flagged",
+        description:
+          "RosterLab highlights unmet staffing or skill requirements for review.",
       },
       satisfaction: {
         title: "Better Staff Satisfaction",

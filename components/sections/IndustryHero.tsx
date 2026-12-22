@@ -72,6 +72,9 @@ interface IndustryHeroProps {
     alt: string;
     /** Focal point for the crop, e.g. "center 30%". Defaults to centre. */
     objectPosition?: string;
+    priority?: boolean;
+    /** Align the photo to the right of the desktop panel and blend its left edge. */
+    extendLeft?: boolean;
   };
 }
 
@@ -258,17 +261,34 @@ export default function IndustryHero({
               ARCH_STROKE,
               "lg:mt-0 lg:ml-[13%] lg:aspect-[194/100] lg:border-0",
               "lg:rounded-tl-[3.5rem] lg:rounded-tr-2xl lg:rounded-b-2xl",
+              image.extendLeft &&
+                "lg:bg-[linear-gradient(177deg,#414b41_0%,#515c53_25%,#c7cccb_32%,#e1e5eb_42%,#dfe5eb_64%,#9ec0e3_86%,#a9c1dc_100%)]",
             )}
           >
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              priority={!imageBelowCtasOnMobile && !stackedContentFirst}
-              sizes="(min-width: 1400px) 1163px, (min-width: 1280px) 1058px, (min-width: 1024px) 836px, calc(100vw - 48px)"
-              className="object-cover"
-              style={{ objectPosition: image.objectPosition ?? "center" }}
-            />
+            <div
+              className={cn(
+                "absolute inset-0",
+                image.extendLeft &&
+                  "lg:left-[32%] lg:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,.24)_4%,rgba(0,0,0,.8)_11%,black_17%)]",
+              )}
+            >
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                priority={
+                  image.priority ??
+                  (!imageBelowCtasOnMobile && !stackedContentFirst)
+                }
+                sizes={
+                  image.extendLeft
+                    ? "(min-width: 1400px) 792px, (min-width: 1280px) 720px, (min-width: 1024px) 570px, calc(100vw - 48px)"
+                    : "(min-width: 1400px) 1163px, (min-width: 1280px) 1058px, (min-width: 1024px) 836px, calc(100vw - 48px)"
+                }
+                className="object-cover"
+                style={{ objectPosition: image.objectPosition ?? "center" }}
+              />
+            </div>
           </div>
         </div>
       </div>
