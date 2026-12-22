@@ -199,6 +199,18 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/industries/healthcare/general-medicine-rostering",
+        destination:
+          "/industries/healthcare/general-and-internal-medicine-rostering",
+        permanent: true,
+      },
+      {
+        source: "/us/industries/healthcare/general-medicine-scheduling",
+        destination:
+          "/us/industries/healthcare/general-and-internal-medicine-scheduling",
+        permanent: true,
+      },
+      {
         source: "/good-shift-energy/index.html",
         destination: "/good-shift-energy",
         permanent: true,

@@ -52,6 +52,8 @@ export const US_URL_MAPPINGS: Record<string, string> = {
     "/us/industries/healthcare/emergency-department-scheduling",
   "/industries/healthcare/radiology":
     "/us/industries/healthcare/radiology-scheduling",
+  "/industries/healthcare/general-and-internal-medicine-rostering":
+    "/us/industries/healthcare/general-and-internal-medicine-scheduling",
   "/industries/healthcare/radiography":
     "/us/industries/healthcare/radiography-scheduling",
   "/industries/healthcare/junior-medical-officer-rostering":
@@ -136,6 +138,7 @@ export const LOCALIZED_PAGES = new Set([
   "/industries/healthcare/aged-care",
   "/industries/healthcare/emergency-department-rostering",
   "/industries/healthcare/radiology",
+  "/industries/healthcare/general-and-internal-medicine-rostering",
   "/industries/healthcare/radiography",
   "/industries/healthcare/junior-medical-officer-rostering",
   "/industries/healthcare/nurse-rostering",

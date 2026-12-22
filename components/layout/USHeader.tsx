@@ -60,6 +60,10 @@ export const usNavItems = [
         link: "/us/industries/healthcare/radiology-scheduling",
       },
       {
+        title: "Medicine",
+        link: "/us/industries/healthcare/general-and-internal-medicine-scheduling",
+      },
+      {
         title: "Senior Care",
         link: "/us/industries/healthcare/senior-care-scheduling",
       },
@@ -69,18 +73,22 @@ export const usNavItems = [
       },
       {
         title: "Nursing & Midwifery",
+        staffGroup: true,
         link: "/us/industries/healthcare/nurse-scheduling",
       },
       {
         title: "Resident Physician",
+        staffGroup: true,
         link: "/us/industries/healthcare/physician-scheduling",
       },
       {
         title: "Attending Physician",
+        staffGroup: true,
         link: "/us/industries/healthcare/attending-physician-scheduling",
       },
       {
         title: "Allied Health",
+        staffGroup: true,
         link: "/us/industries/healthcare/allied-health-scheduling",
       },
     ],
