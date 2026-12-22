@@ -1,755 +1,608 @@
-import Container from "@/components/ui/Container";
-import Button from "@/components/ui/Button";
+import DemoLinkStatus from "@/app/industries/healthcare/aged-care/DemoLinkStatus";
+import DoctorGroupSelector from "@/app/industries/healthcare/junior-medical-officer-rostering/DoctorGroupSelector";
 import Image from "next/image";
-import SiteLayout from "@/components/layout/SiteLayout";
+import Link from "next/link";
+import Container from "@/components/ui/Container";
 import IndustryHero from "@/components/sections/IndustryHero";
-import USTrustedBy from "@/app/us/components/TrustedBy";
-import FAQAccordion from "@/components/ui/FAQAccordion";
+import Button from "@/components/ui/Button";
+import SiteLayout from "@/components/layout/SiteLayout";
+import TrustedByDualRow from "@/components/sections/TrustedByDualRow";
 import { withHreflang } from "@/components/seo/HreflangTags";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
-import MobileAppPreferencesModule from "@/components/sections/animations/MobileAppPreferencesModule";
+import EnterpriseFAQ from "@/app/enterprise/EnterpriseFAQ";
+import Reveal from "@/app/enterprise/Reveal";
+import RosterComparison, {
+  type ComparisonRow,
+} from "@/app/industries/healthcare/nurse-rostering/RosterComparison";
+import { PiArrowRightBold, PiQuotesFill } from "react-icons/pi";
 
 export const metadata = withHreflang(
   {
-    title: "Physician Scheduling Software",
+    title: "Resident Physician Scheduling Software",
     description:
-      "End unsafe schedules and overwork. Build fair, compliant physician schedules that maintain safe staffing ratios and respect ACGME duty hour rules.",
+      "Build fair schedules for residents and fellows around rotation changes, time off, overnight coverage, supervision, and protected teaching time.",
     alternates: {
       canonical:
         "https://rosterlab.com/us/industries/healthcare/physician-scheduling",
     },
     openGraph: {
-      title: "Physician Scheduling Software - RosterLab",
+      title: "Resident Physician Scheduling Software | RosterLab",
       description:
-        "End unsafe schedules and overwork. Build fair, compliant physician schedules that maintain safe staffing ratios and respect ACGME duty hour rules.",
+        "Build fair schedules for residents and fellows around rotation changes, time off, overnight coverage, supervision, and protected teaching time.",
       type: "website",
       url: "https://rosterlab.com/us/industries/healthcare/physician-scheduling",
       images: [
         {
           url: "/images/us-images/iStock-1172429075.jpg",
-          width: 1200,
-          height: 630,
+          width: 724,
+          height: 483,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Physician Scheduling Software - RosterLab",
+      title: "Resident Physician Scheduling Software | RosterLab",
       description:
-        "End unsafe schedules and overwork. Build fair, compliant physician schedules that maintain safe staffing ratios and respect ACGME duty hour rules.",
+        "Build fair schedules for residents and fellows around rotation changes, time off, overnight coverage, supervision, and protected teaching time.",
       images: ["/images/us-images/iStock-1172429075.jpg"],
     },
   },
   "/us/industries/healthcare/physician-scheduling",
 );
 
-const faqItems = [
+const LOCATION = "US Industry Page Physician Scheduling";
+const PAGE_NAME = "Physician Scheduling";
+const HOW_IT_WORKS = "how-it-works";
+const INTERACTIVE_DEMO = "/us/product-tour";
+const CASE_STUDY =
+  "/us/newsroom/westernaustralia-oldest-tertiary-hospital-expands-partnership-with-rosterlab";
+
+const BENEFITS = [
   {
-    question:
-      "How does RosterLab ensure ACGME duty hour compliance for physician schedules?",
-    answer:
-      "RosterLab enforces ACGME duty hour and labor law requirements automatically, including maximum consecutive shifts, minimum rest periods, and fatigue management requirements. The AI will flag schedules that violate compliance rules, ensuring physicians actually work the schedules rather than calling in sick or not showing up due to unsafe conditions.",
+    title: "Simplify rotation changes",
+    description:
+      "Build schedules for each rotation using your program’s existing staffing rules. Adjust duty hours, clinical assignments, and supervision requirements for each resident or fellow as they move between services.",
   },
   {
-    question:
-      "How does RosterLab handle training and exam periods for physicians?",
-    answer:
-      "Physicians can request protected time for training sessions and exams through the mobile app. RosterLab schedules longer days off around exam dates and balances the rest of the schedule to ensure educational requirements are met while maintaining department coverage. Training requirements can override standard preferences to ensure complete training programs.",
+    title: "Plan backup coverage and identify staffing gaps",
+    description:
+      "See where approved time off and vacant positions leave services short-staffed. Check which backup residents and fellows are available and qualified to cover those shifts before publishing.",
   },
   {
-    question: "How does RosterLab ensure fair night shift distribution?",
-    answer:
-      "RosterLab automatically distributes night shifts equitably across all physicians, preventing burnout and ensuring fairness. The system can help pair physicians with senior physicians for night coverage and manages appropriate transitions between night and day shifts to reduce sick leave and fatigue.",
+    title: "Balance workloads and manage fatigue",
+    description:
+      "Distribute nights, weekends, and call fairly among eligible residents and fellows while accounting for your program’s duty-hour limits, consecutive shifts, and required rest periods.",
   },
   {
-    question: "Can RosterLab help improve physician retention?",
-    answer:
-      "Yes. There's been a significant culture change in healthcare - resident physicians now prioritize work-life balance more than ever. By creating safe, fair, and flexible schedules that respect training needs and personal preferences, RosterLab increases physician engagement and job satisfaction. High engagement leads to better patient care outcomes. The system balances preferences with staffing requirements, making it easier for working parents and those with other commitments to stay in the workforce.",
+    title: "Protect time for training",
+    description:
+      "Build teaching sessions, orientation, study leave, and exams into each schedule while maintaining the clinical coverage your program needs.",
   },
 ];
 
-export default function ResidentPhysicianSchedulingPage() {
+const CAPABILITIES = [
+  {
+    title: "Match clinical duties to the right physicians",
+    image: {
+      src: "/images/industries/junior-doctor/resident-scheduling.webp",
+      alt: "RosterLab generating a resident schedule with rules for senior resident coverage, admissions, and intern supervision",
+    },
+    description:
+      "RosterLab’s AI builds schedules around the experience, skills, and supervision requirements of interns, residents, and fellows.",
+    detail:
+      "Set minimum staffing levels by training year, pair interns with senior residents or attending physicians, and plan coverage for admissions and overnight call.",
+    link: {
+      label: "Explore AI scheduling",
+      href: "/us/solutions/ai-staff-schedule-maker",
+    },
+  },
+  {
+    title: "Give physicians more say in their schedules",
+    image: {
+      src: "/images/industries/nursing/staff-preferences-v2.webp",
+      alt: "Staff preferences in RosterLab on desktop and a resident requesting a shift and accepting an open shift in the mobile app",
+    },
+    description:
+      "Residents and fellows can submit shift preferences and time-off requests through the mobile app, giving them more flexibility around study time, exams, and personal commitments.",
+    detail:
+      "As they rotate between services, residents and fellows can view their assigned shifts in one place, request swaps, pick up eligible open shifts, and receive schedule updates.",
+    link: {
+      label: "Explore the staff mobile app",
+      href: "/us/solutions/staff-scheduling-mobile-app",
+    },
+  },
+];
+
+const COMPARISON: ComparisonRow[] = [
+  {
+    task: "Building a new rotation schedule",
+    manual:
+      "Assign shifts one physician at a time and repeatedly check coverage",
+    rosterlab:
+      "Generates the entire schedule based on staffing requirements, individual rules, and preferences",
+  },
+  {
+    task: "Working with limited staff",
+    manual:
+      "Try different combinations to see where residents and fellows are needed most",
+    rosterlab:
+      "Optimizes staffing across competing duties and highlights remaining coverage gaps",
+  },
+  {
+    task: "Managing unexpected absences",
+    manual:
+      "Contact potential replacements and manually rearrange affected shifts",
+    rosterlab:
+      "Identifies eligible replacements and proposes changes that minimize disruption",
+  },
+  {
+    task: "Checking schedule quality",
+    manual:
+      "Manually review duty hours, workloads, and staffing requirements before publishing",
+    rosterlab:
+      "Highlights unmet staffing requirements and rule violations for review",
+  },
+];
+
+const FAQ_ITEMS = [
+  {
+    question: "How does RosterLab handle rotation changes?",
+    answer:
+      "Once rotations are confirmed, set the schedule dates to match the new block and reuse your program’s scheduling rules. When previous shifts are available in the schedule history, RosterLab counts them toward limits on consecutive workdays.",
+  },
+  {
+    question:
+      "Can programs manage separate schedules for interns, residents, and fellows?",
+    answer:
+      'Yes. Each program can set shift patterns, staffing requirements, and scheduling rules for each group. Graduate medical education (GME) teams can review coverage across departments before publication. Residents and fellows rotating between teams can see all their assigned shifts in one place.<p class="mt-3"><a class="font-medium text-blue-700 underline underline-offset-4" href="/us/enterprise">Explore enterprise scheduling →</a></p>',
+  },
+  {
+    question: "Can RosterLab help maintain continuity of care?",
+    answer:
+      "Yes. RosterLab can keep residents and fellows with the same clinical teams throughout a rotation. You can also group related duties, such as admitting patients and joining follow-up rounds, into blocks.",
+  },
+  {
+    question: "How does RosterLab manage night shift coverage?",
+    answer:
+      "Set which residents and fellows can work nights and when they need supervision. For example, you can require a senior resident to work alongside interns overnight.",
+  },
+  {
+    question: "How does RosterLab handle planned absences and open shifts?",
+    answer:
+      "If gaps remain after backup coverage is assigned, program coordinators can offer open shifts to eligible residents and fellows.",
+  },
+  {
+    question:
+      "How can I find coverage when a resident or fellow calls in sick?",
+    answer:
+      'RosterLab identifies who can cover the shift based on training level, skills, and duty-hour limits. You can review the proposed changes before republishing the schedule to minimize disruption to other physicians’ shifts.<p class="mt-3"><a class="font-medium text-blue-700 underline underline-offset-4" href="/us/feature/staff-rescheduling">See how rescheduling works →</a></p>',
+  },
+  {
+    question: "Can we apply ACGME duty-hour requirements?",
+    answer:
+      "Yes. Our implementation team helps you set up scheduling rules for your program’s duty-hour limits, required rest periods, and supervision needs, including applicable ACGME requirements.",
+  },
+  {
+    question: "How does RosterLab account for training requirements?",
+    answer:
+      "Programs can reserve time for specialty training, such as operating room sessions and continuity clinics, while planning inpatient coverage and call.",
+  },
+];
+
+const H2 =
+  "text-balance text-3xl md:text-[2.75rem] font-semibold text-[#1F2A5C] leading-tight tracking-tight";
+
+export default function PhysicianSchedulingPage() {
   return (
     <SiteLayout>
-      {/* Hero Section */}
       <IndustryHero
-        stackedContentFirst
-        title="Flexible, Compliant Physician Schedules"
-        description="Create compliant AI-powered schedules that balance training requirements, fair night shift distribution, and physician well-being."
-        analyticsLocation="US Industry Page Physician Scheduling"
+        imageBelowCtasOnMobile
+        descriptionClassName="text-balance lg:max-w-[30.5rem] xl:text-pretty"
+        title={
+          <span className="block text-balance lg:max-xl:text-4xl xl:max-w-[34rem]">
+            Simplify resident and fellow scheduling every rotation
+          </span>
+        }
+        description="Generate fair schedules for residents and fellows each rotation, taking approved time off, clinical supervision, training, and duty-hour limits into account."
+        analyticsLocation={LOCATION}
         primaryCta={{
           href: "/us/book-a-demo",
-          label: "Book a Demo",
+          label: "Book a demo",
           analyticsProperties: {
             cta_type: "demo",
-            page_name: "Physician Scheduling",
+            page_name: PAGE_NAME,
             section: "hero",
           },
         }}
         secondaryCta={{
-          href: "/us/pricing",
-          label: "View Pricing",
+          href: INTERACTIVE_DEMO,
+          label: "See how it works",
           analyticsProperties: {
-            cta_type: "pricing",
-            page_name: "Physician Scheduling",
+            cta_type: "how_it_works",
+            page_name: PAGE_NAME,
             section: "hero",
           },
         }}
         image={{
           src: "/images/industries/junior-doctor.webp",
-          alt: "Physicians in a hospital unit",
+          alt: "Physicians in training",
         }}
       />
 
-      {/* Pain Points Section */}
-      <section className="py-20 bg-white">
+      <TrustedByDualRow
+        singleRow
+        centerHeadingOnMobile
+        headingClassName="text-xl md:text-2xl text-[#1F2A5C]"
+        logoColor="#1F2A5C"
+        heading="Trusted by healthcare teams"
+      />
+
+      <section className="bg-[#F4F6FB] py-16 md:py-24">
         <Container>
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              The best AI scheduling tool for physicians
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Fast. Optimized. Made for physicians. Adapt to changes fast.
-            </p>
+          <div className="mx-auto max-w-2xl text-center">
+            <Reveal as="h2" className={H2}>
+              Build schedules around each team’s needs
+            </Reveal>
+            <Reveal
+              as="p"
+              delay={0.12}
+              className="mt-6 text-balance text-lg leading-relaxed text-gray-600"
+            >
+              Graduate medical education teams can review coverage across
+              departments while each program manages its own schedule.
+            </Reveal>
           </div>
 
-          {/* AI Scheduling Image */}
-          <div className="mb-16 max-w-4xl mx-auto">
-            <Image
-              src="/images/generating.webp"
-              alt="AI-generated schedule interface"
-              width={600}
-              height={500}
-              className="rounded-lg shadow-lg mx-auto"
+          <DoctorGroupSelector isUS />
+          <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-2 text-center">
+            <Link
+              href="/us/industries/healthcare-scheduling"
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800 focus-visible:text-blue-800"
+            >
+              Explore all healthcare specialties
+              <PiArrowRightBold
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5"
+              />
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-16 md:py-24">
+        <Container>
+          <article
+            aria-label="Case study"
+            className="mx-auto grid max-w-6xl grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,5fr)]"
+          >
+            <div className="relative hidden overflow-hidden rounded-[1.25rem] bg-[#F4F6FB] md:rounded-[1.75rem] lg:block">
+              <Image
+                src="/images/industries/junior-doctor-case-study.webp"
+                alt="Doctors in blue scrubs walking together in a hospital corridor"
+                fill
+                unoptimized
+                loading="eager"
+                className="object-cover object-[87%_center] xl:object-[92%_center]"
+              />
+
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[#3B7FE8] opacity-10 mix-blend-multiply"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#1F2A5C]/45 via-[#1F2A5C]/10 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-[#1F2A5C]/10"
+              />
+            </div>
+
+            <div className="relative overflow-hidden rounded-[1.25rem] bg-[#1F2A5C] p-6 text-white sm:p-9 md:rounded-[1.75rem] md:p-12">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 300 420"
+                className="pointer-events-none absolute -right-[17rem] top-1/2 hidden h-[115%] -translate-y-1/2 text-[#2A3F8F]/70 lg:block"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="22"
+              >
+                <rect x="11" y="11" width="278" height="98" rx="49" />
+                <rect x="11" y="161" width="178" height="98" rx="49" />
+                <circle cx="60" cy="360" r="49" />
+              </svg>
+              <div className="relative">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80 md:text-xs">
+                  Rollout across 10 departments
+                </p>
+                <h3 className="mt-4 text-balance text-3xl md:text-4xl font-semibold leading-tight tracking-tight">
+                  More autonomy for a workforce of 300+ physicians in training
+                </h3>
+                <p className="mt-5 text-white/85 leading-relaxed md:text-lg">
+                  Following a successful first year in intensive care and acute
+                  medicine, RosterLab expanded across eight additional
+                  departments in Western Australia to improve physician
+                  well-being and reduce the time clinicians spend building
+                  schedules.
+                </p>
+                <figure className="mt-7 flex gap-2 sm:gap-4">
+                  <PiQuotesFill
+                    aria-hidden="true"
+                    className="mt-0.5 h-6 w-6 shrink-0 rotate-180 text-[#03F9BE] sm:h-9 sm:w-9"
+                  />
+                  <div className="border-l border-white/25 pl-3 sm:pl-5">
+                    <blockquote className="text-lg italic text-white/90 leading-relaxed">
+                      “By improving transparency, enabling preferences, and
+                      simplifying processes such as shift swaps, we are
+                      supporting both wellbeing and a more positive training
+                      experience.”
+                    </blockquote>
+                    <figcaption className="mt-3 text-[11px] font-medium uppercase tracking-[0.16em] text-white/60 md:text-xs">
+                      Natalie, Deputy Director of Medical Services, Western
+                      Australia Health
+                    </figcaption>
+                  </div>
+                </figure>
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                  <Link
+                    href={CASE_STUDY}
+                    className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1F2A5C] transition hover:bg-[#03F9BE] md:text-base"
+                  >
+                    Read the story
+                    <PiArrowRightBold
+                      aria-hidden="true"
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </article>
+        </Container>
+      </section>
+
+      <section className="bg-[#F4F6FB] py-16 md:py-24">
+        <Container>
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2 md:gap-y-14">
+            {BENEFITS.map(({ title, description }, i) => (
+              <Reveal key={title} delay={(i % 2) * 0.12}>
+                <h3 className="text-xl md:text-2xl font-semibold text-[#1F2A5C] leading-snug tracking-tight">
+                  {title}
+                </h3>
+                <p className="mt-3 text-base text-gray-600 leading-relaxed">
+                  {description}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-white py-16 md:py-28">
+        <Container>
+          <Reveal as="h2" className={`mx-auto max-w-4xl text-center ${H2}`}>
+            Built for the complexity of physician scheduling
+          </Reveal>
+
+          <div className="mx-auto mt-12 max-w-6xl space-y-16 md:mt-20 md:space-y-28">
+            {CAPABILITIES.map((c, i) => (
+              <div
+                key={c.title}
+                className={`grid grid-cols-1 items-center gap-8 md:gap-12 lg:gap-16 ${
+                  i % 2 === 0
+                    ? "md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+                    : "md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+                }`}
+              >
+                <Reveal>
+                  <h3 className="text-2xl md:text-3xl font-semibold text-[#1F2A5C] leading-tight tracking-tight">
+                    {c.title}
+                  </h3>
+                  <p className="mt-4 text-lg text-gray-600 leading-relaxed">
+                    {c.description}
+                  </p>
+                  <p className="mt-4 text-lg leading-relaxed text-gray-600">
+                    {c.detail}
+                  </p>
+                  <Button
+                    href={c.link.href}
+                    className="group mt-6 gap-2 bg-transparent px-0 py-0 text-base font-semibold text-[#1F2A5C] hover:bg-transparent hover:text-[#3B7FE8]"
+                    analyticsLabel={c.link.label}
+                    analyticsLocation={LOCATION}
+                    analyticsProperties={{
+                      cta_type: "learn_more",
+                      page_name: PAGE_NAME,
+                      section: "capabilities",
+                    }}
+                  >
+                    {c.link.label}
+                    <PiArrowRightBold
+                      aria-hidden="true"
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    />
+                  </Button>
+                </Reveal>
+                <Reveal
+                  delay={0.12}
+                  className={`relative aspect-[4/3] overflow-hidden rounded-2xl shadow-sm ring-1 ring-[#1F2A5C]/5 bg-[#F4F6FB] ${
+                    i % 2 === 1 ? "md:order-first" : ""
+                  }`}
+                >
+                  <Image
+                    src={c.image.src}
+                    alt={c.image.alt}
+                    fill
+                    sizes="(min-width: 1152px) 690px, (min-width: 768px) 60vw, 100vw"
+                    className="object-cover"
+                  />
+                </Reveal>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section
+        id={HOW_IT_WORKS}
+        className="relative scroll-mt-24 overflow-hidden bg-[#F4F6FB] pt-16 pb-20 md:pt-24 md:pb-28"
+      >
+        <Container>
+          <div className="mx-auto max-w-4xl text-center">
+            <Reveal as="h2" className={H2}>
+              The whole schedule, considered together
+            </Reveal>
+            <Reveal
+              as="p"
+              delay={0.12}
+              className="mt-6 text-lg text-gray-600 leading-relaxed"
+            >
+              Filling one shift can create a shortage elsewhere. RosterLab’s AI
+              evaluates competing staffing needs across the entire schedule,
+              helping you make better use of available residents and fellows
+              while minimizing disruption.
+            </Reveal>
+          </div>
+
+          <div className="mx-auto mt-14 max-w-6xl">
+            <RosterComparison
+              rows={COMPARISON}
+              labels={{
+                task: "Scheduling task",
+                manualHeading: "Manual scheduling",
+                manualNote: "in Excel or traditional software",
+              }}
             />
           </div>
+        </Container>
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 1440 80"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 -bottom-px h-12 w-full text-white md:h-20"
+          fill="currentColor"
+        >
+          <path d="M0 32C360 96 960-32 1440 32V80H0Z" />
+        </svg>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Pain Point 1: Automatic Schedule Generation */}
-            <div className="text-center p-6">
-              <div className="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg
-                  className="w-10 h-10 text-teal-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
-                Reduce scheduling administration
-              </h3>
-              <p className="text-gray-600">
-                Eliminate the need for manual scheduling - giving you time back
-                to focus on patient care and team well-being.
+      <section className="relative overflow-hidden bg-white pt-16 pb-32 md:pt-24 md:pb-40">
+        <Container>
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+            <h2 className={H2}>Saving time from your first schedule</h2>
+            <div>
+              <p className="text-lg text-gray-600 leading-relaxed">
+                Our implementation specialists help turn your existing rules and
+                working arrangements into a scheduling setup for your team. We
+                train your schedulers, review the first generated schedule with
+                you and discuss how RosterLab fits your current systems.
+              </p>
+              <Link
+                href="/us/book-a-demo"
+                prefetch
+                className="group mt-6 inline-flex items-center gap-2 text-base font-semibold text-[#2563EB] transition hover:text-[#1F2A5C]"
+              >
+                Discuss your scheduling setup
+                <PiArrowRightBold
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                />
+                <DemoLinkStatus />
+              </Link>
+            </div>
+          </div>
+        </Container>
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 1440 80"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 -bottom-px h-12 w-full text-[#F4F6FB] md:h-20"
+          fill="currentColor"
+        >
+          <path d="M0 32C480-32 1080 96 1440 32V80H0Z" />
+        </svg>
+      </section>
+
+      <section className="bg-[#F4F6FB] pt-28 pb-16 md:pt-36 md:pb-24">
+        <Container>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+            <div>
+              <h2 className={H2}>Frequently asked questions</h2>
+              <p className="mt-4 max-w-sm text-lg text-gray-600 leading-relaxed">
+                Common questions about scheduling residents and fellows
               </p>
             </div>
-
-            {/* Pain Point 2: Stay compliant with rules */}
-            <div className="text-center p-6">
-              <div className="w-20 h-20 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg
-                  className="w-10 h-10 text-cyan-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
-                Stay compliant with labor laws
-              </h3>
-              <p className="text-gray-600">
-                Maintain legal and ACGME compliance so physicians can work
-                safely while having more flexibility.
-              </p>
-            </div>
-
-            {/* Pain Point 3: Improve flexibility through self-scheduling*/}
-            <div className="text-center p-6">
-              <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg
-                  className="w-10 h-10 text-blue-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
-                Protect training and exam time
-              </h3>
-              <p className="text-gray-600">
-                Schedule longer days off around exams and ensure complete
-                training programs while maintaining coverage.
-              </p>
-            </div>
-
-            {/* Pain Point 4: Ensure safe staffing levels */}
-            <div className="text-center p-6">
-              <div className="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg
-                  className="w-10 h-10 text-teal-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
-                Better engagement, better care
-              </h3>
-              <p className="text-gray-600">
-                Consider staff preferences while ensuring fairness, reducing
-                burnout and supporting safer night-to-day transitions.
-              </p>
-            </div>
+            <EnterpriseFAQ items={FAQ_ITEMS} />
           </div>
         </Container>
       </section>
 
-      {/* Solution Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-16 md:py-20">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
-            <div className="order-2 lg:order-1">
-              <MobileAppPreferencesModule />
-            </div>
-            <div className="order-1 lg:order-2">
-              <h3 className="text-3xl font-bold text-gray-900 mb-16">
-                Perfect For Physician Scheduling
-              </h3>
-              <div className="space-y-6">
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg
-                      className="w-6 h-6 text-cyan-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">
-                      Auto-Schedule Training Without Disrupting Coverage
-                    </h4>
-                    <p className="text-gray-600">
-                      Protect time for education and teaching to ensure resident
-                      physicians receive complete training while maintaining
-                      department coverage.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg
-                      className="w-6 h-6 text-purple-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">
-                      Optimize Shifts for Complex Skill Mix
-                    </h4>
-                    <p className="text-gray-600">
-                      Automatically pair resident physicians with attending
-                      physicians for night shifts, ensuring safe supervision and
-                      skill mix across all shifts.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg
-                      className="w-6 h-6 text-teal-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">
-                      Manage Your Workforce With Confidence
-                    </h4>
-                    <p className="text-gray-600">
-                      Switch seamlessly between staff and shift perspectives to
-                      gain a clear picture of responsibilities, coverage, and
-                      balance across your department.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg
-                      className="w-6 h-6 text-orange-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">
-                      Adapt to Cohort Changes With Ease and Confidence
-                    </h4>
-                    <p className="text-gray-600">
-                      Manage every term in a structured, consistent way - so
-                      your schedules stay accurate, organized, and stress-free.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg
-                      className="w-6 h-6 text-blue-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">
-                      Better Well-being, Less Fatigue
-                    </h4>
-                    <p className="text-gray-600">
-                      Enforce rest periods to prevent dangerous consecutive
-                      shift patterns that lead to burnout and fatigue. Staff can
-                      also input preferences for better work-life balance.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* CTA Button */}
-          <div className="max-w-md mx-auto text-center mt-12">
-            <Button
-              href="/us/solutions/ai-staff-schedule-maker"
-              className="bg-teal-600 text-white hover:bg-teal-700 px-8 py-3"
+          <div className="relative overflow-hidden rounded-2xl bg-[#7ADFE1] px-6 py-16 text-center text-[#053B3D] sm:px-12 md:py-24">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 300 420"
+              className="pointer-events-none absolute -left-24 top-1/2 h-[130%] -translate-y-1/2 text-[#5CD2D5]/70 md:-left-16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="22"
             >
-              Learn about AI Scheduling
-            </Button>
-          </div>
-        </Container>
-      </section>
-
-      {/* Self-Scheduling Workflow Section */}
-      <section className="py-20 bg-white">
-        <Container>
-          <div className="text-center mb-12">
-            <span className="text-sm font-semibold text-teal-600 uppercase tracking-wide">
-              PHYSICIAN-FIRST WORKFLOW
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">
-              How Physicians Engage with Their Schedules
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Built around training requirements, preferences, and well-being,
-              not just top-down scheduling
-            </p>
-          </div>
-
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Step 1 */}
-              <div className="bg-white rounded-xl p-6 shadow-md">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-teal-600 font-bold">1</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Set Staffing Requirements
-                    </h3>
-                    <p className="text-gray-600">
-                      Define skill mix needs (attending physicians for night
-                      supervision), term schedules, and department coverage
-                      requirements.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 2 */}
-              <div className="bg-white rounded-xl p-6 shadow-md">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-teal-600 font-bold">2</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Physicians Submit Preferences
-                    </h3>
-                    <p className="text-gray-600">
-                      Via mobile app, physicians indicate shift preferences,
-                      exam dates, teaching sessions, and time off requests. No
-                      emails or paper forms.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 3 */}
-              <div className="bg-white rounded-xl p-6 shadow-md">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-teal-600 font-bold">3</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      AI Generates Compliant Schedule
-                    </h3>
-                    <p className="text-gray-600">
-                      RosterLab balances preferences, training requirements,
-                      night shift equity, and ACGME duty hour rules to create
-                      compliant term schedules.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 4 */}
-              <div className="bg-white rounded-xl p-6 shadow-md">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-teal-600 font-bold">4</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Publish to Mobile
-                    </h3>
-                    <p className="text-gray-600">
-                      Schedules sync instantly to physicians' phones. They see
-                      their shifts, training time, and can request swaps with
-                      real-time updates.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 5 */}
-              <div className="bg-white rounded-xl p-6 shadow-md">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-teal-600 font-bold">5</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Physicians Self-Schedule Open Shifts
-                    </h3>
-                    <p className="text-gray-600">
-                      Unfilled shifts are posted as "open shifts" - physicians
-                      can pick them up directly if qualified, within hour
-                      limits, and training time protected.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 6 */}
-              <div className="bg-white rounded-xl p-6 shadow-md">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-teal-600 font-bold">6</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Handle Last-Minute Changes
-                    </h3>
-                    <p className="text-gray-600">
-                      If someone calls in sick, RosterLab shows who can safely
-                      fill the gap without breaking ratios or fatigue rules.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* CTA */}
-            <div className="text-center mt-12">
-              <p className="text-gray-600 mb-6">
-                Ready to streamline your physician scheduling?
+              <rect x="11" y="11" width="278" height="98" rx="49" />
+              <rect x="11" y="161" width="178" height="98" rx="49" />
+              <circle cx="60" cy="360" r="49" />
+            </svg>
+            <div className="relative mx-auto max-w-3xl">
+              <h2 className="text-balance text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight">
+                See how RosterLab could work for your team
+              </h2>
+              <p className="mx-auto mt-5 max-w-2xl text-lg md:text-xl text-[#053B3D]/90">
+                Bring your shift patterns, staffing requirements, and biggest
+                scheduling challenges. We&apos;ll show you how RosterLab can
+                help.
               </p>
-              <Button
-                href="/us/book-a-demo"
-                className="bg-teal-600 text-white hover:bg-teal-700 px-8 py-3"
-              >
-                See How It Works
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Features Section */}
-      <section className="py-20 bg-gray-50">
-        <Container>
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Essential Features for Physician Scheduling
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Purpose-built tools that address the unique complexity of
-              physician term schedules
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Feature 1 */}
-            <div className="bg-white rounded-lg p-6 border border-gray-200">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                <svg
-                  className="w-6 h-6 text-blue-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+              <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+                <Button
+                  href="/us/book-a-demo"
+                  className="rounded-md bg-[#053B3D] px-7 py-3.5 text-base font-semibold text-white hover:bg-[#032A2C]"
+                  analyticsLabel="Book a demo"
+                  analyticsLocation={LOCATION}
+                  analyticsProperties={{
+                    cta_type: "demo",
+                    page_name: PAGE_NAME,
+                    section: "final_cta",
+                  }}
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                Automatic Schedule Generation
-              </h3>
-              <p className="text-gray-600 mb-3">
-                Create compliant schedules based on labor laws & ACGME
-                standards. Reduce schedule admin by 90%.
-              </p>
-              <a
-                href="/us/solutions/ai-staff-schedule-maker"
-                className="text-blue-600 hover:text-blue-700 font-medium text-sm"
-              >
-                Learn more →
-              </a>
-            </div>
-
-            {/* Feature 2 */}
-            <div className="bg-white rounded-lg p-6 border border-gray-200">
-              <div className="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mb-4">
-                <svg
-                  className="w-6 h-6 text-teal-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+                  Request a demo
+                </Button>
+                <Button
+                  href={INTERACTIVE_DEMO}
+                  variant="outline"
+                  className="rounded-md border-2 border-[#053B3D] px-7 py-3.5 text-base font-semibold text-[#053B3D] hover:bg-[#053B3D] hover:text-white"
+                  analyticsLabel="See how it works"
+                  analyticsLocation={LOCATION}
+                  analyticsProperties={{
+                    cta_type: "learn_more",
+                    page_name: PAGE_NAME,
+                    section: "final_cta",
+                  }}
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
-                  />
-                </svg>
+                  See how it works
+                </Button>
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                Self Scheduling
-              </h3>
-              <p className="text-gray-600 mb-3">
-                Physicians submit preferences, training needs, exam dates, and
-                manage time-off requests directly from their phones. <br />
-                &nbsp;
-              </p>
-              <a
-                href="/us/feature/self-scheduling"
-                className="text-teal-600 hover:text-teal-700 font-medium text-sm"
-              >
-                Learn more →
-              </a>
-            </div>
-
-            {/* Feature 3 */}
-            <div className="bg-white rounded-lg p-6 border border-gray-200">
-              <div className="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center mb-4">
-                <svg
-                  className="w-6 h-6 text-cyan-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M13 10V3L4 14h7v7l9-11h-7z"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                Instant Schedule Changes
-              </h3>
-              <p className="text-gray-600 mb-3">
-                When physicians call in sick, see who's qualified and available
-                to fill the gap without breaking compliance or training
-                requirements.
-              </p>
-              <a
-                href="/us/feature/staff-rescheduling"
-                className="text-cyan-600 hover:text-cyan-700 font-medium text-sm"
-              >
-                Learn more →
-              </a>
-            </div>
-
-            {/* Feature 4 */}
-            <div className="bg-white rounded-lg p-6 border border-gray-200">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                <svg
-                  className="w-6 h-6 text-blue-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                Term Schedule Management
-              </h3>
-              <p className="text-gray-600 mb-3">
-                Stay on top of cohort changes with ease. Manage every term
-                consistently so schedules stay accurate, compliant, and
-                stress-free.
-              </p>
-              <a
-                href="/us/solutions/staff-scheduling-mobile-app"
-                className="text-blue-600 hover:text-blue-700 font-medium text-sm"
-              >
-                Learn more →
-              </a>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Trusted By */}
-      <section className="py-10 bg-white">
-        <USTrustedBy />
-      </section>
-
-      {/* FAQ Section */}
-      <section className="py-20 bg-gray-50">
-        <Container>
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center text-gray-900 mb-4">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-center text-gray-600 mb-12 text-lg">
-              Questions we hear from nursing managers
-            </p>
-            <FAQAccordion items={faqItems} />
-          </div>
-        </Container>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-teal-600 to-cyan-500">
-        <Container>
-          <div className="text-center text-white">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Build Compliant, Fairer Physician Schedules
-            </h2>
-            <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-              Join departments that have improved physician retention, reduced
-              burnout, and built positive reputations
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                href="/us/book-a-demo"
-                className="bg-white text-teal-600 hover:bg-gray-100"
-              >
-                Book a Demo
-              </Button>
-              <Button
-                href="/us/tools/savings-calculator"
-                className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-teal-600"
-              >
-                See Savings Calculator
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Hidden Breadcrumb Schema for SEO */}
       <BreadcrumbSchema
         items={[
           { name: "Home", url: "/us" },
           { name: "Industries", url: "/us/industries" },
           { name: "Healthcare", url: "/us/industries/healthcare-scheduling" },
-          { name: "Physician Scheduling" },
+          { name: "Resident and Fellow Scheduling" },
         ]}
       />
     </SiteLayout>

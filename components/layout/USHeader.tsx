@@ -77,7 +77,7 @@ export const usNavItems = [
         link: "/us/industries/healthcare/nurse-scheduling",
       },
       {
-        title: "Resident Physician",
+        title: "Residents & Fellows",
         staffGroup: true,
         link: "/us/industries/healthcare/physician-scheduling",
       },

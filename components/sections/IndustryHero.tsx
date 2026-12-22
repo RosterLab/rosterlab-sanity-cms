@@ -51,6 +51,7 @@ interface IndustryHeroProps {
   title: React.ReactNode;
   description: string;
   descriptionClassName?: string;
+  fluidContainer?: boolean;
   /** Keep the description and CTAs above the photo below `lg`. */
   stackedContentFirst?: boolean;
   /**
@@ -98,6 +99,7 @@ export default function IndustryHero({
   title,
   description,
   descriptionClassName,
+  fluidContainer = false,
   stackedContentFirst = false,
   panelSize = "default",
   imageBelowCtasOnMobile = false,
@@ -131,7 +133,12 @@ export default function IndustryHero({
         Full-bleed below `lg` so the blue panel reaches both screen edges as
         it does in the design; only picks up container gutters at `lg`.
       */}
-      <div className="relative z-10 w-full lg:container lg:mx-auto lg:px-8">
+      <div
+        className={cn(
+          "relative z-10 w-full lg:mx-auto lg:px-8",
+          fluidContainer ? "lg:max-w-[1400px]" : "lg:container",
+        )}
+      >
         {/*
           Mobile: this wrapper *is* the blue panel, and the flex column that
           orders the photo and the text panel's children.
