@@ -102,9 +102,6 @@ const implementationBenefits = [
   },
 ];
 
-const featurePlaceholderClass =
-  "aspect-video w-full rounded-3xl bg-[#F4F6FB] lg:aspect-[3/2]";
-
 const usTerminology = {
   "roster admin": "scheduling admin",
   "clinical cover": "clinical coverage",
@@ -133,17 +130,17 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
       {/* Hero Section */}
       <section className="bg-white pt-10 sm:pt-16 lg:pt-24">
         <Container className="max-w-[85rem]">
-          <div className="grid items-center gap-8 border-b border-slate-200 pb-6 md:pb-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12 xl:gap-16">
-            <div>
-              <h1 className="max-w-[20ch] text-balance text-[clamp(1.875rem,8vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.024em] text-[#1F2A5C] sm:text-[clamp(2.25rem,4.2vw,3.75rem)] sm:leading-[1.1] lg:max-w-none lg:text-[clamp(2.75rem,4.1vw,3.25rem)]">
+          <div className="border-b border-slate-200 pb-6 text-center md:pb-8">
+            <div className="mx-auto max-w-3xl">
+              <h1 className="mx-auto max-w-[20ch] text-balance text-[clamp(1.875rem,8vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.024em] text-[#1F2A5C] sm:text-[clamp(2.25rem,4.2vw,3.75rem)] sm:leading-[1.1] lg:max-w-none lg:text-[clamp(2.75rem,4.1vw,3.25rem)]">
                 {t("Why choose RosterLab for healthcare rostering?")}
               </h1>
-              <p className="mt-4 max-w-[36ch] text-pretty text-base leading-relaxed text-gray-600 sm:mt-5 sm:max-w-xl sm:text-lg">
+              <p className="mx-auto mt-4 max-w-[36ch] text-balance text-base leading-relaxed text-gray-600 sm:mt-5 sm:max-w-xl sm:text-lg">
                 {t(
                   "The only rostering platform with advanced AI at the core and deep healthcare expertise behind it.",
                 )}
               </p>
-              <div className="mt-6 flex flex-wrap gap-3 sm:mt-7">
+              <div className="mt-6 flex flex-wrap justify-center gap-3 sm:mt-7">
                 <Button href={demoHref} className={primaryDemoButtonClass}>
                   Book a demo
                 </Button>
@@ -156,12 +153,6 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
                 </Button>
               </div>
             </div>
-
-            {/* Space reserved for the hero image. */}
-            <div
-              aria-hidden="true"
-              className="aspect-video w-full rounded-3xl bg-[#F4F6FB] lg:aspect-[5/4]"
-            />
           </div>
         </Container>
       </section>
@@ -193,12 +184,8 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
               ({ title, titleContinuation, description }) => (
                 <div
                   key={title}
-                  className="py-7 sm:px-4 sm:py-8 md:row-span-3 md:grid md:grid-rows-subgrid md:px-3 md:py-0 xl:px-5"
+                  className="py-7 sm:px-4 sm:py-8 md:row-span-2 md:grid md:grid-rows-subgrid md:px-3 md:py-0 xl:px-5"
                 >
-                  <div
-                    aria-hidden="true"
-                    className="mx-auto mb-4 size-14 rounded-full border border-[#D8E1F0] bg-[#EAF1FF] sm:mb-5 sm:size-24 min-[1100px]:size-36"
-                  />
                   <h3 className={`text-balance md:min-h-[2lh] ${cardHeadingClass}`}>
                     {t(title)} <br className="hidden min-[1100px]:block" />
                     {t(titleContinuation)}
@@ -268,7 +255,7 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
         className="bg-[#F4F6FB] py-16 md:py-24"
       >
         <Container className="max-w-[85rem]">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+          <div className="grid gap-5 lg:grid-cols-2 lg:gap-12">
             <div>
               <p className="mb-3 text-sm font-semibold text-[#2A3F8F]">
                 {t("AI Roster Optimisation")}
@@ -279,7 +266,9 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
               >
                 {t("AI rostering that goes beyond simple automation")}
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-gray-600">
+            </div>
+            <div>
+              <p className="text-base leading-relaxed text-gray-600">
                 {t(
                   "There's a difference between pre-filling individual shifts and solving the roster itself. RosterLab's AI optimisation engine considers the whole roster together, evaluating every possible staffing combination against your rules, preferences and constraints to find the best fit, not just one that works.",
                 )}
@@ -296,10 +285,6 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
                 }}
               />
             </div>
-            <div
-              aria-hidden="true"
-              className={`${featurePlaceholderClass} border border-slate-200`}
-            />
           </div>
         </Container>
       </section>
@@ -309,8 +294,8 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
         className="bg-white py-16 md:py-24"
       >
         <Container className="max-w-[85rem]">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
-            <div className="lg:col-start-2 lg:row-start-1">
+          <div className="grid gap-5 lg:grid-cols-2 lg:gap-12">
+            <div>
               <p className="mb-3 text-sm font-semibold text-[#2A3F8F]">
                 Healthcare by Design
               </p>
@@ -320,7 +305,9 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
               >
                 Built around the realities of clinical work
               </h2>
-              <div className="mt-5 space-y-4 text-base leading-relaxed text-gray-600">
+            </div>
+            <div>
+              <div className="space-y-4 text-base leading-relaxed text-gray-600">
                 <p>
                   {t(
                     "No two clinical teams roster the same way. RosterLab is designed to handle the intricacies of different clinical specialities and workforce groups, accounting for:",
@@ -348,10 +335,6 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
                 }}
               />
             </div>
-            <div
-              aria-hidden="true"
-              className={`${featurePlaceholderClass} lg:col-start-1 lg:row-start-1`}
-            />
           </div>
         </Container>
       </section>
@@ -361,7 +344,7 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
         className="bg-[#F4F6FB] py-16 md:py-24"
       >
         <Container className="max-w-[85rem]">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+          <div className="grid gap-5 lg:grid-cols-2 lg:gap-12">
             <div>
               <p className="mb-3 text-sm font-semibold text-[#2A3F8F]">
                 {t("Otto - AI Rostering Assistant")}
@@ -372,7 +355,9 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
               >
                 {t("Rostering intelligence at your fingertips")}
               </h2>
-              <div className="mt-5 space-y-4 text-base leading-relaxed text-gray-600">
+            </div>
+            <div>
+              <div className="space-y-4 text-base leading-relaxed text-gray-600">
                 <p>
                   {t(
                     "Discover the smartest way to manage your rosters with Otto, RosterLab's built-in AI rostering assistant.",
@@ -402,10 +387,6 @@ export default function WhyRosterLabPage({ isUS = false }: { isUS?: boolean }) {
                 }}
               />
             </div>
-            <div
-              aria-hidden="true"
-              className={`${featurePlaceholderClass} border border-slate-200`}
-            />
           </div>
         </Container>
       </section>
